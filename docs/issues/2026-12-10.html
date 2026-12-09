@@ -198,7 +198,7 @@
 <h3>Anneal — "컴파일되면 작동한다"를 unsafe와 그 너머까지 늘린다</h3>
 <p><em>증명을 찾는 일과 검사하는 일을 분리한다. 결과물은 사람이 읽는 영수증.</em></p>
 <p><img alt="Anneal (이미지: GitHub)" src="https://opengraph.githubassets.com/1/google/anneal" /></p>
-<p>구글의 <strong>Anneal</strong>은 러스트의 격언 — <em>"컴파일되면 작동한다"</em> — 을 두 방향으로 확장한다. <strong>안전한 러스트에서 unsafe 러스트로</strong>, <strong>메모리 안전에서 사용자가 정의한 계약으로</strong>. 입력은 셋이다. 프로그램, 명세, 증명. 출력은 <strong>영수증</strong>: 무엇이 증명되었고, 무엇이 가정되었고, 무엇이 틀렸는지. 비교표가 이 도구의 성격을 가장 잘 보여준다. 러스트의 계약 표면이 "타입"이라면 Anneal은 <strong>"타입 + 형식 명세"</strong>, 보장은 "안전한 코드는 메모리 안전"이 아니라 <strong>"검증된 코드는 UB가 없고 명세를 만족"</strong>, 경계는 "unsafe는 미검사"가 아니라 <strong>"러스트 추상 기계 밖(FFI·인라인 asm)은 공리로 명시"</strong> 다. 현재 알파에서는 명세가 <strong>린 모듈에 따로</strong> 살고, 러스트 안에 명세를 직접 쓰는 문법은 로드맵이다.</p>
+<p>구글의 <strong>Anneal</strong>은 러스트의 격언 — <em>"컴파일되면 작동한다"</em> — 을 두 방향으로 확장한다. <strong>안전한 러스트에서 unsafe 러스트로</strong>, <strong>메모리 안전에서 사용자가 정의한 계약으로</strong>. 입력은 셋이다. 프로그램, 명세, 증명. 출력은 <strong>영수증</strong>: 무엇이 증명되었고, 무엇이 가정되었고, 무엇이 틀렸는지. 비교표가 이 도구의 성격을 가장 잘 보여준다. 러스트의 계약 표면이 "타입"이라면 Anneal은 <strong>"타입 + 형식 명세"</strong>, 보장은 "안전한 코드는 메모리 안전"이 아니라 <strong>"검증된 코드는 UB가 없고 명세를 만족"</strong>, 경계는 "unsafe는 미검사"가 아니라 <strong>"러스트 추상 기계 밖(FFI·인라인 asm)은 공리로 명시"</strong> 다. 현재 알파에서는 명세가 <strong>린 모듈에 따로</strong> 살고, 러스트 안에 명세를 직접 쓰는 문법은 로드맵이다. 그리고 <strong>증명 스크립트는 신뢰하지 않는다</strong> — 잘못된 증명은 검증을 실패시킬 수는 있어도, 커널을 속여 거짓 정리를 통과시킬 수는 없다.</p>
 <blockquote>
 <p>재미있는 것은 README가 <strong>자기 신뢰 구조를 설명하는 방식</strong>이다. "찾는 일"과 "검사하는 일"을 분리하고, 신뢰 기반(TCB)을 작게 유지하고, 감사 로그를 남긴다. 그리고 <strong>"정확성의 오라클은 아니지만 버그 가능성의 오라클"</strong> 이라고 스스로 낮춰 말한다. 도구의 신뢰도를 주장이 아니라 <strong>구조</strong>로 설득하는 드문 문서다.</p>
 </blockquote>
