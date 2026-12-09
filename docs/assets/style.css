@@ -1,0 +1,212 @@
+/* THE DAILY BRIEF — magazine stylesheet */
+:root{
+  --ink:#141a21;
+  --ink-soft:#3d4753;
+  --muted:#6c7681;
+  --paper:#f7f4ee;
+  --paper-2:#efe9df;
+  --line:#ded5c7;
+  --navy:#0e1620;
+  --navy-2:#182430;
+  --copper:#b85c1e;
+  --copper-soft:#e8a15f;
+  --gold:#d9a441;
+  --serif:"Noto Serif KR",Georgia,"Times New Roman",serif;
+  --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.75;
+  font-size:17px;
+  letter-spacing:-0.003em;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--copper);text-decoration:none;border-bottom:1px solid rgba(184,92,30,.28)}
+a:hover{border-bottom-color:var(--copper)}
+
+.progress{
+  position:fixed;top:0;left:0;height:3px;width:100%;
+  background:linear-gradient(90deg,var(--copper),var(--gold));
+  transform:scaleX(0);transform-origin:0 50%;z-index:50;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(120% 90% at 15% 0%, #22333f 0%, transparent 55%),
+    radial-gradient(90% 80% at 95% 10%, #3a2413 0%, transparent 60%),
+    var(--navy);
+  color:#f2ece1;
+  padding:26px 22px 56px;
+  border-bottom:1px solid #000;
+}
+.hero-inner{max-width:1180px;margin:0 auto}
+.masthead{
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  border-bottom:1px solid rgba(242,236,225,.22);
+  padding-bottom:14px;margin-bottom:34px;
+}
+.mast-logo{
+  font-family:var(--serif);font-weight:900;letter-spacing:.22em;
+  font-size:15px;text-transform:uppercase;color:#f7f1e6;
+}
+.mast-sub{font-size:12px;letter-spacing:.12em;color:rgba(242,236,225,.6)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.kicker{
+  margin:0 0 14px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--copper-soft);font-weight:500;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(34px,5.2vw,62px);line-height:1.16;letter-spacing:-.02em;
+  margin:0 0 18px;color:#fdf8ef;
+}
+.dek{
+  margin:0 0 26px;font-size:15.5px;line-height:1.8;color:rgba(242,236,225,.82);
+  max-width:52ch;font-weight:300;
+}
+.stat-row{list-style:none;display:flex;flex-wrap:wrap;gap:26px;margin:0;padding:0}
+.stat-row li{display:flex;flex-direction:column;gap:2px}
+.stat-row b{font-family:var(--serif);font-size:26px;font-weight:900;color:var(--gold);line-height:1}
+.stat-row span{font-size:11.5px;letter-spacing:.1em;color:rgba(242,236,225,.6)}
+.hero-cover{margin:0;position:relative}
+.hero-cover img{
+  width:100%;border:1px solid rgba(242,236,225,.18);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.75);
+}
+.cta{margin:26px 0 0}
+.button{
+  display:inline-block;padding:12px 22px;background:var(--copper);color:#fff;
+  border:0;font-weight:500;letter-spacing:.02em;font-size:14.5px;
+}
+.button:hover{background:#a04f18}
+
+/* ---------- nav ---------- */
+.issue-nav{
+  max-width:1180px;margin:0 auto;padding:14px 22px;
+  display:flex;justify-content:space-between;font-size:12.5px;letter-spacing:.06em;
+  color:var(--muted);border-bottom:1px solid var(--line);
+}
+.issue-nav a{border:0;color:var(--ink-soft)}
+
+/* ---------- layout ---------- */
+.layout{
+  max-width:1180px;margin:0 auto;padding:44px 22px 80px;
+  display:grid;grid-template-columns:236px minmax(0,1fr);gap:56px;
+}
+.sidebar{position:sticky;top:26px;align-self:start;max-height:calc(100vh - 52px);overflow:auto}
+.sidebar-title{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  margin:0 0 12px;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:8px;
+}
+.toc{list-style:none;margin:0 0 34px;padding:0;font-size:13.5px;line-height:1.5}
+.toc li{margin:0 0 9px}
+.toc a{border:0;color:var(--ink-soft)}
+.toc a:hover{color:var(--copper)}
+
+.top3-item{display:flex;gap:10px;margin:0 0 14px}
+.top3-item>span{
+  font-family:var(--serif);font-weight:900;font-size:15px;color:var(--copper);
+  line-height:1.4;
+}
+.top3-item b{display:block;font-size:13.5px;font-weight:500;line-height:1.4;color:var(--ink)}
+.top3-item p{margin:2px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);font-weight:300}
+
+/* ---------- article ---------- */
+.issue{min-width:0;font-size:17px}
+.issue>p:first-of-type{
+  font-size:13px;color:var(--muted);letter-spacing:.02em;
+  border-left:2px solid var(--copper);padding-left:12px;margin:0 0 32px;
+}
+.issue h2{
+  font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.4vw,34px);
+  line-height:1.35;letter-spacing:-.015em;
+  margin:64px 0 22px;padding-top:22px;border-top:3px solid var(--ink);
+  color:var(--ink);
+}
+.issue h3{
+  font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.4vw,25px);
+  line-height:1.45;margin:46px 0 10px;letter-spacing:-.01em;
+}
+.issue h3+p em, .issue h3+p>em{
+  font-style:normal;display:block;
+  font-size:14px;color:var(--muted);line-height:1.7;margin:0 0 20px;
+  padding-bottom:14px;border-bottom:1px solid var(--line);font-weight:300;
+}
+.issue p{margin:0 0 18px;color:var(--ink-soft)}
+.issue strong{color:var(--ink);font-weight:500}
+.issue img{width:100%;margin:22px 0 8px;border:1px solid var(--line)}
+.issue p>img:only-child{margin-bottom:22px}
+.issue blockquote{
+  margin:30px 0;padding:4px 0 4px 22px;border-left:3px solid var(--copper);
+  font-family:var(--serif);font-size:18px;line-height:1.8;color:var(--ink);
+}
+.issue blockquote p{margin:0;color:inherit}
+.issue .callout{
+  margin:30px 0;padding:22px 24px;background:var(--paper-2);
+  border:1px solid var(--line);border-left:4px solid var(--gold);
+  font-size:15.5px;line-height:1.8;
+}
+.issue .callout p{margin:0 0 12px}
+.issue .callout p:last-child{margin:0}
+.rule{height:1px;background:var(--line);margin:44px 0 0}
+.issue table{width:100%;border-collapse:collapse;margin:26px 0;font-size:14.5px}
+.issue th,.issue td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+.issue th{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.issue td:last-child,.issue th:last-child{text-align:right}
+.issue ul,.issue ol{padding-left:20px;color:var(--ink-soft)}
+.issue li{margin:0 0 8px}
+.issue code{font-family:var(--mono);font-size:.88em;background:var(--paper-2);padding:1px 5px}
+.issue-foot{
+  margin-top:60px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--muted);
+}
+.issue-foot a{border:0}
+
+/* ---------- home ---------- */
+.home-hero{padding-bottom:64px}
+.home-layout{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px}
+.home-main h2{
+  font-family:var(--serif);font-size:26px;font-weight:900;margin:0 0 18px;
+  padding-bottom:10px;border-bottom:3px solid var(--ink);
+}
+.archive{list-style:none;margin:0;padding:0}
+.archive li{border-bottom:1px solid var(--line)}
+.archive a{display:grid;grid-template-columns:88px 1fr;gap:8px 18px;padding:18px 0;border:0;color:inherit}
+.archive .date{font-family:var(--serif);font-size:20px;font-weight:900;color:var(--copper);line-height:1.3}
+.archive .date em{font-style:normal;font-size:12px;color:var(--muted);font-family:var(--sans)}
+.archive .headline{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.4;grid-column:2}
+.archive .note{grid-column:2;font-size:13px;color:var(--muted);line-height:1.6}
+.archive a:hover .headline{color:var(--copper)}
+.archive-empty{font-size:13.5px;color:var(--muted);margin-top:22px}
+.about p{font-size:14.5px;color:var(--ink-soft);margin:0 0 12px}
+.about .small{font-size:12.5px;color:var(--muted)}
+.site-foot{
+  border-top:1px solid var(--line);padding:26px 22px;text-align:center;
+  font-size:12px;color:var(--muted);letter-spacing:.06em;
+}
+
+@media (max-width:900px){
+  .hero-grid,.home-layout,.layout{grid-template-columns:1fr}
+  .hero-grid{gap:30px}
+  .hero-cover{order:-1}
+  .hero h1{font-size:clamp(30px,8vw,46px)}
+  .layout{padding:30px 18px 60px;gap:0}
+  .sidebar{position:static;max-height:none;order:2;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
+  .issue{order:1}
+  .issue h2{margin-top:48px}
+  body{font-size:16.5px}
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#11161c;--paper-2:#1a222b;--ink:#f2ede4;--ink-soft:#cfc8bc;--muted:#9aa3ad;--line:#2b3540;--copper:#e08a45}
+  .issue .callout{background:#18212a}
+  .issue code{background:#1a222b}
+}
