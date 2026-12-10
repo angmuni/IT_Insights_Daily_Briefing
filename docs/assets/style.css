@@ -1,7 +1,8 @@
 /* THE DAILY BRIEF — magazine stylesheet */
-/* 기본은 밝은 종이 테마. 다크는 우측 상단 토글(🌙)로 켜며 선택값은 localStorage 'brief_theme'. */
+/* 테마 3단: ☀️ 밝게(기본) · 🌙 어둡게 · ⚙️ 시스템. 선택값은 localStorage 'brief_theme'.
+   data-theme=light|dark|system, data-mode=light|dark(시스템 모드의 실제 해석값, JS가 갱신). */
 :root{
-  color-scheme:light;
+  color-scheme:only light; /* 안드로이드 크롬 강제 다크(Auto Darkening) 방어 */
   --ink:#141a21;
   --ink-soft:#3d4753;
   --muted:#6c7681;
@@ -30,8 +31,9 @@
   --hero-shadow:0 26px 54px -24px rgba(74,52,18,.45);
 }
 
-:root[data-theme="dark"]{
-  color-scheme:dark;
+:root[data-theme="dark"],
+:root[data-theme="system"][data-mode="dark"]{
+  color-scheme:only dark;
   --paper:#11161c;--paper-2:#1a222b;--ink:#f2ede4;--ink-soft:#cfc8bc;--muted:#9aa3ad;--line:#2b3540;
   --copper:#e08a45;
   --copper-hover:#c9762f;
@@ -46,6 +48,11 @@
   --hero-num:#d9a441;
   --hero-shadow:0 30px 60px -20px rgba(0,0,0,.75);
 }
+
+/* 모드별 color-scheme — 라이트에서 브라우저 강제 다크를 막고, 시스템에서는 OS 설정을 따른다 */
+:root[data-theme="light"]{color-scheme:only light}
+:root[data-theme="dark"]{color-scheme:only dark}
+:root[data-theme="system"]{color-scheme:light dark}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -85,7 +92,7 @@ a:hover{border-bottom-color:var(--copper)}
 .masthead{
   display:flex;align-items:baseline;justify-content:space-between;gap:14px;
   border-bottom:1px solid var(--hero-line);
-  padding-bottom:14px;margin-bottom:34px;padding-right:56px;
+  padding-bottom:14px;margin-bottom:34px;padding-right:104px;
 }
 .mast-logo{
   font-family:var(--serif);font-weight:900;letter-spacing:.22em;
@@ -229,7 +236,7 @@ h1,.hero h1{
 
 @media (max-width:900px){
   .hero-grid,.home-layout,.layout{grid-template-columns:1fr}
-  .masthead{padding-right:46px}
+  .masthead{padding-right:104px}
   .mast-sub{display:none}
   .hero-grid{gap:30px}
   .hero-cover{order:-1}
@@ -240,16 +247,19 @@ h1,.hero h1{
   .issue h2{margin-top:48px}
   body{font-size:16.5px}
 }
-/* ---------- theme toggle ---------- */
+/* ---------- theme toggle (☀️ 밝게 · 🌙 어둡게 · ⚙️ 시스템) ---------- */
 .theme-toggle{
   position:fixed;top:14px;right:16px;z-index:70;
-  width:40px;height:40px;padding:0;border-radius:50%;
-  display:grid;place-items:center;
-  background:color-mix(in srgb,var(--paper) 82%,transparent);color:var(--ink);
-  border:1px solid var(--line);font-size:17px;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  height:38px;padding:0 13px 0 11px;border-radius:999px;
+  background:color-mix(in srgb,var(--paper) 86%,transparent);color:var(--ink);
+  border:1px solid var(--line);font-family:var(--sans);font-size:12.5px;font-weight:500;
+  letter-spacing:.02em;line-height:1;cursor:pointer;white-space:nowrap;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   box-shadow:0 4px 16px rgba(0,0,0,.14);
   transition:transform .18s,background .2s,border-color .2s,box-shadow .2s;
 }
+.theme-toggle .tt-icon{font-size:15px;line-height:1}
+.theme-toggle .tt-label{line-height:1}
 .theme-toggle:hover{transform:translateY(-1px)}
 .theme-toggle:focus-visible{outline:2px solid var(--copper);outline-offset:2px}

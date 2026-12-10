@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f4ee">
+<meta name="color-scheme" content="only light">
+<script>
+  /* 첫 페인트 전 테마 적용: 밝게(기본)·어둡게·시스템. 깜빡임 없이 data-theme/data-mode와 color-scheme을 맞춘다. */
+  (function () {
+    var MODES = ['light', 'dark', 'system'], v = 'light';
+    try { var s = localStorage.getItem('brief_theme'); if (MODES.indexOf(s) >= 0) v = s; } catch (e) {}
+    var root = document.documentElement;
+    root.setAttribute('data-theme', v);
+    var dark = v === 'dark' || (v === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-mode', dark ? 'dark' : 'light');
+    var cs = document.querySelector('meta[name="color-scheme"]');
+    if (cs) cs.setAttribute('content', v === 'dark' ? 'only dark' : (v === 'system' ? 'light dark' : 'only light'));
+  })();
+</script>
 <title>벽의 위치 — THE DAILY BRIEF · 2026-12-11</title>
 <meta name="description" content="구글 와이파이 6대를 되살린 것은 서명 우회가 아니라 사라진 flashrom이었다. 같은 날 AaOS는 에이전트를 링 3으로 내리고, GitLab은 이슈 페이지에 보이지 않는 지시문을 심었고, Cloudflare는 벨기에에서 1.1.1.1을 뺀다. 삼성은 500단 낸드를, 브로드컴은 223억 달러의 AI 매출을 내놨다.">
 <meta property="og:title" content="벽의 위치 — THE DAILY BRIEF">
@@ -12,15 +26,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=d448eb7c">
-<script>
-  /* 밝은 종이 테마가 기본. 저장된 선택이 다크일 때만 data-theme을 건다. */
-  try{ if(localStorage.getItem('brief_theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}
-</script>
+<link rel="stylesheet" href="../assets/style.css?v=db7377b9">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
-<button id="themeBtn" class="theme-toggle" type="button" aria-label="다크 모드로 전환" title="다크 모드로 전환">🌙</button>
+<button id="themeBtn" class="theme-toggle" type="button" data-mode="light" aria-label="테마: 밝게 (누르면 어둡게)" title="테마: 밝게 (누르면 어둡게)"><span class="tt-icon">☀️</span><span class="tt-label">밝게</span></button>
 <header class="hero">
   <div class="hero-inner">
     <div class="masthead">
@@ -474,25 +484,42 @@ addEventListener('scroll', () => {
 </script>
 <script>
 (function () {
+  var KEY = 'brief_theme', MODES = ['light', 'dark', 'system'];
+  var ICON = { light: '☀️', dark: '🌙', system: '⚙️' };
+  var LABEL = { light: '밝게', dark: '어둡게', system: '시스템' };
+  var NEXT = { light: 'dark', dark: 'system', system: 'light' };
+  var root = document.documentElement;
   var btn = document.getElementById('themeBtn');
   if (!btn) return;
+  var icon = btn.querySelector('.tt-icon'), label = btn.querySelector('.tt-label');
   var meta = document.querySelector('meta[name="theme-color"]');
-  function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function mode() { var v = root.getAttribute('data-theme'); return MODES.indexOf(v) >= 0 ? v : 'light'; }
   function paint() {
-    var dark = isDark();
-    btn.textContent = dark ? '☀️' : '🌙';
-    var label = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
-    btn.setAttribute('aria-label', label);
-    btn.title = label;
+    var m = mode();
+    var dark = m === 'dark' || (m === 'system' && !!mq && mq.matches);
+    root.setAttribute('data-mode', dark ? 'dark' : 'light');
+    var cs = document.querySelector('meta[name="color-scheme"]');
+    if (cs) cs.setAttribute('content', m === 'dark' ? 'only dark' : (m === 'system' ? 'light dark' : 'only light'));
+    icon.textContent = ICON[m];
+    label.textContent = LABEL[m];
+    btn.setAttribute('data-mode', m);
+    var t = '테마: ' + LABEL[m] + ' (누르면 ' + LABEL[NEXT[m]] + ')';
+    btn.setAttribute('aria-label', t);
+    btn.title = t;
     if (meta) meta.setAttribute('content', dark ? '#11161c' : '#f7f4ee');
   }
   btn.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    else document.documentElement.removeAttribute('data-theme');
-    try { localStorage.setItem('brief_theme', next); } catch (e) {}
+    var next = NEXT[mode()];
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
     paint();
   });
+  if (mq) {
+    var onChange = function () { if (mode() === 'system') paint(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
   paint();
 })();
 </script>
