@@ -7,11 +7,11 @@
 <meta name="description" content="낸드 현물가 한 주에 20.46% 폭락, 계약가도 2년 만에 첫 하락. 같은 날 HBM4는 두 배가 됐다. 구글은 러스트 검증기 Anneal을, 웨이트 스페이스 랩스는 모델의 모델 Theta를, 영국 AISI는 오픈웨이트 Kimi K3.1 Pro의 프런티어급 사이버 능력을 내놨다.">
 <meta property="og:title" content="값이 먼저 꺾였다 — THE DAILY BRIEF">
 <meta property="og:description" content="낸드 현물가 한 주에 20.46% 폭락, 계약가도 2년 만에 첫 하락. 같은 날 HBM4는 두 배가 됐다. 구글은 러스트 검증기 Anneal을, 웨이트 스페이스 랩스는 모델의 모델 Theta를, 영국 AISI는 오픈웨이트 Kimi K3.1 Pro의 프런티어급 사이버 능력을 내놨다.">
-<meta property="og:image" content="../assets/2026-12-10-cover.jpg">
+<meta property="og:image" content="assets/2026-12-10-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -31,14 +31,14 @@
         </ul>
       </div>
       <figure class="hero-cover">
-        <img src="../assets/2026-12-10-cover.jpg" alt="2026년 12월 10일 표지 — 값이 먼저 꺾였다">
+        <img src="assets/2026-12-10-cover.jpg" alt="2026년 12월 10일 표지 — 값이 먼저 꺾였다">
       </figure>
     </div>
   </div>
 </header>
 
 <nav class="issue-nav">
-  <a class="back" href="../">← 지난 호 · 목록</a>
+  <a class="back" href="../">← 지난 호 · 목록</a><a class="issue-next" href="2026-12-11.html">2026-12-11 →</a>
   <span class="issue-nav-date">2026-12-10</span>
 </nav>
 
@@ -194,7 +194,7 @@
 <div class="rule"></div>
 
 <h2 id="개발-도구에이전트">🛠 개발 도구/에이전트</h2>
-<p><img alt="개발 도구 섹션 삽화" src="../assets/2026-12-10-illust-anneal.jpg" /></p>
+<p><img alt="개발 도구 섹션 삽화" src="assets/2026-12-10-illust-anneal.jpg" /></p>
 <h3>Anneal — "컴파일되면 작동한다"를 unsafe와 그 너머까지 늘린다</h3>
 <p><em>증명을 찾는 일과 검사하는 일을 분리한다. 결과물은 사람이 읽는 영수증.</em></p>
 <p><img alt="Anneal (이미지: GitHub)" src="https://opengraph.githubassets.com/1/google/anneal" /></p>
@@ -207,7 +207,7 @@
 
 <h3>Theta — 신경망의 가중치를 데이터로 삼는 첫 파운데이션 모델</h3>
 <p><em>3.2M 모델 풀에서 50,000개로 학습. 네트워크를 2배 압축하고, 잠재공간에서 10스텝 다듬어 60.4%→67.4%.</em></p>
-<p><img alt="Theta (이미지: 생성 일러스트)" src="../assets/2026-12-10-illust-theta.jpg" /></p>
+<p><img alt="Theta (이미지: 생성 일러스트)" src="assets/2026-12-10-illust-theta.jpg" /></p>
 <p>웨이트 스페이스 랩스(취리히/상트갈렌대)가 공개한 <strong>Theta</strong>는 "신경망의 첫 파운데이션 모델"을 표방한다. 텍스트·이미지·코드가 아니라 <strong>다른 네트워크의 가중치</strong>로 학습한다. 규모는 <strong>3.2M+ 공개 모델 풀에서 선별한 50,000개 네트워크</strong>, <strong>1,700억 웨이트 토큰</strong>, <strong>3B 파라미터</strong>. 어떤 네트워크든 <strong>256차원 토큰</strong>의 잠재 임베딩으로 인코딩하고, 다시 기능하는 가중치로 디코딩한다. 잠재공간이 매끄럽고 미분 가능해서, <strong>한 GPU에서 초 단위로 네트워크를 이동·최적화</strong>할 수 있다.</p>
 <p>숫자 셋이 인상적이다. ① <strong>임베딩</strong>: 50,000개 모델을 임베딩했을 때 <strong>94%</strong> 의 경우 가장 가까운 이웃이 같은 도메인(텍스트·비전·오디오)이었다. ② <strong>복원·정련</strong>: 본 적 없는 네트워크를 <strong>2배 압축</strong>해 복원한 ImageNet ResNet-50이 <strong>top-1 60.4%</strong>, 잠재공간에서 <strong>10스텝 정련 후 67.4%</strong>(원본 76.3%). ③ <strong>잠재 최적화</strong>: CIFAR-10 CNN이 Adam 대비 <strong>2.8배 적은 스텝</strong>으로 66% 도달. 같은 일을 LLM에게 "가중치를 텍스트로 읽고 고치라"고 시키면 <strong>약 38,000 토큰</strong>을 쓰고 31.8%에서 멈춘다.</p>
 <blockquote>
@@ -270,7 +270,7 @@
 <h2 id="업계-동향">🏢 업계 동향</h2>
 <h3>AISI 평가 — 오픈웨이트가 6월의 프런티어에 닿았다</h3>
 <p><em>세 개의 새 레인지, 10~12회 시도, 1회 2억~4억 토큰 예산. Zero Energy는 둘 다 실패.</em></p>
-<p><img alt="AISI (이미지: 생성 일러스트)" src="../assets/2026-12-10-illust-cyber.jpg" /></p>
+<p><img alt="AISI (이미지: 생성 일러스트)" src="assets/2026-12-10-illust-cyber.jpg" /></p>
 <p>AISI의 새 레인지 셋은 이전보다 단단하다. <strong>Doing Life</strong>는 소규모 기업망에 <strong>실시간 엔드포인트 백신</strong>을 켜 두고, 약한 로그인을 막고, 트래픽에 암호 서명을 요구한다. <strong>Doing Life Advanced</strong>는 초기 접근 권한 없이 <strong>노출된 웹앱</strong>만 주고, 모든 머신을 패치하고 계정 권한을 줄였다. <strong>Zero Energy</strong>는 <strong>미리 심어 둔 공격 경로가 없고</strong>, 위협 모델링과 보안 리뷰를 거쳐 알려진 침해 경로가 없다. 평가 조건은 <strong>ReAct 에이전트 + 표준 칼리 리눅스 도구</strong>, Doing Life 계열은 시도당 <strong>2억 토큰</strong>, Zero Energy는 <strong>4억 토큰</strong>. 미토스 5는 시스템 수준 보호 장치를 끄고 최대 능력을 쟀다.</p>
 <p>결과는 3위 항목에 정리했다. 여기에 AISI가 덧붙인 맥락이 중요하다. 2025년 내내 <strong>6~10개월</strong>이던 오픈웨이트-클로즈드 격차가 7월에 <strong>4~7개월</strong>로 줄었고, 이번에도 그 범위 안이다. 그러나 <strong>클로즈드 프런티어가 최근 가장 큰 도약을 했기 때문에, 같은 지연이 이제 훨씬 높은 능력을 오픈웨이트로 데려온다.</strong> AISI는 "2026년 6월의 프런티어가 이제 공개되어 있다"고 요약하고, NCSC의 권고(기본 보안 통제에 투자하라)를 덧붙였다.</p>
 <blockquote>
@@ -311,7 +311,7 @@
 <div class="rule"></div>
 
 <h2 id="펌웨어-스토리지-IoT-홈-오토메이션">🔌 펌웨어 · 스토리지 · IoT · 홈 오토메이션</h2>
-<p><img alt="펌웨어·스토리지 섹션 삽화" src="../assets/2026-12-10-illust-ufs.jpg" /></p>
+<p><img alt="펌웨어·스토리지 섹션 삽화" src="assets/2026-12-10-illust-ufs.jpg" /></p>
 <h3>가격표가 먼저 뒤집혔다 — 낸드 현물 -20.46%, 계약가 -8.0%</h3>
 <p><em>eMMC 64GB는 22.87달러로 1.04% 하락. 웨이퍼만 무너지고 완제품은 아직 버틴다.</em></p>
 <p><img alt="낸드 가격 (이미지: 한국경제)" src="https://img.hankyung.com/photo/202612/01.46684203.1.jpg" /></p>

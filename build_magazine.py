@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build the static web magazine (docs/) from the issue markdown."""
+"""Build the static web magazine (docs/) from the issue markdown.
+
+Every issue is one markdown file under magazine/2026/12/ plus its own assets.
+Add a new ISSUE entry below and run this script; docs/index.html lists every
+issue newest first and the newest one becomes the home page hero.
+"""
 import html
 import os
 import re
@@ -8,25 +13,53 @@ import shutil
 import markdown
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(ROOT, "magazine/2026/12/2026-12-10.md")
 DOCS = os.path.join(ROOT, "docs")
 ASSETS = os.path.join(DOCS, "assets")
+MD_DIR = os.path.join(ROOT, "magazine/2026/12")
+SRC_ASSETS = os.path.join(MD_DIR, "assets")
 
-ISSUE = {
-    "date_iso": "2026-12-10",
-    "date_ko": "2026년 12월 10일 목요일",
-    "kicker": "AI · IT 주간이 아니라, 매일",
-    "title": "값이 먼저 꺾였다",
-    "dek": "낸드 현물가 한 주에 20.46% 폭락, 계약가도 2년 만에 첫 하락. 같은 날 HBM4는 두 배가 됐다. "
-           "구글은 러스트 검증기 Anneal을, 웨이트 스페이스 랩스는 모델의 모델 Theta를, 영국 AISI는 "
-           "오픈웨이트 Kimi K3.1 Pro의 프런티어급 사이버 능력을 내놨다.",
-    "stats": [("25", "수집 기사"), ("7", "섹션"), ("5", "생성 이미지"), ("14", "원본 이미지")],
-    "top3": [
-        ("01", "낸드 현물가 -20.46%", "계약가도 2년 만에 첫 하락. 범용은 꺾이고 HBM4는 두 배."),
-        ("02", "구글 Anneal", "러스트를 린 4로 검증하고 '영수증'을 발행한다. HN 715점."),
-        ("03", "Kimi K3.1 Pro = 미토스 5", "AISI 새 사이버 레인지에서 오픈웨이트 첫 동급. 공격 1회 42달러."),
-    ],
+LATEST = "2026-12-11"
+
+ISSUES = {
+    "2026-12-11": {
+        "date_iso": "2026-12-11",
+        "date_ko": "2026년 12월 11일 금요일",
+        "weekday_short": "금",
+        "title": "벽의 위치",
+        "dek": "구글 와이파이 6대를 되살린 것은 서명 우회가 아니라 사라진 flashrom이었다. 같은 날 AaOS는 "
+               "에이전트를 링 3으로 내리고, GitLab은 이슈 페이지에 보이지 않는 지시문을 심었고, Cloudflare는 "
+               "벨기에에서 1.1.1.1을 뺀다. 삼성은 500단 낸드를, 브로드컴은 223억 달러의 AI 매출을 내놨다.",
+        "stats": [("27", "수집 기사"), ("7", "섹션"), ("5", "생성 이미지"), ("8", "원본 이미지")],
+        "top3": [
+            ("01", "삼성 500단 낸드", "1.5Tb·6.8Gbps/pin. 2027년 상용화, ISSCC 무대. 경쟁사는 321~400단."),
+            ("02", "GitLab의 숨은 지시문", "19.2+ 이슈 페이지의 display:none 블록. 끄는 스위치가 없다."),
+            ("03", "브로드컴 AI +245%", "223억 달러. HBM 수요가 GPU에서 빅테크 ASIC으로 옮겨간다."),
+        ],
+        "note": "삼성 500단 낸드 · GitLab 프롬프트 인젝션 · 브로드컴 HBM · AaOS · AlphaFold Kinome · V9",
+        "window": "2026-12-10 06:10 ~ 12-11 06:06 (KST)",
+        "cover_alt": "2026년 12월 11일 표지 — 벽의 위치",
+    },
+    "2026-12-10": {
+        "date_iso": "2026-12-10",
+        "date_ko": "2026년 12월 10일 목요일",
+        "weekday_short": "목",
+        "title": "값이 먼저 꺾였다",
+        "dek": "낸드 현물가 한 주에 20.46% 폭락, 계약가도 2년 만에 첫 하락. 같은 날 HBM4는 두 배가 됐다. "
+               "구글은 러스트 검증기 Anneal을, 웨이트 스페이스 랩스는 모델의 모델 Theta를, 영국 AISI는 "
+               "오픈웨이트 Kimi K3.1 Pro의 프런티어급 사이버 능력을 내놨다.",
+        "stats": [("25", "수집 기사"), ("7", "섹션"), ("5", "생성 이미지"), ("14", "원본 이미지")],
+        "top3": [
+            ("01", "낸드 현물가 -20.46%", "계약가도 2년 만에 첫 하락. 범용은 꺾이고 HBM4는 두 배."),
+            ("02", "구글 Anneal", "러스트를 린 4로 검증하고 '영수증'을 발행한다. HN 715점."),
+            ("03", "Kimi K3.1 Pro = 미토스 5", "AISI 새 사이버 레인지에서 오픈웨이트 첫 동급. 공격 1회 42달러."),
+        ],
+        "note": "낸드 현물가 -20.46% · 구글 Anneal · Kimi K3.1 Pro · Solar Mini 4.5 · Theta",
+        "window": "2026-12-09 06:10 ~ 12-10 06:06 (KST)",
+        "cover_alt": "2026년 12월 10일 표지 — 값이 먼저 꺾였다",
+    },
 }
+
+ORDER = ["2026-12-11", "2026-12-10"]
 
 
 def slug(text: str) -> str:
@@ -34,10 +67,8 @@ def slug(text: str) -> str:
     return re.sub(r"\s+", "-", t)
 
 
-def build_issue_html() -> str:
-    raw = open(SRC, encoding="utf-8").read()
-
-    # strip the title line and the meta line + cover image (the hero carries them)
+def issue_body(date_iso: str) -> str:
+    raw = open(os.path.join(MD_DIR, f"{date_iso}.md"), encoding="utf-8").read()
     lines = raw.split("\n")
     body_lines = []
     skipped_cover = False
@@ -50,17 +81,14 @@ def build_issue_html() -> str:
         body_lines.append(line)
     md = "\n".join(body_lines)
 
-    # callout blocks -> styled div
     md = re.sub(r"<callout>\s*", '<div class="callout" markdown="1">\n', md)
     md = md.replace("</callout>", "\n</div>")
-    # horizontal rules: keep but make them section separators
     md = md.replace("\n---\n", '\n\n<div class="rule"></div>\n\n')
 
     html_body = markdown.markdown(
         md, extensions=["tables", "md_in_html", "attr_list", "sane_lists"]
     )
 
-    # add ids to h2 and collect the table of contents
     toc = []
 
     def h2(m):
@@ -71,29 +99,40 @@ def build_issue_html() -> str:
         return f'<h2 id="{sid}">{text}</h2>'
 
     html_body = re.sub(r"<h2>(.*?)</h2>", h2, html_body, flags=re.S)
-
     toc_html = "\n".join(
         f'<li><a href="#{sid}">{html.escape(name)}</a></li>' for sid, name in toc
     )
+    return html_body, toc_html
 
-    # first paragraph after the TOC title becomes the lede? keep simple
-    css = "assets/style.css"
-    cover = "assets/2026-12-10-cover.jpg"
 
-    tpl = f"""<!doctype html>
+def build_issue_html(date_iso: str) -> str:
+    meta = ISSUES[date_iso]
+    html_body, toc_html = issue_body(date_iso)
+    cover = f"assets/{date_iso}-cover.jpg"
+
+    idx = ORDER.index(date_iso)
+    newer = ORDER[idx - 1] if idx > 0 else None
+    older = ORDER[idx + 1] if idx + 1 < len(ORDER) else None
+    nav_links = ['<a class="back" href="../">← 지난 호 · 목록</a>']
+    if newer:
+        nav_links.append(f'<a class="issue-next" href="{newer}.html">{newer} →</a>')
+    elif older:
+        nav_links.append(f'<a class="issue-next" href="{older}.html">← {older}</a>')
+
+    return f"""<!doctype html>
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{ISSUE['title']} — THE DAILY BRIEF · {ISSUE['date_iso']}</title>
-<meta name="description" content="{html.escape(ISSUE['dek'])}">
-<meta property="og:title" content="{ISSUE['title']} — THE DAILY BRIEF">
-<meta property="og:description" content="{html.escape(ISSUE['dek'])}">
+<title>{meta['title']} — THE DAILY BRIEF · {date_iso}</title>
+<meta name="description" content="{html.escape(meta['dek'])}">
+<meta property="og:title" content="{meta['title']} — THE DAILY BRIEF">
+<meta property="og:description" content="{html.escape(meta['dek'])}">
 <meta property="og:image" content="{cover}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{css}">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -105,23 +144,23 @@ def build_issue_html() -> str:
     </div>
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="kicker">{ISSUE['date_ko']} · 제 2026-12-10 호</p>
-        <h1>{ISSUE['title']}</h1>
-        <p class="dek">{ISSUE['dek']}</p>
+        <p class="kicker">{meta['date_ko']} · 제 {date_iso} 호</p>
+        <h1>{meta['title']}</h1>
+        <p class="dek">{meta['dek']}</p>
         <ul class="stat-row">
-          {''.join(f'<li><b>{v}</b><span>{k}</span></li>' for v, k in ISSUE['stats'])}
+          {''.join(f'<li><b>{v}</b><span>{k}</span></li>' for v, k in meta['stats'])}
         </ul>
       </div>
       <figure class="hero-cover">
-        <img src="{cover}" alt="2026년 12월 10일 표지 — 값이 먼저 꺾였다">
+        <img src="{cover}" alt="{meta['cover_alt']}">
       </figure>
     </div>
   </div>
 </header>
 
 <nav class="issue-nav">
-  <a class="back" href="../">← 지난 호 · 목록</a>
-  <span class="issue-nav-date">{ISSUE['date_iso']}</span>
+  {''.join(nav_links)}
+  <span class="issue-nav-date">{date_iso}</span>
 </nav>
 
 <main class="layout">
@@ -132,13 +171,13 @@ def build_issue_html() -> str:
     </ol>
     <div class="top3">
       <p class="sidebar-title">TOP 3</p>
-      {''.join(f'<div class="top3-item"><span>{n}</span><div><b>{t}</b><p>{d}</p></div></div>' for n, t, d in ISSUE['top3'])}
+      {''.join(f'<div class="top3-item"><span>{n}</span><div><b>{t}</b><p>{d}</p></div></div>' for n, t, d in meta['top3'])}
     </div>
   </aside>
   <article class="issue">
     {html_body}
     <footer class="issue-foot">
-      <p>THE DAILY BRIEF · {ISSUE['date_ko']} · 수집 구간 2026-12-09 06:10 ~ 12-10 06:06 (KST)</p>
+      <p>THE DAILY BRIEF · {meta['date_ko']} · 수집 구간 {meta['window']}</p>
       <p><a href="../">목록으로</a> · <a href="https://github.com/angmuni/IT_Insights_Daily_Briefing">GitHub 저장소</a></p>
     </footer>
   </article>
@@ -154,10 +193,20 @@ addEventListener('scroll', () => {{
 </body>
 </html>
 """
-    return tpl
 
 
 def build_index_html() -> str:
+    latest = ISSUES[LATEST]
+    archive = "\n".join(
+        f"""      <li>
+        <a href="issues/{d}.html">
+          <span class="date">{d[5:7]}.{d[8:10]} <em>{ISSUES[d]['weekday_short']}</em></span>
+          <span class="headline">{ISSUES[d]['title']}</span>
+          <span class="note">{ISSUES[d]['note']}</span>
+        </a>
+      </li>"""
+        for d in ORDER
+    )
     return f"""<!doctype html>
 <html lang="ko" data-wide>
 <head>
@@ -166,7 +215,7 @@ def build_index_html() -> str:
 <title>THE DAILY BRIEF — AI·IT 매거진</title>
 <meta name="description" content="매일 아침 AI·IT·펌웨어 뉴스를 잡지처럼 정리하는 웹 매거진.">
 <meta property="og:title" content="THE DAILY BRIEF — AI·IT 매거진">
-<meta property="og:image" content="assets/2026-12-10-cover.jpg">
+<meta property="og:image" content="assets/{LATEST}-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -181,13 +230,13 @@ def build_index_html() -> str:
     </div>
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="kicker">최신호 · {ISSUE['date_ko']}</p>
-        <h1>{ISSUE['title']}</h1>
-        <p class="dek">{ISSUE['dek']}</p>
-        <p class="cta"><a class="button" href="issues/2026-12-10.html">이 번호 읽기 →</a></p>
+        <p class="kicker">최신호 · {latest['date_ko']}</p>
+        <h1>{latest['title']}</h1>
+        <p class="dek">{latest['dek']}</p>
+        <p class="cta"><a class="button" href="issues/{LATEST}.html">이 번호 읽기 →</a></p>
       </div>
       <figure class="hero-cover">
-        <a href="issues/2026-12-10.html"><img src="assets/2026-12-10-cover.jpg" alt="2026년 12월 10일 표지"></a>
+        <a href="issues/{LATEST}.html"><img src="assets/{LATEST}-cover.jpg" alt="{latest['cover_alt']}"></a>
       </figure>
     </div>
   </div>
@@ -197,13 +246,7 @@ def build_index_html() -> str:
   <section class="home-main">
     <h2>2026년 12월</h2>
     <ul class="archive">
-      <li>
-        <a href="issues/2026-12-10.html">
-          <span class="date">12.10 <em>목</em></span>
-          <span class="headline">{ISSUE['title']}</span>
-          <span class="note">낸드 현물가 -20.46% · 구글 Anneal · Kimi K3.1 Pro · Solar Mini 4.5 · Theta</span>
-        </a>
-      </li>
+{archive}
     </ul>
     <p class="archive-empty">이 저장소는 2026년 12월 10일부터 시작합니다. 매일 아침 06:20(KST)에 새 호가 올라옵니다.</p>
   </section>
@@ -215,7 +258,7 @@ def build_index_html() -> str:
     </div>
     <div class="top3">
       <p class="sidebar-title">오늘의 TOP 3</p>
-      {''.join(f'<div class="top3-item"><span>{n}</span><div><b>{t}</b><p>{d}</p></div></div>' for n, t, d in ISSUE['top3'])}
+      {''.join(f'<div class="top3-item"><span>{n}</span><div><b>{t}</b><p>{d}</p></div></div>' for n, t, d in latest['top3'])}
     </div>
   </aside>
 </main>
@@ -230,16 +273,14 @@ def build_index_html() -> str:
 def main() -> None:
     os.makedirs(os.path.join(DOCS, "issues"), exist_ok=True)
     os.makedirs(ASSETS, exist_ok=True)
-    for name in os.listdir(os.path.join(ROOT, "magazine/2026/12/assets")):
-        shutil.copy2(
-            os.path.join(ROOT, "magazine/2026/12/assets", name),
-            os.path.join(ASSETS, name),
+    for name in os.listdir(SRC_ASSETS):
+        shutil.copy2(os.path.join(SRC_ASSETS, name), os.path.join(ASSETS, name))
+    for d in ORDER:
+        open(os.path.join(DOCS, "issues", f"{d}.html"), "w", encoding="utf-8").write(
+            build_issue_html(d)
         )
-    open(os.path.join(DOCS, "issues", "2026-12-10.html"), "w", encoding="utf-8").write(
-        build_issue_html()
-    )
     open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(build_index_html())
-    print("built docs/index.html and docs/issues/2026-12-10.html")
+    print("built docs/index.html and", ", ".join(f"docs/issues/{d}.html" for d in ORDER))
 
 
 if __name__ == "__main__":
