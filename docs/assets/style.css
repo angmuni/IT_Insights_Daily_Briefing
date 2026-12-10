@@ -11,6 +11,8 @@
   --navy:#0e1620;
   --navy-2:#182430;
   --copper:#b85c1e;
+  --copper-hover:#a04f18;
+  --on-copper:#ffffff;
   --copper-soft:#e8a15f;
   --gold:#d9a441;
   --serif:"Noto Serif KR",Georgia,"Times New Roman",serif;
@@ -18,8 +20,8 @@
   --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
   /* hero: light paper cover by default */
   --hero-base:#f7f4ee;
-  --hero-a:#f1e6d2;
-  --hero-b:#e9dcc6;
+  --hero-a:#f3e9d7;
+  --hero-b:#ebdfcb;
   --hero-ink:#141a21;
   --hero-soft:rgba(20,26,33,.74);
   --hero-line:rgba(20,26,33,.16);
@@ -32,6 +34,8 @@
   color-scheme:dark;
   --paper:#11161c;--paper-2:#1a222b;--ink:#f2ede4;--ink-soft:#cfc8bc;--muted:#9aa3ad;--line:#2b3540;
   --copper:#e08a45;
+  --copper-hover:#c9762f;
+  --on-copper:#1a1108;
   --hero-base:#0e1620;
   --hero-a:#22333f;
   --hero-b:#3a2413;
@@ -113,10 +117,10 @@ h1,.hero h1{
 }
 .cta{margin:26px 0 0}
 .button{
-  display:inline-block;padding:12px 22px;background:var(--copper);color:#fff;
+  display:inline-block;padding:12px 22px;background:var(--copper);color:var(--on-copper);
   border:0;font-weight:500;letter-spacing:.02em;font-size:14.5px;
 }
-.button:hover{background:#a04f18}
+.button:hover{background:var(--copper-hover)}
 
 /* ---------- nav ---------- */
 .issue-nav{

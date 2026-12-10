@@ -5,6 +5,7 @@ Every issue is one markdown file under magazine/2026/12/ plus its own assets.
 Add a new ISSUE entry below and run this script; docs/index.html lists every
 issue newest first and the newest one becomes the home page hero.
 """
+import hashlib
 import html
 import os
 import re
@@ -60,6 +61,9 @@ ISSUES = {
 }
 
 ORDER = ["2026-12-11", "2026-12-10"]
+
+# style.css 캐시 버전(내용 해시) — GitHub Pages가 CSS를 캐시해도 새 테마가 바로 보이게 한다.
+STYLE_VER = ""
 
 THEME_HEAD = """<script>
   /* 밝은 종이 테마가 기본. 저장된 선택이 다크일 때만 data-theme을 건다. */
@@ -166,7 +170,7 @@ def build_issue_html(date_iso: str) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v={STYLE_VER}">
 {THEME_HEAD}
 </head>
 <body>
@@ -257,7 +261,7 @@ def build_index_html() -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={STYLE_VER}">
 {THEME_HEAD}
 </head>
 <body class="home">
@@ -312,10 +316,13 @@ def build_index_html() -> str:
 
 
 def main() -> None:
+    global STYLE_VER
     os.makedirs(os.path.join(DOCS, "issues"), exist_ok=True)
     os.makedirs(ASSETS, exist_ok=True)
     for name in os.listdir(SRC_ASSETS):
         shutil.copy2(os.path.join(SRC_ASSETS, name), os.path.join(ASSETS, name))
+    with open(os.path.join(ASSETS, "style.css"), "rb") as f:
+        STYLE_VER = hashlib.md5(f.read()).hexdigest()[:8]
     for d in ORDER:
         open(os.path.join(DOCS, "issues", f"{d}.html"), "w", encoding="utf-8").write(
             build_issue_html(d)
