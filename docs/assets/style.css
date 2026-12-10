@@ -33,7 +33,6 @@
 
 :root[data-theme="dark"],
 :root[data-theme="system"][data-mode="dark"]{
-  color-scheme:only dark;
   --paper:#11161c;--paper-2:#1a222b;--ink:#f2ede4;--ink-soft:#cfc8bc;--muted:#9aa3ad;--line:#2b3540;
   --copper:#e08a45;
   --copper-hover:#c9762f;
@@ -52,7 +51,8 @@
 /* 모드별 color-scheme — 라이트에서 브라우저 강제 다크를 막고, 시스템에서는 OS 설정을 따른다 */
 :root[data-theme="light"]{color-scheme:only light}
 :root[data-theme="dark"]{color-scheme:only dark}
-:root[data-theme="system"]{color-scheme:light dark}
+:root[data-theme="system"],
+:root[data-theme="system"][data-mode="dark"]{color-scheme:light dark}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
