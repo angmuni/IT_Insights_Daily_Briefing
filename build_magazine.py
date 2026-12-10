@@ -80,6 +80,7 @@ def issue_body(date_iso: str) -> str:
             continue
         body_lines.append(line)
     md = "\n".join(body_lines)
+    md = md.replace("](assets/", "](../assets/")
 
     md = re.sub(r"<callout>\s*", '<div class="callout" markdown="1">\n', md)
     md = md.replace("</callout>", "\n</div>")
@@ -108,7 +109,7 @@ def issue_body(date_iso: str) -> str:
 def build_issue_html(date_iso: str) -> str:
     meta = ISSUES[date_iso]
     html_body, toc_html = issue_body(date_iso)
-    cover = f"assets/{date_iso}-cover.jpg"
+    cover = f"../assets/{date_iso}-cover.jpg"
 
     idx = ORDER.index(date_iso)
     newer = ORDER[idx - 1] if idx > 0 else None
@@ -132,7 +133,7 @@ def build_issue_html(date_iso: str) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
