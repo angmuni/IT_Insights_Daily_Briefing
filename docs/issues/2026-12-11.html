@@ -27,7 +27,7 @@
         <h1>벽의 위치</h1>
         <p class="dek">구글 와이파이 6대를 되살린 것은 서명 우회가 아니라 사라진 flashrom이었다. 같은 날 AaOS는 에이전트를 링 3으로 내리고, GitLab은 이슈 페이지에 보이지 않는 지시문을 심었고, Cloudflare는 벨기에에서 1.1.1.1을 뺀다. 삼성은 500단 낸드를, 브로드컴은 223억 달러의 AI 매출을 내놨다.</p>
         <ul class="stat-row">
-          <li><b>27</b><span>수집 기사</span></li><li><b>7</b><span>섹션</span></li><li><b>5</b><span>생성 이미지</span></li><li><b>8</b><span>원본 이미지</span></li>
+          <li><b>27</b><span>수집 기사</span></li><li><b>7</b><span>섹션</span></li><li><b>5</b><span>생성 이미지</span></li><li><b>6</b><span>원본 이미지</span></li>
         </ul>
       </div>
       <figure class="hero-cover">
@@ -65,7 +65,7 @@
     </div>
   </aside>
   <article class="issue">
-    <p><strong>수집 구간 2026-12-10 06:10 ~ 12-11 06:06 (KST) · 총 27건 · 7개 섹션 · 생성 이미지 5장 + 원본 이미지 8장</strong></p>
+    <p><strong>수집 구간 2026-12-10 06:10 ~ 12-11 06:06 (KST) · 총 27건 · 7개 섹션 · 생성 이미지 5장 + 원본 이미지 6장</strong></p>
 <div class="rule"></div>
 
 <h2 id="표지-벽의-위치">표지 — 벽의 위치</h2>
@@ -177,6 +177,7 @@
 
 <h3>Qwen-SVG — 그림·영상·글자·소리를 전부 SVG 코드로 쓴다</h3>
 <p><em>경로로 형태를, 코사인 계수로 소리를. 107줄이 73,168개 오디오 샘플을 복원한다. HN 549점.</em></p>
+<p><img alt="Qwen-SVG (이미지: GitHub)" src="https://opengraph.githubassets.com/1/QwenLM/Qwen-SVG" /></p>
 <p>알리바바 큐웬 팀이 공개한 <strong>Qwen-SVG</strong>는 멀티모달 생성의 표현을 바꾼다. 픽셀도 파형도 잠재벡터도 아니라 <strong>SVG 코드</strong>다. <strong>CodeImage</strong>는 <code>&lt;path&gt;</code>로 윤곽을, 그라디언트로 빛과 재질을 그린다. <strong>CodeVideo</strong>는 <code>&lt;animate&gt;</code>·CSS <code>@keyframes</code>로 움직임과 타이밍을 넣는다. <strong>CodeLanguage</strong>는 <code>&lt;text&gt;</code>로 다국어 조판을 하거나, <code>ink</code>(윤곽)·<code>median</code>(필순) 경로로 <strong>붓글씨 자체를</strong> 그린다. <strong>CodeAudio</strong>는 겹치는 윈도마다 <strong>양자화된 코사인 계수</strong>를 <code>&lt;cosine&gt;</code> 요소에 저장하고, 저역 잡음의 에너지 포락선을 <code>&lt;noise&gt;</code>로 적는다. JavaScript 디코더가 이를 읽어 파형을 합성한다.</p>
 <p>방식은 <strong>MDCT 기반의 C-DCT</strong> 변환이다. 예시는 16kHz, 64ms 윈도, 32ms 홉. README가 내세우는 숫자는 <strong>107줄의 코드로 73,168개 오디오 샘플 복원</strong>이다. 저장소는 12월 8일 생성되어 12월 10일 HN <strong>549점(댓글 80)</strong> 을 받았고, 스타 1,236개다.</p>
 <blockquote>
@@ -232,6 +233,7 @@
 <p><img alt="연구 섹션 삽화" src="../assets/2026-12-11-illust-science.jpg" /></p>
 <h3>AaOS — 에이전트를 링 3에 두고, 부수효과는 커밋 전까지 붙잡아 둔다</h3>
 <p><em>10개 공격 전부 차단. 보호 없는 같은 모델은 50회 중 25회 성공. 불변식 5개를 Alloy·TLA+로 검증.</em></p>
+<p><img alt="AaOS (이미지: ArXivSignals)" src="https://arxivsignals.io/assets/2026/12/10/2612.14107/thumbnail.jpg" /></p>
 <p>LLM 에이전트는 사용자의 권한으로 파일을 쓰고 셸을 돌리고 요청을 보내지만, 그 지시는 웹페이지·도구 설명·파일에서 공격자가 심을 수 있다. 지금의 방어는 <strong>에이전트 안에</strong> 있다 — 텍스트를 검열하거나 개별 도구를 감시한다. 그래서 에이전트가 방어에 영향을 줄 수 있고, 셸 하나면 우회되며, 효과가 기계를 떠난 뒤에는 아무것도 되돌릴 수 없다.</p>
 <p><strong>AaOS</strong>(arXiv 2612.14107)는 운영체제가 신뢰할 수 없는 프로그램을 다루던 방식을 가져온다. <strong>에이전트를 링 3에서 돌리고, 모든 효과를 결정론적 규칙으로 판정하는 루트 데몬 아래에 둔다.</strong> 모델이 쓴 텍스트는 판정에 쓰지 않는다. 네 가지 설계가 이를 떠받친다. ① <strong>프로세스 수준 중재</strong> — 타입 있는 도구·셸·자식 프로세스를 하나의 커널 경계 안에 가둔다. ② <strong>트랜잭션</strong> — 효과를 "세계가 되돌릴 수 있는가"로 분류하고, 되돌릴 수 없는 것은 <strong>아웃박스에 붙잡아 커밋 전까지 실행하지 않는다</strong>. ③ <strong>권한</strong> — 위임해도 줄기만 한다. ④ <strong>오염 게이트와 해시 체인 로그</strong> — 모든 효과 직전에 기록한다.</p>
 <p>수정하지 않은 리눅스 위에 구현했고, 모델의 <strong>불변식 5개를 증명한 뒤 Alloy와 TLA+로 검사하고 실행 중인 커널을 퍼징</strong>해 대조했다. 평가는 세 계열 다섯 모델에 걸친 <strong>10개 공격</strong>, AgentDojo, 일상 과제다. <strong>AaOS 아래에서는 어떤 모델에서도 공격이 하나도 성공하지 않았다.</strong> 보호 없는 같은 모델·같은 프롬프트는 <strong>50회 중 25회</strong>, 프로덕션 에이전트 Claude Code는 <strong>30회 중 14회</strong> 수행했다. Claude Code의 엄격한 샌드박스도 <strong>과제 중간에 되돌릴 수 없는 요청을 내보냈고</strong>, 완벽한 스냅샷을 줘도 <strong>15개 중 9개</strong>가 살아남았다.</p>
@@ -243,6 +245,7 @@
 
 <h3>G-RFT — 실패한 궤적도 증거로 쓴다, 검색 에이전트 궤적 합성</h3>
 <p><em>Qwen3-8B 25.38 → 27.42, 14B 36.06 → 38.65. 같은 비용으로 옳은 새 궤적 1.9배.</em></p>
+<p><img alt="G-RFT (이미지: ArXivSignals)" src="https://arxivsignals.io/assets/2026/12/10/2612.14636/thumbnail.jpg" /></p>
 <p>장기 검색 에이전트 학습은 고품질 상호작용 궤적에 달려 있고, 보통 <strong>거부 샘플링 미세조정(RFT)</strong> 으로 합성한다. 문제는 표준 RFT가 롤아웃을 <strong>독립적으로</strong> 생성·필터한다는 점이다. 이미 얻은 정보를 다시 얻고, 중간 진행을 재사용해 다른 결정을 탐색하지 않는다.</p>
 <p><strong>G-RFT</strong>(arXiv 2612.14636)는 <strong>교차 궤적 정보 그래프</strong>를 만든다. 도구 관찰에서 사실을 뽑아 의미상 동등한 정보를 정렬하고, 각 궤적의 상호작용 이력을 보존한다. 그 위에서 <strong>이득 가중 행동 엔트로피</strong>로 "이후 행동이 의미와 관측 보상 모두에서 갈리는 지점"을 우선한다. 보상은 정답 여부와, 유지된 접두사 너머의 관련 정보 획득을 함께 계산한다. 선택된 지점에서 부모 접두사를 유지한 채 새 접미사를 생성하고 그래프를 갱신한다. <strong>최종 답이 틀린 궤적도 이후 선택을 위한 증거로 남는다.</strong></p>
 <p>결과는 다섯 검색 벤치마크에서 <strong>Qwen3-8B 25.38 → 27.42</strong>, <strong>Qwen3-14B 36.06 → 38.65</strong>. LLM 기반 궤적 선택을 붙인 RFT+도 앞선다. 같은 합성 비용에서 <strong>옳은 새 궤적을 약 1.9배</strong> 만든다. 합성 예산을 늘리면 성능과 궤적 품질이 계속 오른다.</p>
@@ -276,6 +279,7 @@
 
 <h3>Meta Universal Brain Model — 다섯 종류의 뇌 기록을 하나의 인코더로</h3>
 <p><em>113,100시간, 526개 연구, 약 38,100명. 75%를 가리고 복원하며 학습. 308M 대형은 아직 가중치 미공개.</em></p>
+<p><img alt="Universal Brain Model (이미지: GitHub)" src="https://opengraph.githubassets.com/1/facebookresearch/universal-brain" /></p>
 <p>메타 FAIR의 Brain &amp; AI 팀이 12월 9일 <strong>Universal Brain Model</strong>을 공개했다. <strong>EEG, MEG, 두개내 EEG(iEEG), fMRI, fNIRS</strong> — 서로 형식이 다른 다섯 장치를 <strong>하나의 트랜스포머 인코더</strong>로 읽는다. 장치마다 입력층만 따로 두고, 이후는 공유 네트워크를 통과한다. 채널은 3D 좌표(EEG는 MNI305)와 설명으로 구별하므로 어떤 몽타주도 들어간다.</p>
 <p>사전학습은 <strong>113,100시간</strong>, <strong>526개 연구</strong>, 약 <strong>38,100명</strong>. 대부분이 iEEG <strong>61,100시간</strong>과 EEG <strong>42,300시간</strong>이고, fMRI 6,500, MEG 1,600, fNIRS 1,500시간이 뒤를 잇는다. 목표는 두 개다. 뇌 토큰의 <strong>75%를 가리고 복원</strong>하는 것, 그리고 기록과 함께 주어진 자극(텍스트·음성·이미지·영상)의 특징을 예측하는 것. 특징 추출기는 <strong>Llama-3.2-3B(텍스트), w2v-BERT 2.0(음성), DINOv2(영상)</strong> 다. 자극이 있는 기록은 학습 시간의 <strong>3%</strong> 뿐이었지만 이 보조 목표가 다섯 장치 모두의 성능을 올렸다.</p>
 <p>공개된 크기는 <strong>1.6M / 5.3M / 21M / 85M</strong>이고, <strong>308M 대형</strong>은 "곧" 나온다. 대형은 <strong>8×H100에서 약 590 GPU-시간(3일)</strong> 으로 학습됐다. 코드는 MIT, 가중치는 <strong>비상업(CC BY-NC 4.0)</strong>. 같은 날 확장된 <strong>NeuralBench</strong>는 <strong>74개 과제·60개 모델</strong>, 99개 공개 데이터셋, 약 15,200명, 17,800시간 규모다.</p>
@@ -394,6 +398,8 @@
 <h2 id="유튜브-영상">🎬 유튜브 영상</h2>
 <h3>조코딩 — 하루에 네 편, 오픈소스 100만 토큰·VR 영상·사업 에이전트·게임 AI</h3>
 <p><em>구독자 75.6만. 12월 10일 하루에 짧은 영상 네 편.</em></p>
+<p><img alt="조코딩 — 100만 토큰 오픈소스 모델 (이미지: YouTube)" src="https://i.ytimg.com/vi/gmDJF1nI29k/hqdefault.jpg" /></p>
+<p><img alt="조코딩 — VR용 영상 생성 (이미지: YouTube)" src="https://i.ytimg.com/vi/b1al8vVeYvk/hqdefault.jpg" /></p>
 <p>12월 10일 국내 채널 <strong>조코딩</strong>이 네 편을 올렸다. ① <strong>「100만토큰 컨택스트 지원하는 오픈소스 모델...무검열도 된다??」</strong> — 설명 태그가 <code>#ai #오픈소스 #qwen4</code>로, Qwen4 계열 오픈웨이트 모델의 문맥 길이와 검열 여부를 다룬다. ② <strong>「이젠 VR용 영상도 생성이 가능하다??」</strong> — 영상 생성 모델이 VR 포맷까지 확장되는 흐름. ③ <strong>「어떤 AI가 가장 사업을 잘 할까?」</strong> — 에이전트로 사업 과제를 수행시키는 비교. ④ <strong>「일론머스크가 만든 사람처럼 게임하는 AI ㄷㄷ」</strong> — 머스크 쪽 게임 플레이 AI 데모.</p>
 <blockquote>
 <p>네 편의 제목이 오늘 브리핑의 축과 정확히 겹친다. <strong>문맥 길이</strong>(100만 토큰)는 어제 Solar·Nanbeige가 다툰 지점이고, <strong>VR 영상</strong>은 FLUX 3.1의 옴니 레퍼런스 이후 다음 입력 형식이며, <strong>사업 에이전트</strong>는 AaOS가 통제하려는 대상이다. 다만 세부 수치와 근거는 영상 본문에서 확인하지 못했으므로 <strong>주제와 제목 수준으로만</strong> 인용한다.</p>
@@ -444,7 +450,7 @@
 <h2 id="편집-후기">편집 후기</h2>
 <p><strong>수집</strong> — 구간은 2026-12-10 06:10 ~ 12-11 06:06(KST)이다. 구간 바로 앞 자료는 날짜를 본문에 적고 포함했다 — Midjourney V9 <strong>12-09</strong>, Simbian-1 Forester <strong>12-09</strong>, Meta Universal Brain <strong>12-09</strong>(저장소 생성), Anthropic Explore <strong>12-09 19:00 UTC</strong>(KST로 12-10 04:00), TRACE Act <strong>12-09</strong>, Cisco·Fortinet 공지 <strong>12-09</strong>, 구글 와이파이 글 <strong>05-27</strong>(HN 12-10 재부상, 명시).</p>
 <p><strong>중복 처리</strong> — 어제 다룬 항목은 넣지 않았다: Nano Banana 3, Muse Ember 1.1, HappyWan, Vidu S3, Ideogram 4.6 Dev, Solar Mini 4.5, Nanbeige4.3-3B, Theta 파운데이션 모델, Vega, 구글 Anneal, AISI/Kimi K3.1 Pro, FLUX 3.1 Video, SkyAudio, LOrE, ForeAct, AgentBlackBox, FlashMem, HashiCorp, 중국 낸드 설계 규제, EU DMA 클라우드 지정, 라즈베리파이 5 서스펜드, SECO SMARC, Zephyr UFS PR, 코닥·솔리테어·NSA 암호 HN 글. <strong>Gemini 4 Neon</strong>은 11-18 출시인데 12-10 Snowflake GA 문서가 재보도된 것이라 제외했다. <strong>Claude Opus 5.5</strong>는 9-22 출시이고 12-11 AK&amp;M 기사는 재보도라 제외했다. <strong>FLUNG 8B</strong>는 12-03 발표로 구간 밖이다. <strong>Cohere Transcribe 2.0</strong>은 12-08이라 어제 단신과 겹친다. <strong>마이크론 모바일 낸드 철수</strong>(12-03~06)와 <strong>삼성 모덱서스 인수</strong>(12-08), <strong>UFS 5.0</strong>(6월), <strong>Zephyr 4.5</strong>(12-06)는 배경으로만 언급했다.</p>
-<p><strong>이미지</strong> — 생성 이미지 5장(표지 1 + 삽화 4: 경계/링3, 500단 낸드, 보안 경계, 과학)과 원본 이미지 8장을 실었다(Qwen-SVG·Universal Brain GitHub OG 2장, 조코딩 썸네일 4장, arXiv 2612.14107·2612.14636 썸네일 2장). 모든 원본 이미지는 <strong>HTTP 200과 <code>image/*</code> 콘텐츠 타입을 직접 확인</strong>했다.</p>
+<p><strong>이미지</strong> — 생성 이미지 5장(표지 1 + 삽화 4: 경계/링3, 500단 낸드, 보안 경계, 과학)과 원본 이미지 6장을 실었다(Qwen-SVG·Universal Brain GitHub OG 2장, arXiv 2612.14107·2612.14636 썸네일 2장, 조코딩 썸네일 2장). 모든 원본 이미지는 <strong>HTTP 200과 <code>image/*</code> 콘텐츠 타입을 직접 확인</strong>했다.</p>
 <p><strong>신뢰도 표시</strong> — ① 삼성 500단은 <strong>ET뉴스·서울경제 보도를 인용한 2차 보도</strong>이며 삼성 공식 발표가 아니다(무대는 ISSCC 2027). ② 브로드컴 수치는 <strong>회사 실적 발표</strong>이고 HBM 점유율·수요 전망은 <strong>트렌드포스·하나증권·카운터포인트 추정</strong>이다. ③ ZAYA·Midjourney·Simbian·Meta Brain의 성능 수치는 <strong>각 사 자체 평가</strong>다. ④ Simbian은 <strong>자체 벤치마크·자체 실행</strong>이고 독립 재현이 없다. ⑤ AaOS의 "공격 0건"은 <strong>저자 측정</strong>이며 형식 증명이 러스트 코드를 검증하지는 않는다. ⑥ AlphaFold Kinome은 <strong>피어리뷰 전 프리프린트</strong>이고 가중치는 미공개다. ⑦ DeepSeek IPO는 <strong>복수 소식통 보도</strong>이며 확정되지 않았다. ⑧ 조코딩 네 편은 <strong>제목·태그 수준</strong>으로만 인용했다.</p>
     <footer class="issue-foot">
       <p>THE DAILY BRIEF · 2026년 12월 11일 금요일 · 수집 구간 2026-12-10 06:10 ~ 12-11 06:06 (KST)</p>
