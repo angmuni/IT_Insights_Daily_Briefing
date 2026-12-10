@@ -1,5 +1,7 @@
 /* THE DAILY BRIEF — magazine stylesheet */
+/* 기본은 밝은 종이 테마. 다크는 우측 상단 토글(🌙)로 켜며 선택값은 localStorage 'brief_theme'. */
 :root{
+  color-scheme:light;
   --ink:#141a21;
   --ink-soft:#3d4753;
   --muted:#6c7681;
@@ -14,6 +16,31 @@
   --serif:"Noto Serif KR",Georgia,"Times New Roman",serif;
   --sans:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+  /* hero: light paper cover by default */
+  --hero-base:#f7f4ee;
+  --hero-a:#f1e6d2;
+  --hero-b:#e9dcc6;
+  --hero-ink:#141a21;
+  --hero-soft:rgba(20,26,33,.74);
+  --hero-line:rgba(20,26,33,.16);
+  --hero-accent:#a3460f;
+  --hero-num:#b85c1e;
+  --hero-shadow:0 26px 54px -24px rgba(74,52,18,.45);
+}
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#11161c;--paper-2:#1a222b;--ink:#f2ede4;--ink-soft:#cfc8bc;--muted:#9aa3ad;--line:#2b3540;
+  --copper:#e08a45;
+  --hero-base:#0e1620;
+  --hero-a:#22333f;
+  --hero-b:#3a2413;
+  --hero-ink:#f2ece1;
+  --hero-soft:rgba(242,236,225,.72);
+  --hero-line:rgba(242,236,225,.18);
+  --hero-accent:#e8a15f;
+  --hero-num:#d9a441;
+  --hero-shadow:0 30px 60px -20px rgba(0,0,0,.75);
 }
 
 *{box-sizing:border-box}
@@ -43,46 +70,46 @@ a:hover{border-bottom-color:var(--copper)}
 /* ---------- hero ---------- */
 .hero{
   background:
-    radial-gradient(120% 90% at 15% 0%, #22333f 0%, transparent 55%),
-    radial-gradient(90% 80% at 95% 10%, #3a2413 0%, transparent 60%),
-    var(--navy);
-  color:#f2ece1;
+    radial-gradient(120% 90% at 15% 0%, var(--hero-a) 0%, transparent 55%),
+    radial-gradient(90% 80% at 95% 10%, var(--hero-b) 0%, transparent 60%),
+    var(--hero-base);
+  color:var(--hero-ink);
   padding:26px 22px 56px;
-  border-bottom:1px solid #000;
+  border-bottom:1px solid var(--hero-line);
 }
 .hero-inner{max-width:1180px;margin:0 auto}
 .masthead{
   display:flex;align-items:baseline;justify-content:space-between;gap:14px;
-  border-bottom:1px solid rgba(242,236,225,.22);
-  padding-bottom:14px;margin-bottom:34px;
+  border-bottom:1px solid var(--hero-line);
+  padding-bottom:14px;margin-bottom:34px;padding-right:56px;
 }
 .mast-logo{
   font-family:var(--serif);font-weight:900;letter-spacing:.22em;
-  font-size:15px;text-transform:uppercase;color:#f7f1e6;
+  font-size:15px;text-transform:uppercase;color:var(--hero-ink);
 }
-.mast-sub{font-size:12px;letter-spacing:.12em;color:rgba(242,236,225,.6)}
+.mast-sub{font-size:12px;letter-spacing:.12em;color:var(--hero-soft)}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
 .kicker{
   margin:0 0 14px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--copper-soft);font-weight:500;
+  color:var(--hero-accent);font-weight:500;
 }
 h1,.hero h1{
   font-family:var(--serif);font-weight:900;
   font-size:clamp(34px,5.2vw,62px);line-height:1.16;letter-spacing:-.02em;
-  margin:0 0 18px;color:#fdf8ef;
+  margin:0 0 18px;color:var(--hero-ink);
 }
 .dek{
-  margin:0 0 26px;font-size:15.5px;line-height:1.8;color:rgba(242,236,225,.82);
+  margin:0 0 26px;font-size:15.5px;line-height:1.8;color:var(--hero-soft);
   max-width:52ch;font-weight:300;
 }
 .stat-row{list-style:none;display:flex;flex-wrap:wrap;gap:26px;margin:0;padding:0}
 .stat-row li{display:flex;flex-direction:column;gap:2px}
-.stat-row b{font-family:var(--serif);font-size:26px;font-weight:900;color:var(--gold);line-height:1}
-.stat-row span{font-size:11.5px;letter-spacing:.1em;color:rgba(242,236,225,.6)}
+.stat-row b{font-family:var(--serif);font-size:26px;font-weight:900;color:var(--hero-num);line-height:1}
+.stat-row span{font-size:11.5px;letter-spacing:.1em;color:var(--hero-soft)}
 .hero-cover{margin:0;position:relative}
 .hero-cover img{
-  width:100%;border:1px solid rgba(242,236,225,.18);
-  box-shadow:0 30px 60px -20px rgba(0,0,0,.75);
+  width:100%;border:1px solid var(--hero-line);
+  box-shadow:var(--hero-shadow);
 }
 .cta{margin:26px 0 0}
 .button{
@@ -198,6 +225,8 @@ h1,.hero h1{
 
 @media (max-width:900px){
   .hero-grid,.home-layout,.layout{grid-template-columns:1fr}
+  .masthead{padding-right:46px}
+  .mast-sub{display:none}
   .hero-grid{gap:30px}
   .hero-cover{order:-1}
   h1,.hero h1{font-size:clamp(30px,8vw,46px)}
@@ -207,8 +236,16 @@ h1,.hero h1{
   .issue h2{margin-top:48px}
   body{font-size:16.5px}
 }
-@media (prefers-color-scheme:dark){
-  :root{--paper:#11161c;--paper-2:#1a222b;--ink:#f2ede4;--ink-soft:#cfc8bc;--muted:#9aa3ad;--line:#2b3540;--copper:#e08a45}
-  .issue .callout{background:#18212a}
-  .issue code{background:#1a222b}
+/* ---------- theme toggle ---------- */
+.theme-toggle{
+  position:fixed;top:14px;right:16px;z-index:70;
+  width:40px;height:40px;padding:0;border-radius:50%;
+  display:grid;place-items:center;
+  background:color-mix(in srgb,var(--paper) 82%,transparent);color:var(--ink);
+  border:1px solid var(--line);font-size:17px;line-height:1;cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 4px 16px rgba(0,0,0,.14);
+  transition:transform .18s,background .2s,border-color .2s,box-shadow .2s;
 }
+.theme-toggle:hover{transform:translateY(-1px)}
+.theme-toggle:focus-visible{outline:2px solid var(--copper);outline-offset:2px}

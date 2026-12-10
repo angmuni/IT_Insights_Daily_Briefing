@@ -61,6 +61,38 @@ ISSUES = {
 
 ORDER = ["2026-12-11", "2026-12-10"]
 
+THEME_HEAD = """<script>
+  /* 밝은 종이 테마가 기본. 저장된 선택이 다크일 때만 data-theme을 건다. */
+  try{ if(localStorage.getItem('brief_theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}
+</script>"""
+
+THEME_BUTTON = """<button id="themeBtn" class="theme-toggle" type="button" aria-label="다크 모드로 전환" title="다크 모드로 전환">🌙</button>"""
+
+THEME_JS = """<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  function paint() {
+    var dark = isDark();
+    btn.textContent = dark ? '☀️' : '🌙';
+    var label = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+    if (meta) meta.setAttribute('content', dark ? '#11161c' : '#f7f4ee');
+  }
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    try { localStorage.setItem('brief_theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>"""
+
 
 def slug(text: str) -> str:
     t = re.sub(r"[^\w\s가-힣-]", "", text).strip()
@@ -125,6 +157,7 @@ def build_issue_html(date_iso: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ee">
 <title>{meta['title']} — THE DAILY BRIEF · {date_iso}</title>
 <meta name="description" content="{html.escape(meta['dek'])}">
 <meta property="og:title" content="{meta['title']} — THE DAILY BRIEF">
@@ -134,9 +167,11 @@ def build_issue_html(date_iso: str) -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
+{THEME_HEAD}
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
+{THEME_BUTTON}
 <header class="hero">
   <div class="hero-inner">
     <div class="masthead">
@@ -191,6 +226,7 @@ addEventListener('scroll', () => {{
   bar.style.transform = `scaleX(${{p}})`;
 }}, {{passive: true}});
 </script>
+{THEME_JS}
 </body>
 </html>
 """
@@ -213,6 +249,7 @@ def build_index_html() -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ee">
 <title>THE DAILY BRIEF — AI·IT 매거진</title>
 <meta name="description" content="매일 아침 AI·IT·펌웨어 뉴스를 잡지처럼 정리하는 웹 매거진.">
 <meta property="og:title" content="THE DAILY BRIEF — AI·IT 매거진">
@@ -221,8 +258,10 @@ def build_index_html() -> str:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+{THEME_HEAD}
 </head>
 <body class="home">
+{THEME_BUTTON}
 <header class="hero home-hero">
   <div class="hero-inner">
     <div class="masthead">
@@ -266,6 +305,7 @@ def build_index_html() -> str:
 <footer class="site-foot">
   <p>THE DAILY BRIEF · 매일 아침 AI·IT 브리핑 · GitHub Pages</p>
 </footer>
+{THEME_JS}
 </body>
 </html>
 """

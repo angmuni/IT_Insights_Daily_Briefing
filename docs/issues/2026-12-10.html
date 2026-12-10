@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ee">
 <title>값이 먼저 꺾였다 — THE DAILY BRIEF · 2026-12-10</title>
 <meta name="description" content="낸드 현물가 한 주에 20.46% 폭락, 계약가도 2년 만에 첫 하락. 같은 날 HBM4는 두 배가 됐다. 구글은 러스트 검증기 Anneal을, 웨이트 스페이스 랩스는 모델의 모델 Theta를, 영국 AISI는 오픈웨이트 Kimi K3.1 Pro의 프런티어급 사이버 능력을 내놨다.">
 <meta property="og:title" content="값이 먼저 꺾였다 — THE DAILY BRIEF">
@@ -12,9 +13,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
+<script>
+  /* 밝은 종이 테마가 기본. 저장된 선택이 다크일 때만 data-theme을 건다. */
+  try{ if(localStorage.getItem('brief_theme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}
+</script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
+<button id="themeBtn" class="theme-toggle" type="button" aria-label="다크 모드로 전환" title="다크 모드로 전환">🌙</button>
 <header class="hero">
   <div class="hero-inner">
     <div class="masthead">
@@ -404,6 +410,30 @@ addEventListener('scroll', () => {
   const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
   bar.style.transform = `scaleX(${p})`;
 }, {passive: true});
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  function paint() {
+    var dark = isDark();
+    btn.textContent = dark ? '☀️' : '🌙';
+    var label = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+    if (meta) meta.setAttribute('content', dark ? '#11161c' : '#f7f4ee');
+  }
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    try { localStorage.setItem('brief_theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
 </script>
 </body>
 </html>
