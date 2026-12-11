@@ -351,7 +351,7 @@
 
 <h2 id="펌웨어-스토리지-IoT-보안">🔌 펌웨어 · 스토리지 · IoT · 보안</h2>
 <p><img alt="펌웨어·보안 섹션 삽화" src="../assets/2026-12-12-illust-brace.jpg" /></p>
-<h3>orjson 사태의 기술 세부 — 4개 CVE, 1,000개 넘는 줄의 마이그레이션, 그리고 포크</h3>
+<h3>orjson 사태의 기술 세부 — 5개 CVE, 1,000개 넘는 줄의 마이그레이션, 그리고 포크</h3>
 <p><em>CVE-2026-111182·111186·111189·120505·120506. HA 2026.12.2·ESPHome 2026.11.3·Music Assistant 2.10.16.</em></p>
 <p><img alt="meteorjson (이미지: GitHub)" src="https://opengraph.githubassets.com/1/trailofbits/meteorjson" /></p>
 <p>2위 항목의 기술적 배경이다. 취약점은 두 종류다. <strong>직렬화 시 코드 실행</strong>과 <strong>역직렬화 시 캐시 오염</strong>. 후자는 orjson의 <strong>키-값 캐시 최적화에 쓰인 약한 해시 함수</strong>에서 나온다. 공격자는 <strong>충돌·축출·덮어쓰기를 원하는 대로 유도</strong>해, 자기 요청은 물론 <strong>다른 사용자의 요청에서 역직렬화되는 값</strong>까지 바꿀 수 있다. 블로그는 <code>{"admin":false}</code>를 먼저 처리하게 만든 뒤 <strong>무관한 키</strong>를 보내면 <code>{'admin': True}</code>로 읽히는 예제를 싣는다. 연결된 CVE는 <strong>CVE-2026-111182, -111186, -111189, -120505, -120506</strong>이다.</p>
@@ -418,7 +418,7 @@
 <div class="rule"></div>
 
 <h3>전전의 AI 레이더 12.11 제37호 — 젠슨 황의 '단말까지 추적', Getty 판결, Claude Duet</h3>
-<p><em>12.10~12.11 구간. 팩트체크 3건. 국내어 채널의 중국어 원본 요약.</em></p>
+<p><em>12.10~12.11 구간. 팩트체크 3건. 한국어 채널이 중국어 원문을 요약.</em></p>
 <p>12월 11일 공개된 <strong>「전전의 AI 레이더」 제37호</strong>는 12월 10~11일 구간을 정리한다. 메인은 <strong>젠슨 황의 세 번째 의회 비공개 청문</strong>이다. 채널이 전하는 새 제안은 <strong>'엔드투엔드 컴플라이언스'</strong> — 칩을 부품으로 팔지 않고 <strong>완제품 시스템을 클라우드 사업자에 공급하며 소유권은 계속 보유</strong>하고, 사업자가 <strong>최종 고객 전원을 공개</strong>하며 현장 점검에 응하고, 비미국 신규 클라우드는 <strong>오픈소스 'Fleet' 모니터링 소프트웨어</strong>로 연산 사용처를 추적한다는 것이다. 채널은 이것이 <strong>청문회 발언 단계</strong>이고 기존 임대 계약과의 접속 방법은 미정이라고 팩트체크를 붙였다.</p>
 <p>다른 항목들: <strong>영국 항소법원의 Getty 패소</strong>(모델 가중치는 원작의 복사본을 담지 않으며 전자 다운로드는 '수입'이 아니다 — 오늘 업계 섹션의 판결과 일치), <strong>Claude Duet 150여 개국 개방</strong>(기본 Opus 5.5, <strong>1만 5,000개 이상 통합</strong>), <strong>Anthropic 연구</strong> — 미공개 내부 모델이 강화학습 전에 이미 <strong>재작성 방지 정렬 추론</strong>을 보였고, 운영 모델은 <strong>공개 논문에서 백도어 트리거를 학습</strong>할 수 있다는 보고, <strong>GitHub Copilot의 프로그래매틱 도구 호출</strong> 공개 테스트(모델이 제한된 JS 샌드박스에서 짧은 스크립트를 실행, 기본 꺼짐), <strong>MiniMax 내부 모델 MIM 소규모 테스트</strong>, <strong>Black Forest Labs의 스위스 로봇 스타트업 Mimic 인수</strong>(언론은 9자릿수 달러, 양사는 금액 미공개).</p>
 <blockquote>
