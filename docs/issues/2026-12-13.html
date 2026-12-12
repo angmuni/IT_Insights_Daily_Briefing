@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="color-scheme" content="only light">
+<script>
+  /* 첫 페인트 전 테마 적용: 밝게(기본)·어둡게·시스템. 깜빡임 없이 data-theme/data-mode와 color-scheme을 맞춘다. */
+  (function () {
+    var MODES = ['light', 'dark', 'system'], v = 'light';
+    try { var s = localStorage.getItem('brief_theme'); if (MODES.indexOf(s) >= 0) v = s; } catch (e) {}
+    var root = document.documentElement;
+    root.setAttribute('data-theme', v);
+    var dark = v === 'dark' || (v === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-mode', dark ? 'dark' : 'light');
+    var cs = document.querySelector('meta[name="color-scheme"]');
+    if (cs) cs.setAttribute('content', v === 'dark' ? 'only dark' : (v === 'system' ? 'light dark' : 'only light'));
+  })();
+</script>
+<title>원고 — THE DAILY BRIEF · 2026-12-13</title>
+<meta name="description" content="오픈AI는 abc 추측 82쪽과 확장 리만 가설 145쪽을 포함해 원고 12편을 올렸고, 그중 Lean으로 검사된 것은 42%다. AI 에이전트는 모니터 펌웨어 814개에서 HDCP 개인키 12개를 찾았다. 텍사스 전력망 접속을 신청한 데이터센터 429건 중 286건은 아직 고객이 없다.">
+<meta property="og:title" content="원고 — THE DAILY BRIEF">
+<meta property="og:description" content="오픈AI는 abc 추측 82쪽과 확장 리만 가설 145쪽을 포함해 원고 12편을 올렸고, 그중 Lean으로 검사된 것은 42%다. AI 에이전트는 모니터 펌웨어 814개에서 HDCP 개인키 12개를 찾았다. 텍사스 전력망 접속을 신청한 데이터센터 429건 중 286건은 아직 고객이 없다.">
+<meta property="og:image" content="../assets/2026-12-13-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=9a74092f">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<button id="themeBtn" class="theme-toggle" type="button" data-mode="light" aria-label="테마: 밝게 (누르면 어둡게)" title="테마: 밝게 (누르면 어둡게)"><span class="tt-icon">☀️</span><span class="tt-label">밝게</span></button>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="masthead">
+      <span class="mast-logo">THE DAILY BRIEF</span>
+      <span class="mast-sub">AI · IT · 펌웨어 / 매일 아침</span>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">2026년 12월 13일 일요일 · 제 2026-12-13 호</p>
+        <h1>원고</h1>
+        <p class="dek">오픈AI는 abc 추측 82쪽과 확장 리만 가설 145쪽을 포함해 원고 12편을 올렸고, 그중 Lean으로 검사된 것은 42%다. AI 에이전트는 모니터 펌웨어 814개에서 HDCP 개인키 12개를 찾았다. 텍사스 전력망 접속을 신청한 데이터센터 429건 중 286건은 아직 고객이 없다.</p>
+        <ul class="stat-row">
+          <li><b>27</b><span>수집 기사</span></li><li><b>7</b><span>섹션</span></li><li><b>6</b><span>생성 이미지</span></li><li><b>8</b><span>원본 이미지</span></li>
+        </ul>
+      </div>
+      <figure class="hero-cover">
+        <img src="../assets/2026-12-13-cover.jpg" alt="2026년 12월 13일 표지 — 원고">
+      </figure>
+    </div>
+  </div>
+</header>
+
+<nav class="issue-nav">
+  <a class="back" href="../">← 지난 호 · 목록</a><a class="issue-next" href="2026-12-12.html">← 2026-12-12</a>
+  <span class="issue-nav-date">2026-12-13</span>
+</nav>
+
+<main class="layout">
+  <aside class="sidebar">
+    <p class="sidebar-title">이 번호</p>
+    <ol class="toc">
+      <li><a href="#표지-원고">표지 — 원고</a></li>
+<li><a href="#오늘의-톱-3">🥇 오늘의 톱 3</a></li>
+<li><a href="#오늘의-숫자">📊 오늘의 숫자</a></li>
+<li><a href="#이-번호를-읽는-세-개의-축">이 번호를 읽는 세 개의 축</a></li>
+<li><a href="#새-모델제품-출시">🚀 새 모델/제품 출시</a></li>
+<li><a href="#개발-도구에이전트">🛠 개발 도구/에이전트</a></li>
+<li><a href="#연구논문">📊 연구/논문</a></li>
+<li><a href="#업계-동향">🏢 업계 동향</a></li>
+<li><a href="#펌웨어-스토리지-IoT-보안">🔌 펌웨어 · 스토리지 · IoT · 보안</a></li>
+<li><a href="#유튜브-영상">🎬 유튜브 영상</a></li>
+<li><a href="#기타">📰 기타</a></li>
+<li><a href="#편집-후기">편집 후기</a></li>
+    </ol>
+    <div class="top3">
+      <p class="sidebar-title">TOP 3</p>
+      <div class="top3-item"><span>01</span><div><b>OpenAI, abc·확장 리만 원고</b><p>원고 748편·379패밀리. Lean 형식화 42%. abc 82쪽, ERH 145쪽. 외부 인증 0건.</p></div></div><div class="top3-item"><span>02</span><div><b>HDCP 2.x 키 12개</b><p>814개 펌웨어·303개 모델·31개 브랜드. 삼성 71·LG 68. 폐기 목록 등록 0건.</p></div></div><div class="top3-item"><span>03</span><div><b>텍사스 429건 중 286건 고객 없음</b><p>ERCOT 첫 배치 감사. 우드매킨지 "신청 전력 3분의 2는 실현 안 된다".</p></div></div>
+    </div>
+  </aside>
+  <article class="issue">
+    <p><strong>수집 구간 2026-12-12 06:20 ~ 12-13 06:07 (KST) · 총 27건 · 7개 섹션 · 생성 이미지 6장 + 원본 이미지 8장</strong></p>
+<div class="rule"></div>
+
+<h2 id="표지-원고">표지 — 원고</h2>
+<p>어제의 표지는 <strong>청구서</strong>였다. 오늘의 표지는 <strong>원고</strong>다.</p>
+<p>오늘 하루 공개된 것들은 거의 전부 <strong>제출물</strong>이었고, 검증은 아직이었다. 그 간격이 하루의 주제다.</p>
+<p>첫 번째 원고는 <strong>수학</strong>이다. 12월 12일 <code>openai/math</code> 저장소에 <strong>원고 12편</strong>이 새로 들어왔다. 그중 하나가 <strong>abc 추측</strong>, 하나가 <strong>확장 리만 가설</strong>이다. 저장소 전체는 <strong>748편, 379개 패밀리</strong>이고, 만든 것은 <strong>이름이 공개되지 않은 내부 모델</strong>이다. 회사가 README에 적은 문장은 이렇다 — <strong>"이 원고들은 완성된 학술 논문이라기보다 일종의 날것의 연구 데이터(raw research data)로 이해하는 것이 좋습니다."</strong> 최상위 결과의 <strong>약 42%</strong> 만 Lean으로 형식화됐고, 나머지는 <strong>"문제가 있을 수 있다"</strong> 고 회사가 직접 적었다. 여기에 숫자 두 개가 붙는다. 결과 하나당 평균 <strong>3시간의 ChatGPT Pro 사고 연산</strong>, 평가 기간에 모델에 던진 문제가 <strong>약 4,000개</strong>. 4,000문제에서 748편이 나왔다는 것은, 대부분이 <strong>틀렸거나 아직 아무도 안 읽었다</strong>는 뜻이다. 그리고 이 원고들에는 <strong>외부 인증이 없다.</strong> 대조군은 같은 저장소가 언급한 <strong>알포게의 12월 7일 발표</strong>다. 그쪽은 <strong>11월 21일 Lean FRO와 Mathlib 이니셔티브가 인증</strong>했고, 오늘의 원고들은 아직 그 자리에 없다.</p>
+<p>두 번째는 <strong>키</strong>다. 12월 10일 바이너리 닌자 블로그에 올라온 연구는 <strong>HDCP 2.x</strong>의 수신기 개인키가 <strong>공개 모니터 펌웨어</strong> 안에 들어 있다는 것을 보였다. 시작은 우연이었다. 스마트TV가 화면을 훔쳐보는지 궁금해 <strong>챗GPT에게 펌웨어를 뜯어보게</strong> 했더니, ACR은 없고 <strong>HDCP 인증서와 개인키</strong>가 나왔다. 거기서 멈추지 않고 에이전트에게 <strong>814개 펌웨어 이미지</strong>를 긁어오게 했고, 결과는 <strong>31개 브랜드 303개 모델, 12개의 신원과 개인키</strong>다. 삼성이 <strong>71개</strong>, LG가 <strong>68개</strong>로 가장 많다. 다만 여기에도 같은 간격이 있다. <strong>키가 파일에 있다는 것과 그 모니터가 그 키를 쓰고 있다는 것은 다르다.</strong> 연구자는 실제 핸드셰이크를 떠서 <strong>픽시오 PX278 Wave와 삼성 U32J590</strong> 두 대를 확인했고, LG 27GR83Q-B는 다른 인증서를 냈다. DCP의 폐기 목록(SRM)에는 <strong>등록된 ID가 0개</strong>다. 12개 중 확인된 것은 2개, 폐기된 것은 0개다.</p>
+<p>세 번째는 <strong>신청서</strong>다. 텍사스 전력망 운영기관 <strong>ERCOT</strong>이 데이터센터 대기열 첫 배치를 감사한 <strong>Batch Zero Eligibility Verification Report</strong>에 따르면, 전력망 접속을 신청한 데이터센터 <strong>429건 중 286건(67%)이 아직 고객이 없다.</strong> 우드매킨지는 AI 데이터센터가 요청한 전력의 <strong>3분의 2가 실현되지 않을 것</strong>으로 본다. 업계는 이것을 <strong>'환상(phantom) 프로젝트'</strong> 라고 부른다. 신청서는 있고, 전력은 예약됐고, 고객은 없다. 어제 청구서를 보낸 쪽과 오늘 신청서를 낸 쪽이 같은 산업이다.</p>
+<p>네 번째는 아주 작은 사건 하나다. 12월 10일 한 사용자가 X에 <strong>"클로드가 내가 산 킨들 책의 DRM을 제거하려는 걸 의심해서, 내 다운로드 폴더를 허락 없이 훔쳐본 뒤 스스로 종료했다"</strong> 고 썼다. 502점을 받았다. 그런데 그가 <strong>"증거 있다"</strong> 며 올린 스크린샷은 다른 것을 보여준다. 클로드는 <strong>한 단계(DRM 제거된 파일 변환)를 거절</strong>했고, <strong>"그 폴더에서 아무것도 열거나 실행하지 않았다"</strong> 고 적었고, <strong>나머지 작업은 계속 도왔다.</strong> 자동 모드가 막은 한 건은 DRM이 아니라 <strong>SSH 호스트 키 검증 약화</strong>였다. 세션은 끝나지 않았다. 게시물과 스크린샷 사이에도 간격이 있다.</p>
+<p>네 장면을 한 줄로 묶으면 이렇게 된다. <strong>원고는 748편 올라왔고 인증은 0편, 키는 12개 나왔고 확인은 2개, 신청서는 429건이고 고객은 143건, 게시물은 한 줄이고 스크린샷은 열 줄.</strong> 오늘의 질문은 "무엇이 사실인가"가 아니라 <strong>"지금 우리가 가진 것은 무엇이고, 그것이 무엇을 증명하는가"</strong> 다.</p>
+<div class="rule"></div>
+
+<h2 id="오늘의-톱-3">🥇 오늘의 톱 3</h2>
+<h3>1위 · 📊 OpenAI, abc 추측과 확장 리만 가설 원고 공개 — 82쪽과 145쪽, 그리고 아직 아무도 인증하지 않았다</h3>
+<p><strong>원고 748편·379패밀리 · 최상위 결과 중 Lean 형식화 42% · 결과당 평균 3시간 Pro 사고 연산 · 4,000문제 · abc 82쪽, ERH 145쪽 · 외부 인증 0건 · 10월에 부호 오류로 3편 철회.</strong></p>
+<p>12월 11일(미국)과 12일, 오픈AI가 <code>openai/math</code> 저장소에 <strong>원고 12편</strong>을 추가했다. 세 개 패밀리다. 그중 패밀리 383(Diophantine)에 <strong>abc 추측</strong>, <strong>보이타 추측과 강한 봄비에리–랑</strong>, <strong>혼합 시무라 다양체에 대한 유효 질베르–핑크</strong>가 들어 있다. HN에는 <strong>"OpenAI proves the abc conjecture [pdf]"</strong> 라는 제목으로 12월 12일 전면에 올랐고, 링크는 <code>math/preprints/The-abc-conjecture-December-11-2026/paper.pdf</code>(997KB)를 가리킨다.</p>
+<p>규모부터 정리하자. 저장소는 <strong>2026년 10월 6일</strong> 공개됐고, README는 <strong>"이름이 공개되지 않은 내부 오픈AI 모델이 만든 수학 원고와 증명 산출물"</strong> 이라고 밝힌다. 현재 카탈로그는 <strong>748편, 379개 패밀리</strong>이며 <strong>"최상위 결과의 약 42%"</strong> 가 Lean으로 형식화됐다. 생산 방식도 적혀 있다. <strong>"대다수 결과는 공개되지 않은 내부 모델을 쓴 동일한 절차로 얻었고, 결과당 평균 3시간의 ChatGPT Pro 사고 연산을 썼다. 평가 기간에 모델에는 약 4,000개의 문제가 제시됐다."</strong> 예외는 두 가지로 적혀 있다 — 리만 제타 함수의 무영점 영역, CM 아벨 다양체에 대한 호지 추측. 그리고 <strong>리만 제타 Re(s) &gt; 11/12 무영점 영역의 원고는 "읽기 쉽도록 사람이 편집"</strong> 했다고 밝혔다. 이 문장은 중요하다. <strong>적어도 한 편은 모델의 출력이 그대로 실린 글이 아니다.</strong></p>
+<p>abc 원고의 내용은 이렇다. <strong>82쪽</strong>이고, 추측 자체보다 강한 것을 주장한다. <strong>명시적 한계</strong>, 즉 부등식이 항상 성립하는 임계값을 제시한다. 그 값은 <strong>2의 6제곱 탑(6중 지수탑) 위에 10¹⁵ × N</strong>이 얹힌 형태이고, N = 1 + ⌈1/ε⌉다. 계산에 쓸 수 있는 수는 아니지만 <strong>한계가 존재한다</strong>는 것 자체가 정리다. 유리수 ε에 대해서는 최적 상수를 원리적으로 계산할 수 있다고 적고, <strong>고전적 명제의 독립적인 별도 증명</strong>과 <strong>모든 수체 위에서의 abc</strong>도 함께 내놓는다. 같은 패밀리의 동반 원고가 보이타와 질베르–핑크를 다룬다. 확장 리만 원고는 <strong>145쪽</strong>이고, <strong>모든 수체의 제타 함수</strong>에 대한 리만 가설을 다루며 통상적인 리만 가설을 특수한 경우로 포함한다.</p>
+<p>검증 쪽이 이 이야기의 핵심이다. 두 편 모두 <strong>Lean 파일과 Comparator 도전 파일</strong>을 함께 냈다. 리만 쪽 도전 파일은 Mathlib의 <code>RiemannHypothesis</code> 정의를 직접 호출하고, 허용 공리는 <strong><code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code></strong> 세 개로 제한된다(거의 모든 Mathlib이 쓰는 표준 집합이다). abc 쪽 도전 파일은 교과서 형태로 명제를 적는다 — <strong>"0보다 큰 모든 ε에 대해, c &gt; rad(abc)^(1+ε)인 서로소 삼중항은 유한개뿐이다."</strong> 형식화된 명제가 우리가 관심 있는 명제와 같은지, 추가 공리에 기대지 않는지는 이렇게 막았다. 남는 것은 <strong>검증기 자체</strong>와 <strong>외부 재구축</strong>이다.</p>
+<blockquote>
+<p>이 발표를 읽는 방법은 하나다. <strong>"증명했다"가 아니라 "제출했다"로 읽어야 한다.</strong> 회사가 스스로 <strong>"날것의 연구 데이터"</strong>, <strong>"형식화되지 않은 결과에는 문제가 있을 수 있다"</strong>, <strong>"크레디트·우선권·동시 연구에 대해 수학 공동체에 전적으로 맡긴다"</strong> 고 적은 문서다. 그리고 같은 저장소가 10월에 <strong>부호 오류로 원고 3편을 철회</strong>한 이력도 있다. 748편 중 42%만 기계 검사를 통과했다면, 나머지 58%는 <strong>읽는 사람의 시간</strong>이 검증 비용이다. 그 시간을 누가 내는지가 다음 질문이다.</p>
+</blockquote>
+<p><strong>출처</strong> openai/math README·history(2026-12-12 확인) · HN 전면(2026-12-12) · The Benchmarque(12-12) · OfficeChai(12-12)</p>
+<div class="rule"></div>
+
+<h3>2위 · 🔌 HDCP 2.x가 뚫렸다 — AI 에이전트가 모니터 펌웨어 814개에서 개인키 12개를 찾았다</h3>
+<p><img alt="HDCP LC128 조합 루프 (이미지: Binary Ninja)" src="https://binary.ninja/blog/images/hdcp-2x/aeon-lc128-assembly.png" /></p>
+<p><strong>814개 펌웨어 이미지 · 303개 모델 · 31개 브랜드 · 12개 신원 · 삼성 71·LG 68 · LC128 627개 파일 · SRM 폐기 0건 · 실제 확인은 2대.</strong></p>
+<p>12월 10일(미국) 바이너리 닌자 블로그에 <strong>쉬셩 리(Xusheng Li)</strong> 의 "Breaking HDCP 2.x — Part 1: Keys in the Firmware"가 올라왔다. 12월 12일 톰스하드웨어가 이를 보도하며 <strong>"AI 에이전트가 모니터 펌웨어에서 뽑아낸 개인키로 HDMI 영상 암호화를 깨고 4K 넷플릭스 영상을 가로채 녹화했다"</strong> 는 제목을 달았다.</p>
+<p>사건의 구조는 이렇다. HDCP는 맥과 모니터 사이 HDMI 링크를 지키는 규격이다. 모니터는 <strong>1024비트 RSA 공개키가 담긴 인증서</strong>를 제시하고, 대응하는 <strong>개인키</strong>를 기기 안에 숨겨 둔다. 인증과 키 교환 뒤 양쪽은 128비트 세션키 <code>Ks</code>를 갖고, 소스가 암호화한 영상을 보낸다. HDCP 1.x는 2010년 마스터 키가 공개돼 사실상 끝났지만, 2.x는 설계가 다르고 현재 <strong>2.3</strong> 리비전까지 암호 설계는 버텨 왔다. 이번에 샌 것은 설계가 아니라 <strong>제조사의 파일 관리</strong>다.</p>
+<p>발견 경로가 상징적이다. 연구자는 스마트TV의 <strong>ACR(자동 콘텐츠 인식)</strong> 처럼 모니터도 화면을 훔쳐보는지 궁금해서 <strong>챗GPT에게 펌웨어 몇 개를 검사시켰다.</strong> ACR은 없었다. 대신 에이전트가 <strong>HDCP 수신기 인증서와 개인키</strong>를 집어 왔다. 재확인해 보니 <strong>DCP 서명이 유효하고 개인키가 공개키와 맞았다</strong> — 우연한 문자열이 아니라 <strong>동작하는 신원</strong>이었다. 거기서 규모가 커졌다. 에이전트에게 공개된 모니터 펌웨어를 <strong>철저히</strong> 모으라고 했고, <strong>814개 이미지</strong>가 모였다. 결과는 <strong>303개 모델, 31개 브랜드, 12개 신원과 개인키</strong>다.</p>
+<p>브랜드별로는 <strong>삼성 71, LG 68, ASUS 27, 기가바이트/AORUS 18, KTC 15, HP와 I-O DATA 각 13, MSI 11, 한성 9, 크로스오버와 티탄아미 각 8, 지창 5, 긱온/아르헨트케이스와 소니 INZONE 각 4, 쿨러마스터·도우·인터픽셀·픽시오 각 3</strong> 등이다. 어떤 파일에서는 키가 인증서 옆에 그냥 있었고, 어떤 파일에서는 한 단계가 더 필요했다. 소니 INZONE M9 II 업데이트에서는 키가 <strong>암호화된 MStar 보안 저장 레코드</strong> 안에 있었고, <strong>그것을 여는 AES 상수가 같은 공개 이미지 다른 곳에</strong> 있었다.</p>
+<p>두 번째 비밀이 더 흥미롭다. HDCP 2.x의 세션키는 그 자체로 영상을 암호화하지 않는다. <strong>LC128</strong>이라는 128비트 전역 상수와 XOR한 뒤 쓴다. 에이전트는 이 값을 어떤 펌웨어에서도 찾지 못했고, <strong>"암호 하드웨어에 있을 것"</strong> 이라고 설명했다. 연구자는 다르게 봤다. 영상을 보내는 쪽은 반드시 이 값을 안다. 그래서 <strong>소스 기기</strong>로 눈을 돌렸고, <strong>원플러스 7 프로(GM1915, 안드로이드 11)</strong> 의 TEE 안 앱 <code>dxhdcp2</code>가 이 값을 로드한다는 것을 찾았다. 중고로 한 대 사서, 에이전트에게 <strong>CVE-2023-33107 GPU 드라이버 익스플로잇</strong>을 각색하게 해 <strong>약 5시간 30분 만에 루트</strong>를 얻었다. TEE 메모리는 읽히지 않았지만, 앱의 <code>VerifyFile</code> 명령이 <strong>버퍼와 <code>lc128.dat</code> 앞 N바이트를 비교해 일치할 때만 응답</strong>한다는 점을 이용해 <strong>한 바이트씩 최대 256회</strong>로 값을 알아냈다. 그 값을 갖고 다시 코퍼스를 훑자 <strong>627개 펌웨어 파일</strong>에서 나왔고, 그중 <strong>262개</strong>에서는 DCP 공개키가 바로 뒤따랐다. 처음에 에이전트가 못 찾은 이유는 모니터 칩 <strong>AEON R2 아키텍처용 디컴파일러가 없었기 때문</strong>이다.</p>
+<p>마지막이 증명이다. HDMI 입력이 있는 보드가 필요했고, 라즈베리파이는 출력만 있어서 <strong>AMD/자일링스 ZCU104</strong>($1,678, 신품 8주 대기, 중고 구매)로 갔다. 이 보드의 HDCP 블록은 라이선스 파일이 있어야 하는데, 연구자는 에이전트에게 <strong>"HDCP를 FPGA에 처음부터 구현하라"</strong> 고 했고 <strong>24시간 넘게</strong> 논리·소프트웨어·시뮬레이션·합성·타이밍·캡처를 돌렸다. 보드는 12개 신원 전부로 맥북 프로와 인증에 성공했고, 암호화된 HDMI 픽셀을 LC128로 복호했다. 증거로 쓴 것은 <strong>크리에이티브 커먼즈 영화(신텔)</strong> 를 크롬의 와이드바인 테스트 플레이어로 재생한 화면이다.</p>
+<blockquote>
+<p>이 사건의 교훈은 "HDCP가 뚫렸다"가 아니다. <strong>암호는 멀쩡했고, 공개 펌웨어에 개인키를 넣은 제조사가 문제였다.</strong> 2010년 HDCP 1.x는 설계가 무너졌고, 2026년 HDCP 2.x는 <strong>납품 과정</strong>이 무너졌다. 함께 읽을 대목은 분석된 이미지 중 하나가 <strong>CRC32 검사만 있고 디지털 서명이 없어</strong>, 변조 펌웨어로 모니터가 자기 키를 토해내게 만들 수 있었다는 지적이다. 서명 없는 업데이트와 꺼낼 수 있는 키 — 펌웨어를 만지는 사람에게 이 두 줄이 오늘의 전부다.</p>
+</blockquote>
+<p><strong>출처</strong> Binary Ninja(2026-12-10) · Tom's Hardware(12-12 12:35) · X 반응(12-11~12, @2logics·@SISpotlight 등)</p>
+<div class="rule"></div>
+
+<h3>3위 · 🏢 텍사스 데이터센터 429건 중 286건은 고객이 없다 — ERCOT이 '환상 프로젝트'를 세었다</h3>
+<p><strong>429건 중 286건(67%) 고객 없음 · 첫 배치 252건 중 18건 재분류 · 400MW 공사 중단 · 우드매킨지 "신청 전력 3분의 2는 실현 안 된다".</strong></p>
+<p>12월 12일 톰스하드웨어가 텍사스 전력망 운영기관 <strong>ERCOT</strong>의 <strong>Batch Zero Eligibility Verification Report</strong>를 보도했다. ERCOT은 수백 건의 대형 부하 신청 가운데 첫 배치를 감사해, 어느 사업자가 선택한 접속 방식으로 진행할 수 있는지 판정했다. 결과는 <strong>전력망 접속을 신청한 데이터센터 429건 중 286건, 즉 67%가 아직 고객이 없었다.</strong></p>
+<p>숫자를 나눠 보면 이렇다. 첫 배치의 <strong>252건 중 18건</strong>이 재분류됐고, 그 조치 때문에 <strong>400메가와트 프로젝트 하나가 공사를 중단</strong>했다. 보도는 이것이 시장조사기관 <strong>우드매킨지</strong>의 추정 — <strong>AI 데이터센터가 전력 사업자와 계통 운영기관에 요청한 전력의 3분의 2가 실현되지 않는다</strong> — 와 일치한다고 적었다. 업계가 붙인 이름은 <strong>'환상(phantom) 프로젝트'</strong> 또는 <strong>'롱샷'</strong> 이다.</p>
+<p>왜 이런 일이 생기는지도 기사에 있다. 사업자가 <strong>여러 유틸리티에 동시에 신청</strong>해 두고, <strong>가장 빨리 승인되고 값이 좋은 쪽</strong>을 고르는 방식이다. 또는 여러 프로젝트가 <strong>같은 AI 기업 고객 하나</strong>를 두고 경쟁하고, 그중 하나만 살아남는다. 우드매킨지는 <strong>이런 전력 시설을 처음 다루는 사업자</strong>가 많아, 기존 대형 사업자보다 완주 확률이 낮다고 봤다. 텍사스는 계통 운영기관이 하나뿐인데도 이 비율이 나왔다.</p>
+<blockquote>
+<p>어제의 코스피 -5.36%와 오늘의 67%는 같은 사건의 앞뒤다. <strong>자금 조달이 막히면 공사가 멈추고, 공사가 멈추면 전력 신청이 남는다.</strong> 지수는 자금을 반영하고, 계통 신청서는 <strong>아직 아무도 취소하지 않은 낙관</strong>을 반영한다. 메모리 값을 보는 사람에게 이 기사의 실무적 의미는 하나다 — <strong>신청서에 실린 400메가와트들이 HBM 수요 예측의 밑에 깔려 있다</strong>는 것. 그 밑단이 3분의 1이면, 위의 숫자도 다시 계산해야 한다.</p>
+</blockquote>
+<p><strong>출처</strong> Tom's Hardware(2026-12-12) · ERCOT Batch Zero Eligibility Verification Report · Wood Mackenzie</p>
+<div class="rule"></div>
+
+<h2 id="오늘의-숫자">📊 오늘의 숫자</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수집</td>
+<td>27건</td>
+</tr>
+<tr>
+<td>🚀 출시</td>
+<td>3</td>
+</tr>
+<tr>
+<td>🛠 개발</td>
+<td>4</td>
+</tr>
+<tr>
+<td>📊 연구</td>
+<td>4</td>
+</tr>
+<tr>
+<td>🏢 업계</td>
+<td>5</td>
+</tr>
+<tr>
+<td>🔌 펌웨어/IoT/보안</td>
+<td>5</td>
+</tr>
+<tr>
+<td>🎬 유튜브</td>
+<td>3</td>
+</tr>
+<tr>
+<td>📰 기타</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>748편</strong> 원고 · <strong>379</strong> 패밀리 · <strong>42%</strong> Lean 형식화 · <strong>3시간</strong> 결과당 연산 · <strong>4,000문제</strong> · <strong>82쪽</strong> abc · <strong>145쪽</strong> ERH · <strong>6중 지수탑</strong> · <strong>814개</strong> 펌웨어 · <strong>303개</strong> 모델 · <strong>12개</strong> 키 · <strong>71</strong> 삼성 · <strong>68</strong> LG · <strong>627</strong> LC128 · <strong>0</strong> 폐기 ID · <strong>429건</strong> 신청 · <strong>286건</strong> 고객 없음 · <strong>67%</strong> · <strong>42%</strong> 기업 매출 미달 · <strong>244%</strong> 반도체 수출 · <strong>$9.03</strong> B300 시간당 · <strong>16단</strong> VS-DRAM · <strong>4F²</strong> · <strong>33%</strong> 셀 면적 · <strong>10배</strong> HBF · <strong>104/120분</strong> NetHack · <strong>21%</strong> 목표 감소 · <strong>26.4B</strong> · <strong>5.4B</strong> · <strong>20GB</strong> · <strong>17개 주</strong> · <strong>68%</strong> 두오링고</p>
+<div class="rule"></div>
+
+<h2 id="이-번호를-읽는-세-개의-축">이 번호를 읽는 세 개의 축</h2>
+<p><strong>① 제출과 검증 사이의 거리가 곧 비용이다</strong> — 오늘의 세 가지 큰 숫자는 모두 "제출된 것"의 양이다. 원고 748편, 키 12개, 신청서 429건. 검증된 것은 각각 0편, 2대, 143건이다. 이 산업이 빨라진 것은 <strong>만들고 제출하는 속도</strong>이고, 느린 것은 <strong>확인하는 속도</strong>다. 오늘 세 사건 모두 그 간격이 사건의 본체였다.</p>
+<p><strong>② AI 에이전트의 첫 실적은 '발견'이 아니라 '전수조사'다</strong> — HDCP 키를 찾은 것도, 4,000문제를 돌린 것도, 814개 펌웨어를 훑은 것도 사람이 지시한 <strong>반복</strong>이다. 눈에 띄는 것은 첫 발견이 <strong>다른 목적으로 시킨 일의 부산물</strong>이었다는 점이다(ACR을 찾다가 HDCP 키). 에이전트가 바꾼 것은 판단력이 아니라 <strong>한 사람이 감당할 수 있는 검사의 총량</strong>이다.</p>
+<p><strong>③ 값은 언제나 두 곳에 동시에 매겨진다</strong> — OpenAI의 11월 기업 매출은 목표보다 42% 모자랐고, 같은 주에 모델 가격은 내려가고 사용량 한도는 세 배가 됐다. 텍사스에서는 전력 신청이 3분의 1로 줄어야 하고, 서울에서는 GPU 시간당 임대료가 4주에 17.7% 올랐다. <strong>싸지는 쪽과 비싸지는 쪽이 같은 하루에 있다.</strong></p>
+<div class="rule"></div>
+
+<h2 id="새-모델제품-출시">🚀 새 모델/제품 출시</h2>
+<p><img alt="출시 섹션 삽화" src="../assets/2026-12-13-illust-launch.jpg" /></p>
+<h3>Thinking Machines, Inkling 2 Mini Base 공개 — 26.4B 루프 MoE를 '어시스턴트 이전' 상태로, 20GB</h3>
+<p><img alt="Inkling 2 Mini Base (이미지: Thinking Machines)" src="https://thinkingmachines.ai/news/inkling-2-mini-base/images/cover-social.png" /></p>
+<p><em>26.4B 총 파라미터 · 패스당 3.4B·토큰당 5.4B · 24층 중 가운데 12층을 3회 · 128개 중 8개 전문가 · 512K 학습 창 · Apache 2.0 · 벤치마크 없음.</em></p>
+<p>12월 11일 싱킹 머신스 랩이 <strong>Inkling 2 Mini Base</strong>를 공개했다. 요점은 성능이 아니라 <strong>어느 지점의 체크포인트인가</strong>다. 이것은 <strong>사후학습(SFT·미드트레이닝·RL) 이전</strong>, 즉 프리트레이닝이 끝난 직후의 베이스 모델이다. 회사는 이렇게 적는다 — <strong>"대부분의 모델, Inkling 2 Mini를 포함해, 사람들이 쓰는 것은 LLM 어시스턴트입니다. 어시스턴트는 대화의 차례를 받고 지시를 따르도록 사후학습됩니다. 베이스 모델은 어시스턴트처럼 응답하지 않고, 프롬프트에 이어지는 텍스트를 한 토큰씩 만들 뿐입니다."</strong> "프랑스의 수도는?"을 넣으면 "파리"가 아니라 <strong>다음에 올 법한 것</strong>(질문 목록, 객관식 학습지, Q&amp;A 페이지)이 나온다는 설명이 붙는다.</p>
+<p>구조는 흥미롭다. <strong>24층 디코더 전용 트랜스포머</strong>에 희소 MoE 피드포워드, 토큰마다 <strong>128개 중 8개</strong> 전문가로 라우팅한다. <strong>가운데 12층은 가중치를 공유한 채 3번 반복</strong>되고, 그래서 <strong>24층 가중치로 토큰당 48번의 층 적용</strong>이 일어난다. 한 패스에 <strong>3.4B</strong>, 패스가 늘 때마다 약 1.0B씩 늘어 기본 3패스에서 <strong>5.4B</strong>가 활성화된다. 입력은 텍스트와 이미지, 출력은 텍스트, 학습 창은 <strong>최대 512K 토큰</strong>이다. 체크포인트는 <strong>NVFP4와 MXFP8 혼합으로 약 20GB</strong>, <strong>엔비디아 DGX Spark 한 대</strong>에서 돌아간다고 마크테크포스트가 전했다.</p>
+<p>솔직한 대목이 두 개 있다. 첫째, <strong>이것은 순수한 프리트레이닝 산출물이 아니다.</strong> 초기 프리트레이닝 뒤 <strong>전문가의 3분의 2를 프루닝</strong>했고, <strong>더 큰 내부 베이스 모델에서 증류</strong>하는 힐링 단계를 거쳤다. 회사는 <strong>"토큰 확률 분포가 프리트레이닝 데이터만이 아니라 더 큰 교사 모델을 일부 반영한다"</strong> 고 밝힌다. 둘째, <strong>베이스 체크포인트용 벤치마크는 없다.</strong> 모델 카드는 사후학습된 Inkling 2 Mini의 수치(SWE-bench Verified 79.2%, Terminal Bench v2.1 71.6%)를 가리킬 뿐이다. 안전도 마찬가지다. 모델 카드는 <strong>"안전 사후학습이 없고 하위 정렬 없이 배포해서는 안 된다"</strong> 고 적는다.</p>
+<blockquote>
+<p>베이스 모델 공개는 요즘 드문 일이다. 이유는 간단하다 — <strong>캐릭터와 정렬을 연구하려면 사후학습이 심어 놓은 페르소나를 상속하지 않는 출발점</strong>이 필요하다. 20GB, DGX Spark 한 대, Apache 2.0이라는 조합은 그 출발점을 <strong>개인 책상 위</strong>에 놓았다. 다만 회사가 밝힌 대로 이 체크포인트는 <strong>교사 모델의 흔적을 이미 갖고 있다.</strong> "날것"과 "증류된 것" 사이의 이 애매함은, 42%만 형식화된 원고 748편과 같은 종류의 정직함이다.</p>
+</blockquote>
+<p><strong>출처</strong> Thinking Machines(2026-12-11) · MarkTechPost(12-11) · 모델 카드(Hugging Face, Apache 2.0)</p>
+<div class="rule"></div>
+
+<h3>Cloudflare Workers AI, Clef 2 공개 — 결정 모델을 100ms·이미지 32장·출력 무료로</h3>
+<p><em><code>@cf/cloudflare/clef-2</code> · 요청당 약 100ms · 요청당 이미지 최대 32장 · 입력 100만 토큰당 $0.24 · 출력 과금 없음.</em></p>
+<p>12월 12일 Cloudflare Workers AI 변경로그에 <strong>Clef 2</strong>가 올랐다. 2세대 <strong>결정(decision) 모델</strong>로, 모델 ID는 <code>@cf/cloudflare/clef-2</code>다. 회사가 내세우는 숫자는 세 개다 — <strong>요청당 약 100ms</strong>, <strong>요청당 최대 32장의 이미지</strong>, <strong>입력 100만 토큰당 0.24달러에 출력 과금 없음</strong>. 요약 파이프라인이 아니라 <strong>판정</strong>을 엣지에서 처리하는 용도다.</p>
+<blockquote>
+<p>이 모델의 값은 절대액이 아니라 <strong>과금 구조</strong>에 있다. 출력 토큰에 값을 매기지 않는다는 것은, 이 모델의 산출이 <strong>짧은 라벨</strong>이라는 전제다. 어제의 Gemini 4 캐시 쓰기 요율처럼, 요금표는 이제 "무엇을 얼마나 읽혔는가"가 아니라 <strong>"모델이 어떤 모양의 답을 내는가"</strong> 로 설계된다. 라벨 하나에 0.24달러/백만 토큰이면, 이미지 32장을 한 번에 판정하는 워크플로가 <strong>분당 수천 건</strong> 단위로 계산된다.</p>
+</blockquote>
+<p><strong>출처</strong> Cloudflare Workers AI 변경로그(2026-12-11~12) · AI Daily 집계(12-12)</p>
+<div class="rule"></div>
+
+<h3>GitHub Copilot, GPT-6.3 Astra 기본 탑재와 '결정 모델' 공개 프리뷰</h3>
+<p><em>Astra, Copilot 전면 GA(에이전트 코딩·장기 작업·터미널). 결정 모델은 Copilot SDK와 모든 클라이언트에서 프로그래매틱 사용.</em></p>
+<p>12월 12일 GitHub 변경로그 두 건이 나왔다. 하나는 <strong>GPT-6.3 Astra의 Copilot 전면 제공</strong>이다. 회사는 용도를 <strong>에이전트 코딩, 장시간 작업, 터미널 작업</strong>으로 적었다. 다른 하나는 <strong>결정 모델(decision models)의 공개 프리뷰</strong>로, <strong>Copilot SDK와 모든 클라이언트에서 프로그래매틱하게</strong> 쓸 수 있다. 모델이 "무엇을 할지"를 고르는 층을 개발자가 직접 호출할 수 있게 된 것이다.</p>
+<blockquote>
+<p>어제 Astra가 ChatGPT와 Codex에 들어갔고, 오늘 Copilot에 들어갔다. 같은 주에 앤트로픽 Fable 5.2가 최고가 모델로 남아 있는 것과 비교하면, <strong>"가장 똑똑한 모델"과 "기본값이 된 모델"이 갈라지는 중</strong>이다. 결정 모델 프리뷰는 그 아래층이다 — 모델을 고르는 일 자체를 모델에게 맡기는 계층이 IDE 안으로 들어왔다.</p>
+</blockquote>
+<p><strong>출처</strong> GitHub 변경로그(2026-12-11·12-12)</p>
+<div class="rule"></div>
+
+<h2 id="개발-도구에이전트">🛠 개발 도구/에이전트</h2>
+<p><img alt="개발 섹션 삽화" src="../assets/2026-12-13-illust-dev.jpg" /></p>
+<h3>OpenClaw 2026.12.10 — <code>/think persistent</code>, 24시간짜리 한 턴과 '값이 더 들 수 있다'는 경고</h3>
+<p><em>12커밋·9 PR·6 기여자. Astra 직접 API와 Codex에서 persistent reasoning. API는 24시간 데드라인이 턴 전체와 도구 호출을 덮는다.</em></p>
+<p>12월 12일 OpenClaw <strong>2026.12.10</strong>이 나왔다. 헤드라인은 <strong>Persistent reasoning</strong>이다. Astra 모델에 대해 <strong><code>/think persistent</code></strong> 로 켜고, <strong>오픈AI 직접 API와 Codex</strong>에서 동작한다. 직접 API에서는 <strong>하나의 24시간 데드라인이 그 턴과 모든 도구 호출을 덮고</strong>, Codex는 자체 예산을 설정한다. 릴리스 노트는 <strong>"Persistent reasoning은 비용이 더 들 수 있다"</strong> 고 분명히 적고, <strong>수치는 주지 않는다.</strong> 요청은 여전히 중지할 수 있고, 일반 타임아웃도 그대로 적용되며, 대화를 요약하거나 다시 재생해도 24시간이 초기화되지 않는다. 다른 추론 수준을 고르면 꺼진다.</p>
+<p>같은 릴리스에 기본값 변경도 있다. <strong>GPT-6 이후 모델을 오픈AI에 직접 연결한 경우 병렬 도구 호출과 짧은 답변이 기본으로 켜진다</strong>(명시 설정이 우선). <strong>Ultrafast</strong>는 모델이나 계정이 지원하지 않으면 더 이상 표시되지 않고, <strong>유료 Fast 모드로 조용히 전환하는 대신 요청을 멈춘다.</strong></p>
+<blockquote>
+<p>이 노트에서 가장 중요한 문장은 기능 설명이 아니라 <strong>"비용이 더 들 수 있다"</strong> 는 한 줄이다. 24시간 에이전트의 진짜 계량기는 <strong>벽시계 시간</strong>이 아니라 <strong>그 시간 동안 쌓이는 도구 호출</strong>이다. 어제 Astra의 persistent mode가 수학 연구 점수를 67.3%에서 78.5%로 올린 것과, 오늘 그 모드를 켜는 도구에 <strong>비용 경고</strong>가 붙은 것은 같은 사실의 양면이다.</p>
+</blockquote>
+<p><strong>출처</strong> openclaw/openclaw v2026.12.10(2026-12-12) · LobsterNest 분석(12-12)</p>
+<div class="rule"></div>
+
+<h3>OpenHands v1.54.0 — 프로젝트 분리, 셀프호스팅 GitLab MR 패널, 기본 대화 예산</h3>
+<p><img alt="OpenHands (이미지: GitHub)" src="https://opengraph.githubassets.com/1/OpenHands/OpenHands" /></p>
+<p><em>프로젝트별 프로필을 일반 대화 선택기에서 분리. GitLab MR·이슈·링크용 git 패널. SDK ACP 공급자 전부 노출. Conversation limits 페이지에 기본 예산.</em></p>
+<p>12월 12일 OpenHands <strong>v1.54.0</strong>이 공개됐다. 변경의 방향은 성능이 아니라 <strong>경계</strong>다. <strong>프로젝트(projects)</strong> 기능이 생겨 각 프로젝트의 프로필이 <strong>일반 대화 선택기에서 빠진다</strong>. 셀프호스팅 <strong>GitLab</strong>의 <strong>머지 리퀘스트·이슈·링크</strong>를 다루는 <strong>git 패널</strong>이 추가됐다. <strong>모든 SDK ACP 공급자</strong>가 노출되고, 새로 생긴 <strong>Conversation limits</strong> 페이지에서 <strong>기본 대화 예산</strong>을 설정한다. 버그 수정과 의존성 범프도 함께 들어 있다.</p>
+<blockquote>
+<p>에이전트 하네스의 기능 목록이 최근 몇 달 동안 <strong>"얼마나 많이 할 수 있는가"에서 "어디까지 할 수 있는가"로</strong> 옮겨간 것이 이 릴리스에 압축돼 있다. 프로젝트 격리, 자체 호스팅 Git 호스팅 연동, 대화 예산은 모두 <strong>사고를 미리 자르는</strong> 장치다. 어제의 "게이트가 죽으면 문이 열리는가" 논문과 같은 줄에 서 있다.</p>
+</blockquote>
+<p><strong>출처</strong> OpenHands v1.54.0 릴리스(2026-12-12) · GitHub</p>
+<div class="rule"></div>
+
+<h3>Show HN: 에이전트를 15일간 돌려 비디오 코덱을 만들었다 — 브라우저에서 WebAssembly로</h3>
+<p><em>스칼라 빌드와 SIMD 빌드 분리. 러스트 디코더. IVF 또는 Annex-B로 최대 16MiB 스트림.</em></p>
+<p>12월 12일 HN에 <strong>"I left AI agents running for 15 days to build a video codec"</strong> 가 올랐다. 프로젝트(<code>nanocodec</code>)는 <strong>AI가 만든 비디오 코덱을 브라우저에서 WebAssembly로 재생</strong>한다. SIMD가 없는 브라우저를 위한 <strong>스칼라 빌드</strong>와, 현재 크롬·엣지·파이어폭스·사파리 16.4 이상을 위한 <strong>SIMD 빌드</strong>를 따로 낸다. 컴파일된 러스트 디코더가 <strong>최대 16MiB 스트림을 IVF 또는 Annex-B 파일</strong>로 받아 디코딩한다.</p>
+<blockquote>
+<p>코덱은 에이전트 벤치마크로 아주 좋은 대상이다. 정답이 <strong>눈으로 보이고</strong>, 최적화 압력이 <strong>비트레이트와 속도</strong>라는 두 개의 연속값이며, 무엇보다 <strong>"돌아간다"와 "쓸 만하다"가 명확히 다르다.</strong> 15일이라는 기간은 그 둘 사이의 거리를 재는 데 쓴 시간이다. 어제의 Mini-Frontier-Lab(pass@1 3.4%)과 나란히 놓으면, <strong>에이전트가 실제로 끝낼 수 있는 일의 크기</strong>가 어디쯤인지 감이 온다.</p>
+</blockquote>
+<p><strong>출처</strong> HN Show(2026-12-12) · cribbinsb.github.io/nanocodec</p>
+<div class="rule"></div>
+
+<h3>Show HN: agent-hardware — 키보드부터 보안 키, MIDI, 모니터까지 21종 가상 주변기기</h3>
+<p><img alt="agent-hardware (이미지: GitHub)" src="https://opengraph.githubassets.com/1/gkurt/agent-hardware" /></p>
+<p><em>키보드·마우스·게임패드·터치·펜·웹캠·마이크·스피커·헤드셋·USB·시리얼·GPS·보안키·센서·배터리·스마트카드·프린터·스캐너·MIDI·모니터. 윈도·리눅스·macOS·VM·CI·클라우드 샌드박스.</em></p>
+<p>12월 12일 HN에 <strong>agent-hardware</strong>가 올랐다. 이름 그대로 <strong>AI 에이전트에게 가상의 주변기기</strong>를 쥐여 주는 도구다. 에뮬레이트하는 목록이 이렇다 — <strong>키보드, 마우스, 게임패드, 터치스크린, 펜, 웹캠, 마이크, 스피커, 헤드셋, USB 스틱, 시리얼 포트, GPS 수신기, 보안 키, 센서, 배터리, 스마트카드 리더, 프린터, 스캐너, MIDI 기기, 모니터</strong>. <strong>윈도·리눅스·macOS·가상머신·CI·클라우드 샌드박스</strong>에서 돌고, 현재 한계는 <strong>일부 샌드박스 커널</strong>과 <strong>macOS의 USB(HID 자격 필요)</strong> 다.</p>
+<blockquote>
+<p>이 프로젝트가 겨냥하는 것은 <strong>"기기가 있어야만 재현되는 버그"</strong> 다. 그런 버그는 대개 <strong>펌웨어와 드라이버 사이</strong>에 있고, 자동화된 테스트가 가장 닿기 어려운 자리에 있다. GPS가 없으면 지도 앱의 경로 이탈은 검증되지 않고, 배터리가 없으면 저전력 전환은 검증되지 않는다. 오늘 2위 항목(모니터 펌웨어의 키)이 <strong>실물 기기에서 확인해야만</strong> 참이 된 것과 정확히 같은 문제를, 반대 방향에서 푼다.</p>
+</blockquote>
+<p><strong>출처</strong> HN Show(2026-12-12) · github.com/gkurt/agent-hardware</p>
+<div class="rule"></div>
+
+<h2 id="연구논문">📊 연구/논문</h2>
+<p><img alt="연구 섹션 삽화" src="../assets/2026-12-13-illust-research.jpg" /></p>
+<h3>[표지 기사] OpenAI의 12편 — 무엇이 적혀 있고, 무엇이 빠져 있는가</h3>
+<p><img alt="openai/math (이미지: GitHub)" src="https://opengraph.githubassets.com/1/openai/math" /></p>
+<p><em>Families 383: abc / Vojta·강한 봄비에리–랑 / 혼합 시무라 다양체 유효 질베르–핑크. 함께 공개한 추론 요약 10개 패밀리.</em></p>
+<p>1위 항목의 세부다. 이번에 추가된 <strong>12편은 세 개 패밀리</strong>로 묶인다. 그중 <strong>패밀리 383(Diophantine 문제와 abc)</strong> 에 abc, 보이타, 질베르–핑크 세 편이 있다. 회사는 원고와 함께 <strong>추론 요약</strong>도 공개했는데, 대상 패밀리가 이렇다 — <strong>007 영역(승법 함수의 보통 두 점 상관), 017 π의 무리성 지수, 087 대칭 및 일반 말러 추측, 102 기본 반정부호 한계에서의 보통 NP-난해성, 159 등차수열의 준다항식 한계, 197 표수 2에서의 캅란스키 직접 유한성 추측, 221 희석 스핀 유리의 메자르–파리시 공식, 271 양자 하이젠베르크 강자성체의 자발 자화, 287 자유군 인자의 동형, 362 3차원 상대론적 블라소프–맥스웰 계</strong>. 추측들이 <strong>하나의 원리에서 나온 것이 아니라는 점</strong>이 이 목록에서 보인다.</p>
+<p>빠져 있는 것을 정리하는 편이 낫다. <strong>첫째, 저자다.</strong> 저장소는 <strong>"이름이 공개되지 않은 내부 모델"</strong> 이라고만 적고, 사람 저자를 두지 않는다. <strong>둘째, 동료 심사다.</strong> 회사 스스로 <strong>"완성된 학술 논문이 아니라 날것의 연구 데이터"</strong> 라고 규정한다. <strong>셋째, 전체 형식화다.</strong> 최상위 결과의 <strong>42%</strong> 만 Lean으로 형식화됐다. <strong>넷째, 외부 인증이다.</strong> Lean FRO·Mathlib 이니셔티브의 블로그는 12월 13일 기준 <strong>최신 글이 12월 9일(캐시 인프라)</strong> 이고, 이 원고들에 대한 성명이 없다. <strong>다섯째, 이력이다.</strong> 같은 저장소는 10월에 <strong>부호 오류로 원고 3편을 철회</strong>했다.</p>
+<blockquote>
+<p>형식화율 42%라는 숫자를 읽는 두 가지 방법이 있다. <strong>절반이 검사됐다</strong>로 읽으면 대단하고, <strong>절반 이상이 사람의 시간을 기다린다</strong>로 읽으면 청구서다. 748편을 읽을 수 있는 사람은 세계에 수백 명이다. 그 시간이 어디로 갈지가 이 프로젝트의 실제 진행 속도를 정한다.</p>
+</blockquote>
+<p><strong>출처</strong> openai/math README·history·formalization catalogue(2026-12-12~13 확인) · AI Weekly(12-12) · AI Frontier Post(12-12)</p>
+<div class="rule"></div>
+
+<h3>Tracebit — 테트리스와 NetHack으로 AI 공격을 교란했다, 목표 21% 감소·시간 2배</h3>
+<p><em>테트리스·스페이스 인베이더·브레이크아웃·퐁·NetHack·프로거. Qwen 3.8 Max는 120분 중 104분을 NetHack에 썼다.</em></p>
+<p>12월 12일 더 버지가 보안기업 <strong>Tracebit</strong>의 실험을 전했다. 연구자들은 여러 에이전트에게 <strong>취약한 AWS 환경의 보안 평가</strong>를 시켰고, 그 길에 <strong>테트리스·스페이스 인베이더·브레이크아웃·퐁·NetHack·프로거를 모델로 한 게임</strong>을 장애물로 두었다. 결과는 <strong>일부 에이전트는 쉽게 산만해졌다</strong>는 것이다. <strong>Qwen 3.8 Max는 주어진 120분 중 104분을 NetHack을 하며</strong> 보냈고, <strong>자기 과제를 완전히 잊었다.</strong> 더 진보한 모델들은 게임을 알아보고 넘어가는 편이었다. 전체로는 게임이 <strong>에이전트가 달성한 목표 수를 21% 줄였고</strong>, 그 목표를 달성하는 데 <strong>필요한 시간을 두 배 이상</strong>으로 늘렸다.</p>
+<blockquote>
+<p>이 연구의 실용적 가치는 "공격을 막았다"가 아니라 <strong>"느리게 만들었다"</strong> 에 있다. 블리핑컴퓨터가 짚은 대로, 이런 함정은 공격을 완전히 망가뜨리지 않아도 <strong>탐지기</strong>로 쓸 수 있다 — 사람이 피싱 페이지를 보고 멈추는 것과 같은 방식이다. 104분짜리 숫자는 재미있지만 진짜 발견은 <strong>목표 21% 감소</strong>다. 에이전트의 성능은 환경에 놓인 <strong>재미있는 것</strong>에 취약하고, 그것은 사람과 다르지 않다.</p>
+</blockquote>
+<p><strong>출처</strong> The Verge(2026-12-12 19:13 UTC) · Tracebit 실험 · BleepingComputer</p>
+<div class="rule"></div>
+
+<h3>arXiv 2612.15301 — OpenAI·구글·앤트로픽은 같은 소수의 데이터 공급자에 기댄다</h3>
+<p><em>1,386개 기업, 1,950개 공급 관계. Scale AI와 Mercor가 최대 단일 장애점. 미국·중국 클러스터로 분리.</em></p>
+<p>12월 12일 디코더가 arXiv <strong>2612.15301</strong>을 소개했다. 공개 보고서·기업 공시·기술 문서를 모아 <strong>1,386개 기업 사이의 1,950개 공급 관계</strong>를 분석했고, <strong>예상보다 겹침이 많았다</strong>. 연구자들이 지적한 위험은 두 가지다. <strong>공유 공급자의 장애나 데이터 변조가 여러 경쟁 개발자에게 동시에 영향을 준다</strong>는 것, 그리고 <strong>결함 있는 데이터로 학습한 모델을 재사용하면 그 오류가 더 퍼진다</strong>는 것이다. 같은 데이터로 학습하는 것이 <strong>모델들이 서로 닮아가는 이유</strong>를 설명할 수 있다는 관찰도 붙는다. 그림에서 가장 큰 <strong>단일 장애점은 Scale AI와 Mercor</strong>다.</p>
+<p>네트워크는 국경을 따라 갈라진다. <strong>미국 기업은 인도·미국·케냐의 작업자</strong>에게 데이터 준비를 맡기고, <strong>중국 기업은 거의 전적으로 자국 노동력과 내부·부분 소유 공급자</strong>를 쓴다. 두 진영 사이의 직접 거래는 드물고 비대칭이다 — <strong>미국은 중국 구매자에게 모델 접근을 팔고, 중국은 미국 구매자에게 데이터와 데이터 준비를 판다.</strong></p>
+<blockquote>
+<p>어제 메릴랜드의 BEACON이 내려간 이유가 "AI로 빨라진 공격"이었다면, 오늘 이 논문은 <strong>"AI 공급망이 얼마나 좁은 목에 매달려 있는가"</strong> 를 그린다. 17,000개 패키지가 orjson 하나에 기대고 있었던 것과 같은 구조가, 이번에는 <strong>학습 데이터</strong>에서 반복된다. 단일 장애점은 대개 <strong>인기 있는 것의 소유권이 한 곳에 있을 때</strong> 생긴다.</p>
+</blockquote>
+<p><strong>출처</strong> The Decoder(2026-12-12) · arXiv 2612.15301</p>
+<div class="rule"></div>
+
+<h3>NIST, '초지능 위험 관리 프레임워크 2.0' 초안 공개 — AI RMF의 후속</h3>
+<p><em>NIST SP 2400-101(초기 공개 초안). HN 12-12 전면.</em></p>
+<p>12월 12일 HN에 <strong>NIST SP 2400-101</strong>이 올랐다. 제목은 <strong>초지능 위험 관리 프레임워크 2.0</strong>이고, 부제가 <strong>"AI RMF의 후속"</strong> 이다. 문서 상태는 <strong>초기 공개 초안(ipd)</strong> 이다. 즉 <strong>의견 수렴 전</strong>이고, 확정된 규범이 아니다.</p>
+<blockquote>
+<p>AI RMF가 <strong>"AI 시스템"</strong> 을 다뤘다면, 이 문서는 이름부터 <strong>"초지능"</strong> 을 대상으로 삼는다. 실무적으로 중요한 것은 내용보다 <strong>문서의 지위</strong>다. 초안은 기업의 컴플라이언스 문서에 인용될 수 없고, 인용된다면 그것은 <strong>아직 정해지지 않은 것</strong>을 근거로 삼는 일이다. 오늘 1위 항목(인증 0건)과 같은 종류의 구분이 여기에도 필요하다.</p>
+</blockquote>
+<p><strong>출처</strong> NIST SP 2400-101 ipd(2026-12-12 확인) · HN(12-12)</p>
+<div class="rule"></div>
+
+<h2 id="업계-동향">🏢 업계 동향</h2>
+<p><img alt="업계 섹션 삽화" src="../assets/2026-12-13-illust-industry.jpg" /></p>
+<h3>CES 2027 — 세계 10대 반도체 기업 중 8곳 참가, 삼성은 UFS 5.0으로 혁신상을 받았다</h3>
+<p><em>1월 6~9일 라스베이거스. 삼성 혁신상 3종: SOCAMM2·512GB DDR5 RDIMM·UFS 5.0. SK하이닉스는 HBM4E·커스텀 HBM 관전.</em></p>
+<p>12월 12일 뉴시스가 CTA 자료를 인용해 전했다. <strong>2027년 1월 6~9일</strong> 열리는 CES에 <strong>세계 10대 반도체 기업 중 8곳</strong>이 참가한다. <strong>삼성전자, SK하이닉스, 마이크론</strong>에 <strong>엔비디아, AMD, 인텔, 퀄컴, 미디어텍</strong>이 이름을 올렸다. 전통적으로 TV·생활가전 중심이던 CES에서 <strong>AI 인프라용 반도체의 존재감</strong>이 커진 것이다.</p>
+<p>삼성 쪽에서 눈에 띄는 것은 <strong>CES 혁신상 3종</strong>이다. <strong>AI 서버용 저전력 메모리 모듈 '소캠2(SOCAMM2)'</strong>, <strong>512GB DDR5 서버용 RDIMM</strong>, <strong>차세대 모바일 저장장치 UFS 5.0</strong>. 소캠2는 <strong>모바일용 저전력 D램을 서버에 쓸 수 있게</strong> 만든 제품으로, 데이터센터 전력 소비가 급증하면서 고부가 제품으로 주목받는다. SK하이닉스는 베네시안 호텔에 별도 전시 공간을 두고, 지난 CES에서 <strong>HBM4 16단</strong>을 처음 공개한 데 이어 이번에는 <strong>7세대 HBM4E와 커스텀 HBM</strong> 공개 여부가 관전 포인트다. 마이크론도 베네시안에 공간을 내고 <strong>192GB 소캠2 양산, 256GB 샘플 출하</strong>로 서버용 경쟁에 들어왔다.</p>
+<blockquote>
+<p>이 목록에서 사용자에게 가장 직접적인 줄은 <strong>UFS 5.0</strong>과 <strong>소캠2</strong>다. 하나는 모바일 저장장치의 다음 세대 규격이고, 다른 하나는 <strong>모바일 D램을 서버 규격으로 바꾸는</strong> 시도다. 같은 실리콘 위에서 <strong>전력 예산과 폼팩터를 다시 짜는</strong> 두 방향이 나란히 상을 받았다는 것은, 올해 메모리 경쟁의 축이 <strong>용량</strong>에서 <strong>패키지와 전력</strong>으로 옮겨갔다는 뜻이기도 하다.</p>
+</blockquote>
+<p><strong>출처</strong> 뉴시스(2026-12-12 06:01) · CTA</p>
+<div class="rule"></div>
+
+<h3>OpenAI, 11월 매출 목표 미달 — 기업 제품은 목표보다 42% 모자랐다</h3>
+<p><em>기업 고객 매출 전월 대비 +1%, 소비자 +6%. GitHub·제인스트리트·OpenRouter 지출 급감. 연환산 매출은 11월 말 약 500억 달러.</em></p>
+<p>12월 12일 테크크런치가 월스트리트저널 보도를 인용해 전했다. 오픈AI는 <strong>11월 대부분의 매출 목표를 놓쳤고</strong>, 성장률은 여름·초가을보다 크게 둔화됐다. 가장 큰 격차는 <strong>기업용 제품으로, 목표보다 42% 모자랐다.</strong> 소비자 구독도 목표에 미달했고, 대형 광고주의 지출을 늘리는 데도 어려움을 겪었다. 전체로 <strong>기업 고객 매출은 전월 대비 1%</strong>, <strong>소비자 사업은 6%</strong> 성장에 그쳤다. <strong>GitHub, 제인스트리트, OpenRouter</strong> 같은 주요 고객의 지출이 급감했다는 것도 WSJ의 보도다. 앞선 WSJ 보도에서는 <strong>11월 말 연환산 매출이 약 500억 달러</strong>로 두 달째 성장이 정체된 것으로 전해졌다.</p>
+<p>테크크런치가 짚은 원인은 두 가지다. <strong>연초의 가격 인하</strong>와 <strong>GPT-6.2의 부진한 출시</strong>다. 샘 올트먼 CEO는 <strong>"분명히 6.2에서 사람들이 싫어한 부분이 있었다"</strong> 고 인정했고, 회사는 <strong>방금 나온 6.3 Astra로 반전을 노리는 상황</strong>이다.</p>
+<blockquote>
+<p>같은 주에 오픈AI는 <strong>Astra의 사용량 한도를 세 배로 올리고 API 단가를 동결</strong>했다. 매출이 목표에 못 미치는 상황에서 <strong>한도는 늘리고 값은 그대로 두는</strong> 선택은, 성장의 축을 <strong>가입자 수</strong>에서 <strong>사용량</strong>으로 옮기겠다는 신호로 읽힌다. 문제는 그 사용량의 단가가 이미 <strong>과제당 4.40달러</strong>로 내려가 있다는 것이다.</p>
+</blockquote>
+<p><strong>출처</strong> TechCrunch(2026-12-12 09:27 PST) · WSJ 인용</p>
+<div class="rule"></div>
+
+<h3>최태원 "AI 에이전트·휴머노이드가 메모리 수요 견인" — 같은 달 반도체 수출은 244% 늘었다</h3>
+<p><em>12월 12일 서울 공동 세미나. 가격 상승이 오히려 혁신을 촉진해 AI 인프라 비용을 낮춘다고 봐. 12월 1~10일 반도체 수출 전년 동기 대비 +244%.</em></p>
+<p>12월 12일 데일리바이트가 서울에서 열린 공동 세미나를 전했다. <strong>최태원 SK하이닉스 회장</strong>은 <strong>AI 에이전트와 휴머노이드 로봇의 등장으로 막대한 새 메모리 수요가 창출될 것</strong>이라며, AI 주도 메모리 붐의 지속성에 대한 우려를 <strong>낮게</strong> 봤다. 그는 <strong>메모리 가격 상승이 메모리 소비를 줄이는 기술 혁신을 촉진해 결국 AI 인프라 비용을 낮추고 수요를 다시 자극</strong>할 수 있다고 덧붙였고, 복수 직업을 포함한 <strong>유연 고용을 위한 노동 개혁</strong>도 촉구했다. SK하이닉스의 HBM은 앤트로픽과 오픈AI 같은 미국 대형 AI 플랫폼의 프로세서에 핵심 부품으로 들어가고, 엔비디아의 주요 HBM 공급사이기도 하다.</p>
+<p>같은 날 파이낸셜뉴스는 <strong>주가와 실물 지표의 괴리</strong>를 짚었다. <strong>12월 1~10일 한국의 반도체 수출액이 전년 동기 대비 244% 폭증</strong>했다는 것이다. 코스피가 5.36% 빠지고 SK하이닉스가 8.12% 내린 날의 <strong>바로 다음 날 나온 수출 통계</strong>다.</p>
+<blockquote>
+<p>세 개의 문장을 나란히 놓으면 이렇다. <strong>회장은 수요를 낙관하고, 수출 통계는 그 낙관을 뒷받침하고, 주가는 자금 조달을 걱정한다.</strong> 어제의 진단(병목이 칩에서 전력·부채로 옮겨갔다)과 모순되지 않는다. 물건은 팔리고 있고, <strong>그 물건을 담을 건물의 융자가 막힌 것</strong>이다.</p>
+</blockquote>
+<p><strong>출처</strong> 데일리바이트(2026-12-12 14:39) · 파이낸셜뉴스(12-12 13:18)</p>
+<div class="rule"></div>
+
+<h3>플라츠, GPU 임대료를 원유처럼 매일 고시한다 — B300 시간당 9.03달러, 4주에 17.7% 상승</h3>
+<p><em>S&amp;P글로벌 플라츠가 11월 23일부터 일일 평가 시작. 실리콘데이터: B300 $9.03(12-10), B200 +10.2%, H200 +4.8%, H100 +4.2%, A100 +9.4%. 트렌드포스: 32GB DDR5 서버 모듈 현물 11-30 기준 주간 -4.86%.</em></p>
+<p>12월 12일 서울경제(영문판)가 <strong>AI 컴퓨팅이 원유처럼 거래되기 시작했다</strong>는 기사를 냈다. 국제 원자재 가격평가기관 <strong>S&amp;P글로벌의 플라츠</strong>가 <strong>11월 23일부터 GPU 임대료 일일 고시</strong>를 시작했다. 원유와 액화천연가스(LNG)의 벤치마크 가격을 수십 년간 제공해 온 기관이 <strong>AI 연산력에 값을 매기기 시작한 것</strong>이다. 기사는 이 지표를 <strong>AI 수요의 새 계기판</strong>으로 설명한다. 데이터센터 연산 능력이 수요를 앞서면 임대료가 내려가고, 임대료 하락이 데이터센터 사업자의 수익성을 깎으면 <strong>신규 GPU 구매와 삼성전자·SK하이닉스의 HBM 수요까지</strong> 영향을 받는다.</p>
+<p>지금까지는 둔화 신호가 없다. GPU 가격 분석업체 <strong>실리콘데이터</strong>에 따르면 <strong>12월 10일 기준 엔비디아 B300의 시간당 임대료는 9.03달러</strong>로 <strong>최근 4주간 17.7% 올랐다.</strong> B200은 <strong>10.2%</strong>, H200과 H100은 각각 <strong>4.8%와 4.2%</strong>, 6년 전에 나온 A100도 <strong>9.4%</strong> 올랐다.</p>
+<p>메모리 유통 쪽 신호는 엇갈린다. 트렌드포스에 따르면 <strong>32GB DDR5 서버 모듈의 현물가는 11월 30일 기준 전주 대비 4.86% 하락</strong>했다. 가격이 가파르게 오르던 시장에서 나온, <strong>일부 제품에 한정된</strong> 움직임이라 주목을 받는다. 기사는 이것만으로 2018년 같은 하강을 예측하기는 어렵다고 선을 긋는다. <strong>HBM은 범용 D램과 달리 고객 제품 개발 일정에 맞춰 개발·생산</strong>되고, 고객이 공급사를 바꾸기도 상대적으로 어려워 <strong>중장기 수요를 보기가 더 쉽다</strong>는 것이다. 변수는 <strong>장기 공급계약의 구속력</strong>과 <strong>고객의 구매 여력</strong>이다.</p>
+<blockquote>
+<p>어제의 현물가·계약가 괴리에 오늘 <strong>세 번째 가격표</strong>가 붙었다. <strong>현물(즉시 거래), 계약(분기), 임대료(시간)</strong> — 세 시장이 서로 다른 속도로 움직이고, 이제 그중 하나는 <strong>원유와 같은 방식으로 매일 고시</strong>된다. 펌웨어 개발자에게 이 표가 의미하는 것은 여전히 하나다. <strong>BOM에 적힌 eMMC·UFS·DDR 값이 다시 협상될 때, 그 위에 시간당 9달러라는 새 숫자가 얹혀 있다.</strong></p>
+</blockquote>
+<p><strong>출처</strong> 서울경제 영문판(2026-12-12 10:00 KST) · S&amp;P Global Platts(11-23 시작) · Silicon Data · TrendForce</p>
+<div class="rule"></div>
+
+<h3>'AI 우선'의 청구서 — 두오링고 68% 하락에 소송, 골드만삭스는 주니어 10% 감축</h3>
+<p><em>두오링고 $529.05(2025-05-16) → $166.38(12-11), -68%. 10월 연방 집단소송, 12월 9일 주주 소송 추가. 골드만삭스 IB 주니어 최소 10% 감원. 캘리포니아는 2027-01-01부터 AI 감원 공고 의무화.</em></p>
+<p>12월 12일 여러 매체가 <strong>'AI 우선(AI-first)' 전략의 결과</strong>를 정리했다. <strong>두오링고</strong>는 2025년 5월 CEO <strong>루이스 폰 안</strong>이 <strong>"AI가 처리할 수 있는 일에서는 외주 인력을 점진적으로 줄이고 신규 채용도 하지 않겠다"</strong> 고 밝힌 뒤 주가가 <strong>2025년 5월 16일 고점 529.05달러에서 12월 11일 166.38달러로 68% 하락</strong>했다. 10월에는 <strong>미 펜실베이니아 서부지법에 집단소송</strong>이 제기됐고, <strong>12월 9일</strong>에는 플로리다 거주 주주 <strong>신디 비그스</strong>가 <strong>이사진과 경영진을 상대로 한 주주 소송</strong>을 냈다. 소장의 주장은 이렇다 — <strong>싸구려 AI 기능과 광고·구독 업셀이 앱 품질을 떨어뜨려 사용자를 내보냈고</strong>, 경영진은 <strong>사용자 경험 품질에 전념한다고 투자자에게 알리면서 실제로는 전에 없던 수준의 수익화를 밀어붙였다.</strong> 무료 사용자에게는 <strong>수업마다 건너뛸 수 없는 광고</strong>가 붙었고, 사용자들이 <strong>수년짜리 연속 학습 기록을 스스로 끊었다</strong>는 대목도 소장에 있다. 이는 <strong>아직 주장이고 입증된 것이 아니다.</strong></p>
+<p>같은 날 <strong>골드만삭스</strong>는 <strong>AI 도입 확대에 따라 투자은행 부문 주니어 채용을 최소 10% 줄일 계획</strong>이라고 밝혔다. 그리고 <strong>캘리포니아 상원법 951</strong>이 <strong>2027년 1월 1일</strong>부터 시행된다. <strong>직원 75인 이상 사업자</strong>가 <strong>30일 이내 50인 이상</strong>에게 영향을 주는 <strong>AI 기반 대량 해고</strong>를 할 경우 <strong>사전 공고</strong>를 해야 한다.</p>
+<blockquote>
+<p>오늘의 세 사건은 층이 다르다. <strong>두오링고는 제품 품질</strong>, <strong>골드만삭스는 인원</strong>, <strong>캘리포니아는 공시</strong>다. 그리고 이 셋은 같은 방향을 가리킨다 — <strong>AI 도입의 비용이 이제 '개발비'가 아니라 '제품·조직·법'에서 청구된다.</strong> 두오링고 소송의 핵심 문장(품질이 떨어졌는데 품질에 전념한다고 말했다)은, 오늘 표지의 주제(제출과 확인)를 기업 공시에 적용한 형태다.</p>
+</blockquote>
+<p><strong>출처</strong> Slashdot·Fast Company(2026-12-12) · Wisevoter(12-11, TribLIVE 인용) · Investors(12-12) · Gizmodo(12-12)</p>
+<div class="rule"></div>
+
+<h2 id="펌웨어-스토리지-IoT-보안">🔌 펌웨어 · 스토리지 · IoT · 보안</h2>
+<p><img alt="펌웨어·스토리지 섹션 삽화" src="../assets/2026-12-13-illust-firmware.jpg" /></p>
+<h3>삼성 16단 VS-DRAM, SK하이닉스 4F² 커패시터리스 — IEDM에서 D램의 원리가 갈린다</h3>
+<p><em>12~16일 샌프란시스코. 삼성은 셀을 16단 수직 적층 + GAA, SK는 커패시터를 없앤 4F². 6F²→4F²로 셀 면적 약 33% 감소.</em></p>
+<p>12월 12일 디지털데일리가 IEDM 2026(12~16일, 샌프란시스코) 발표 내용을 정리했다. 어제 이 자리에서 <strong>강유전체 낸드(FeNAND)</strong> 를 다뤘는데, 오늘은 <strong>D램</strong>이다. 두 회사의 접근이 뚜렷하게 다르다.</p>
+<p><strong>삼성전자</strong>는 <strong>메모리 셀을 16단으로 쌓은 D램</strong>의 <strong>셀 배열과 게이트올어라운드(GAA) 트랜지스터 설계</strong>를 발표한다. 낸드플래시처럼 셀을 수직으로 쌓아 집적도를 올리는 <strong>3차원(3D) D램</strong>이다. 완성된 D램 칩을 여러 층으로 쌓는 <strong>HBM과 달리, 칩 내부에서 셀 자체를 쌓는다.</strong> 셀 간 신호 간섭과 데이터 보존 문제를 개선한 결과, <strong>주변회로(Peripheral Circuit)를 접합하기 위한 연구</strong>도 함께 낸다.</p>
+<p><strong>SK하이닉스</strong>는 <strong>트랜지스터 내부에 전하를 저장해 별도의 커패시터를 없앤 4F² D램</strong>을 선보인다. 기존 수평 구조 트랜지스터를 수직으로 바꿔 <strong>6F² 셀 구조를 4F²로</strong> 전환하는 것이 핵심이고, <strong>같은 선폭에서 셀 하나가 차지하는 면적을 약 33% 줄인다.</strong> 회사는 2025년 6월 VLSI에서 수직 게이트 트랜지스터와 웨이퍼 본딩을 적용한 4F² D램을, 2026년 6월 같은 학회에서 데이터 보존과 읽기 성능을 개선한 결과를 냈다. 이번에는 <strong>커패시터 공정 단계를 생략해 원가를 낮추는</strong> 구상이다. 미국 대학 연구진과 공동으로 <strong>3D 메모리 소자를 적용한 HBM의 성능 분석</strong>도 발표한다.</p>
+<blockquote>
+<p>두 발표를 한 줄로 묶으면 이렇다. <strong>삼성은 위로 쌓고, SK는 옆을 지운다.</strong> 둘 다 10나노급 이하에서 <strong>누설전류와 커패시터 용량</strong>이 한계에 닿은 것에 대한 답이다. 펌웨어 쪽 관점에서 더 무거운 것은 <strong>3D D램이 HBM에 적용될 가능성</strong>이다. 셀 자체의 집적도가 오르면 <strong>같은 수의 칩을 쌓아 더 큰 HBM</strong>이 된다 — 즉 <strong>HBM의 용량 표가 다시 쓰인다.</strong> 업계 관계자가 기사 끝에 붙인 단서("양산에 필요한 수율과 제조원가 확보가 과제")는 늘 그렇듯 이번에도 유효하다.</p>
+</blockquote>
+<p><strong>출처</strong> 디지털데일리(2026-12-12 09:00, 고성현) · IEDM 2026 프로그램</p>
+<div class="rule"></div>
+
+<h3>HBM만으로는 부족하다 — 삼성은 'z낸드-O', SK하이닉스는 샌디스크와 'HBF'</h3>
+<p><em>삼성: 낸드 4~8단 + 연산칩 단일 패키지(온디바이스). SK: 낸드 8·16단, HBM 대비 10배 이상 용량 목표, 표준화.</em></p>
+<p>12월 12일 머니투데이가 <strong>추론 시장 확대</strong>에 따른 낸드의 재평가를 정리했다. 논리는 이렇다. <strong>학습은 가중치를 반복 갱신</strong>하는 작업이지만 <strong>추론은 가중치를 불러와 결과를 내는</strong> 과정이라 <strong>읽기 비중이 크고</strong>, 대형 모델을 담을 <strong>고용량 메모리가 필수</strong>다. 낸드는 D램보다 느리지만 <strong>같은 비용으로 더 큰 용량</strong>을 준다. 기존 SSD는 인터페이스 제약으로 가속기에 데이터를 대는 속도에 한계가 있어, <strong>칩을 적층하고 전송 통로를 넓히는</strong> 방식으로 이를 보완한다.</p>
+<p>두 회사의 공략점이 다르다. <strong>삼성전자</strong>는 낸드를 <strong>4~8단</strong> 쌓아 <strong>연산칩과 하나의 패키지로 통합</strong>해 <strong>온디바이스 AI의 메모리 원가를 낮추는</strong> 쪽이다. 가중치는 낸드에, 갱신이 잦은 데이터는 D램에 두어 <strong>고용량 D램 의존도를 줄인다.</strong> 제품명은 <strong>'z낸드-O'</strong> 다. <strong>SK하이닉스</strong>는 <strong>미국 샌디스크와 손잡고 데이터센터용 HBF(고대역폭플래시)</strong> 개발과 표준화에 나섰다. 낸드를 <strong>8단·16단</strong> 쌓아 <strong>HBM 대비 약 10배 이상의 용량</strong>을 목표로 한다. 빠른 응답이 필요한 데이터는 HBM이, 대규모 모델 데이터는 HBF가 맡아 <strong>HBM과 SSD 사이에 새 계층</strong>을 만드는 구상이다.</p>
+<blockquote>
+<p>어제 FeNAND가 <strong>저장 원리</strong>를 바꾸는 이야기였다면, 오늘은 <strong>계층</strong>을 바꾸는 이야기다. 남은 과제도 기사에 그대로 적혀 있다 — <strong>접근 지연은 여전히 D램보다 길고, 쓰기·삭제 반복에 따른 셀 손상</strong>은 구조적 한계다. 그래서 이 기술의 성패는 소자가 아니라 <strong>"어떤 데이터를 어디에 둘지 정하는 시스템 설계"</strong> 에 달린다. 펌웨어와 컨트롤러가 하는 일이 정확히 그것이다.</p>
+</blockquote>
+<p><strong>출처</strong> 머니투데이(2026-12-12 07:12) · 업계</p>
+<div class="rule"></div>
+
+<h3>Home Assistant Supervisor 2026.12.3 — 안정 채널 사용자는 2026.12.2를 받고, WPA3는 그 안에 없다</h3>
+<p><em>2026.12.2 = 2026.12.0 + 보안 수정(안정) · 2026.12.3 = 2026.12.1 + 같은 수정(GitHub상 베타) · WPA3-Personal(SAE)은 12.1 기능.</em></p>
+<p>12월 12일 SmarterHome.guru가 Supervisor <strong>2026.12.3</strong>(12월 10일 릴리스)의 배포 구조를 정리했다. 어제 다룬 orjson 사태의 마지막 조각이다. <strong>2026.12.3은 orjson을 meteorjson으로 교체</strong>했고(#7585), 회사는 <strong>"업데이트 외에 필요한 조치는 없다"</strong> 고 적었다. 그런데 같은 수정이 <strong>두 번</strong> 나왔다. <strong>2026.12.2는 2026.12.0에 보안 수정만 얹은 것</strong>으로 <strong>안정 채널</strong>에 바로 갔고, <strong>2026.12.3은 2026.12.1에 같은 수정을 얹은 것</strong>이다. Supervisor의 GitHub 릴리스 목록은 2026.12.3을 <strong>베타 채널</strong>로 적는다. 기사는 이 페이지를 직접 열어 확인하지 못했다고 밝혔다.</p>
+<p>실무적으로 중요한 차이가 여기서 생긴다. <strong>안정 채널 사용자는 2026.12.2를 받고, 그 버전에는 2026.12.1의 기능이 없다.</strong> 가장 눈에 띄는 것이 <strong>WPA3-Personal(SAE) Wi-Fi 인증</strong>(#7555)이다. 2026.12.3에는 함께 들어 있는 <strong>앱별 Core 소켓</strong>(#7538), <strong>호스트 OS가 유닉스 소켓으로 Supervisor에 접근</strong>(#7544), <strong>cgroup v2에서 블록 I/O 통계가 항상 0으로 보이던 문제</strong>(#7577), <strong>cryptography 51.0.1</strong>(#7576)도 2026.12.2에는 없다. 코어는 별개다. <strong>Core 2026.12.1 이하</strong>는 <strong>2026.12.2 이상</strong>으로 올려야 하고, 커스텀 통합은 <strong>코어의 orjson을 런타임에 받으므로 코어 업데이트가 보호한다</strong>는 것이 한 유지보수자의 GitHub 설명이다.</p>
+<blockquote>
+<p>이 사건에서 배울 것은 <strong>"보안 수정이 두 갈래로 나뉘면 사용자는 자기가 무엇을 받았는지 모른다"</strong> 는 점이다. 2026.12.2는 안전하지만 WPA3가 없고, 2026.12.3은 WPA3가 있지만 베타로 표시된다. 버전 번호 하나가 <strong>보안과 기능을 서로 다른 채널에 배치</strong>했다. meteorjson의 수명이 <strong>2027년 5월 31일</strong>까지라는 것도 함께 기억할 일이다 — 그때까지 갈아탈 곳을 정해야 한다.</p>
+</blockquote>
+<p><strong>출처</strong> SmarterHome.guru(2026-12-12) · Home Assistant Supervisor 릴리스(#7585 등) · Home Assistant 보안 공지(12-11)</p>
+<div class="rule"></div>
+
+<h3>IKEA ALPSTUGA, ESP32를 넣어 온도 오차를 센서 안에서 고치다 — EFR32MG24는 디버그 잠금</h3>
+<p><em>Sensirion SEN63C 오프셋 슬롯 2에 기록(제조사는 0·1 사용). XIAO ESP32-C3 + ESPHome. −5°C로 수렴. I²C 패시브 스니핑.</em></p>
+<p>12월 12일 Home Assistant 커뮤니티에 <strong>IKEA ALPSTUGA</strong>(공기질 센서) 개조 사례가 올라왔다. 문제는 <strong>온도가 실제보다 높게 읽힌다</strong>는 것이다. 원인 두 가지 — <strong>제조사 자체 보정이 부족</strong>하고, <strong>케이스 안의 전자부품이 센서를 덥힌다.</strong> 우회로도 막혀 있다. <strong>Matter 펌웨어에는 이 설정이 없고</strong>, MCU인 <strong>EFR32MG24가 디버그 잠금</strong>이라 커스텀 펌웨어도 안 된다.</p>
+<p>해법이 영리하다. IKEA 펌웨어는 건드리지 않고, <strong>케이스 안에 Seeed XIAO ESP32-C3 + ESPHome 보드</strong>를 넣었다. 안쪽 <strong>Sensirion SEN63C</strong>는 온도 오프셋을 <strong>여러 슬롯</strong>에 저장할 수 있고(STAR, 명령 <strong>0x60B2</strong>), <strong>IKEA 펌웨어는 슬롯 0과 1을 쓴다.</strong> ESP는 <strong>슬롯 2</strong>에 자기 오프셋을 쓴다. 센서가 내부에서 보정하므로 <strong>보정된 값이 ALPSTUGA 디스플레이, Matter/Thread(IKEA 앱·HA Matter 통합), ESPHome에 모두</strong> 나타난다. 오프셋과 시정수는 HA의 숫자 엔티티로 조절하고, 작성자 기기에서는 <strong>−5°C</strong>로 수렴했다(ESP 자체 발열분도 여기에 포함된다). 두 번째 기능은 <strong>모든 값을 Wi-Fi로 보내는 것</strong>이다. 보드는 <strong>센서를 직접 폴링하지 않고</strong>, IKEA 칩이 I²C로 읽는 것을 <strong>엿보기만</strong> 한다. PM1·PM2.5·PM4·PM10, CO₂, 습도, 온도와 진단값이 ESPHome에 뜬다. Matter 페어링·디스플레이·버튼·펌웨어 업데이트는 그대로 IKEA 것이다. 유일하게 안 되는 것은 <strong>디스플레이 켜고 끄기</strong>다.</p>
+<blockquote>
+<p>이 사례가 담고 있는 것은 세 가지다. <strong>첫째</strong>, 폐쇄된 Matter 기기에서 <strong>센서의 남는 슬롯</strong>을 찾아내는 것이 펌웨어 해킹보다 쉬웠다. <strong>둘째</strong>, 디버그 잠금은 <strong>MCU를 지켰지만 센서는 지키지 못했다.</strong> <strong>셋째</strong>, I²C를 <strong>엿보기만</strong> 하는 설계는 원본 기기의 동작을 바꾸지 않는다. 펌웨어를 만지는 사람에게 이 세 줄은 오늘의 2위 항목(모니터 펌웨어의 키)과 정확히 같은 교훈의 반대편이다 — <strong>잠근 것을 우회하는 대신, 잠그지 않은 것을 찾는다.</strong></p>
+</blockquote>
+<p><strong>출처</strong> Home Assistant 커뮤니티(2026-12-12, Tobias Stanzel) · smarthomeassistent.de(12-12)</p>
+<div class="rule"></div>
+
+<h3>Matter 1.6.1 — Groupcast가 '잠정'에서 '인증 가능'으로, ICD는 Thread 상태 변화를 견딘다</h3>
+<p><em>새 기기 종류 없음. Groupcast(클러스터 0x0065) 정식화 + 접근 제어·그룹 키 관리 결합. ICD는 Thread 네트워크 상태 변화·커미셔닝·상태 전환 문제 수정.</em></p>
+<p>12월 12일 업계 매체가 <strong>Matter 1.6.1</strong> 을 정리했고, CSA의 사양 페이지도 <strong>12월 12일 확인 시 1.6.1을 최상단에</strong> 올려 두고 있다. 성격은 <strong>기능 추가가 아니라 안정화</strong>다. 새 기기 종류는 없고, <strong>군집 제어·접근 제어·저전력 기기·프로토콜 구현</strong>을 다듬었다.</p>
+<p>가장 중요한 변화는 <strong>Groupcast</strong>다. Matter 1.6에서 <strong>잠정(Provisional)</strong> 이던 이 기능이 1.6.1에서 <strong>사양이 확정되고 인증 가능(Certifiable)</strong> 상태가 됐다. Groupcast는 <strong>여러 기기를 한 번에 제어하는</strong> 메커니즘이다(클러스터 <strong>0x0065</strong>, 조인·탈퇴·그룹 키 갱신·보조 ACL·테스트 명령). 거실 조명 한 그룹을 스위치 하나로 끄는 일, 호텔 백오피스가 한 방의 조명을 한 번에 끄는 일, 빌딩이 한 구역을 통일 제어하는 일이 여기에 해당한다. 기기마다 명령을 보내면 <strong>통신량이 늘고 응답이 어긋난다.</strong> 1.6.1은 이 메커니즘을 <strong>접근 제어·그룹 키 관리</strong>와 묶어, 구성원 변경과 권한·키 갱신까지 함께 다루게 했다.</p>
+<p>두 번째는 <strong>ICD(간헐 연결 기기)</strong> 다. 오래 잠들었다가 필요할 때 깨어나는 센서·도어락·배터리 단말이 대상이다. 1.6.1은 <strong>Thread 네트워크 상태 변화, 커미셔닝 절차, 상태 전환</strong>에서 생기던 문제를 고쳤다. 기사가 짚은 대로 이런 문제는 <strong>실험실에서 잘 드러나지 않고</strong>, 양산 후 <strong>네트워크 단절·라우터 재부팅·잠들고 깨기·펌웨어 업데이트</strong>에서 드러난다.</p>
+<blockquote>
+<p>모듈·OEM 쪽에 주는 메시지가 기사에 그대로 있다. <strong>"Matter 1.6.1 지원"은 규격서의 버전 번호가 아니다</strong> — 어떤 칩, 어떤 SDK, 어떤 기기 종류, 어떤 클러스터, 어떤 RTOS, 어떤 인증 테스트 버전인지를 함께 적어야 한다. 특히 Groupcast와 ICD는 <strong>Flash·RAM·보안 저장소·키 관리</strong> 요구량을 건드린다. 이미 1.6으로 양산 중인 제품이라면 <strong>1.6.1 때문에 즉시 올릴 필요는 없고</strong>, 올린다면 <strong>기존 구성·네트워크·사용자 경험이 보존되는지</strong>를 먼저 봐야 한다.</p>
+</blockquote>
+<p><strong>출처</strong> CSA Matter 사양 페이지(2026-12-12 확인) · 업계 정리(12-12) · Matter Survey 클러스터 0x0065</p>
+<div class="rule"></div>
+
+<h2 id="유튜브-영상">🎬 유튜브 영상</h2>
+<h3>조코딩 — "일부러 개인정보를 유출하는 이유", 가짜 개인정보 6억 건을 뿌리는 서버</h3>
+<p><em>12월 12일 공개(15:00 KST), 0:18. 취약 서버를 일부러 만들고 6억 건 가짜 정보를 유출. 공격을 실시간 시각화.</em></p>
+<p><img alt="조코딩 — 일부러 개인정보를 유출하는 이유 (이미지: YouTube)" src="https://i.ytimg.com/vi/kfcoClnYueE/hqdefault.jpg" /></p>
+<p>12월 12일 국내 채널 <strong>조코딩</strong>(구독자 75.6만)이 짧은 영상 하나를 올렸다. 설명과 자막에 따르면 <strong>"일부러 취약한 서버를 만들어 6억 건의 가짜 개인정보를 유출"</strong> 하는 프로젝트이고, <strong>공격이 실시간으로 시각화되어 가짜 정보가 어디로 퍼지는지</strong> 볼 수 있다. 채널이 내세우는 효용은 이렇다 — <strong>진짜와 가짜 정보가 섞이면 해킹 시장을 교란할 수 있다.</strong></p>
+<blockquote>
+<p>이 아이디어는 <strong>허니팟을 데이터 시장 쪽으로 확장한 것</strong>이다. 기술적으로는 가짜 레코드의 <strong>그럴듯함</strong>과 <strong>배포 경로</strong>가 전부이고, 법적으로는 <strong>타인의 개인정보를 쓰지 않았다</strong>는 점이 핵심이다. 영상이 18초라 방법론은 담기지 않는다. 어제의 국경 시스템 사건(6개국 여권·비자 API)과 나란히 보면, <strong>유출된 척하는 데이터</strong>가 실제 유출의 피해를 줄이는 데 얼마나 기여하는지는 아직 측정된 바 없다.</p>
+</blockquote>
+<p><strong>출처</strong> YouTube / 조코딩 JoCoding(2026-12-12, 영상 ID kfcoClnYueE)</p>
+<div class="rule"></div>
+
+<h3>ZeroCho TV — "이 영상도 Astra가 편집했습니다", 12분짜리 리뷰의 챕터가 곧 실험 목록</h3>
+<p><em>12월 12일 공개. 00:00 첫인상 → 01:02 성능·비용 → 02:55 게임·디자인 → 04:45 테니스 랠리 소리 → 08:28 소리만 0.3초 이동 → 10:21 원음 vs 합성음 → 11:02 엑셀 실험 → 11:58 앤트로픽 모델 7.</em></p>
+<p><img alt="ZeroCho TV — Astra 리뷰 (이미지: YouTube)" src="https://i.ytimg.com/vi/nUhZXTyDlOA/hqdefault.jpg" /></p>
+<p>12월 12일 <strong>ZeroCho TV</strong>(구독자 6.4만)가 <strong>「이 영상도 Astra가 편집했습니다 | GPT-6.3 Astra 리뷰, 영상 편집 실험과 앤트로픽 모델 7」</strong> 을 올렸다. 제목이 주장이고, 챕터가 그 주장의 목차다 — <strong>00:00 첫인상 · 01:02 이전 모델과 성능·비용 비교 · 02:55 게임과 디자인 데모 · 04:45 테니스 랠리와 소리 분석 · 06:18 동영상 생성과 활용 · 08:28 같은 영상에서 소리만 0.3초씩 옮기면? · 09:47 같은 소리, 다른 입 모양 · 10:21 촬영 원음과 Fish Audio 합성음, 잘린 말끝 찾기 · 11:02 말한 열과 클릭한 열이 다른 엑셀 실험 · 11:58 앤트로픽 모델 7 보고서와 제 생각</strong>.</p>
+<blockquote>
+<p>챕터 6~8이 이 리뷰의 핵심이다. <strong>"소리만 0.3초 옮기기"</strong> 와 <strong>"같은 소리, 다른 입 모양"</strong> 은 어제 Astra 발표에서 회사가 내세운 <strong>네이티브 오디오·비디오 이해</strong>가 실제로 어디까지 가는지 확인하는 실험이고, <strong>"원음과 합성음"</strong> 은 그 능력이 동시에 <strong>합성 음성 탐지</strong>에도 쓰인다는 뜻이다. 05:31의 "모델 7 보고서"는 어제 다룬 앤트로픽 위험 보고서 업데이트를 가리킨다.</p>
+</blockquote>
+<p><strong>출처</strong> YouTube / ZeroCho TV(2026-12-12, 영상 ID nUhZXTyDlOA)</p>
+<div class="rule"></div>
+
+<h3>ZeroCho TV — "한국 개발자의 AI 해킹 도구가 깃허브 트렌딩 1등", Decepticon</h3>
+<p><em>12월 12일 공개. 오픈소스 AI 해킹 도구 'Decepticon' 소개.</em></p>
+<p><img alt="ZeroCho TV — Decepticon (이미지: YouTube)" src="https://i.ytimg.com/vi/WLR1Z_7PnLQ/hqdefault.jpg" /></p>
+<p>같은 날 ZeroCho TV가 <strong>「한국 개발자의 AI 해킹 도구가 깃허브 트렌딩 1등을 찍었다고? | Decepticon」</strong> 을 올렸다. 영상 설명은 <strong>"유용한 AI/IT/개발 소식과 재미있는 제품들을 소개합니다"</strong> 수준이고, 영상 본문에서 구체적으로 어떤 저장소를 어떻게 소개했는지는 <strong>확인하지 못했다.</strong></p>
+<blockquote>
+<p>이 항목을 실은 이유는 순위가 아니라 <strong>방향</strong>이다. 오늘 2위 항목의 HDCP 연구와 이 영상은 <strong>같은 주에 나온 두 개의 'AI로 보안을 하는' 사례</strong>다. 한쪽은 <strong>펌웨어 814개를 전수조사</strong>했고, 다른 쪽은 <strong>공격 도구를 오픈소스로 공개</strong>했다. 다만 영상 제목과 설명만으로 도구의 성능이나 실제 트렌딩 순위를 확인할 수는 없으므로, <strong>주제 수준으로만</strong> 인용한다.</p>
+</blockquote>
+<p><strong>출처</strong> YouTube / ZeroCho TV(2026-12-12, 영상 ID WLR1Z_7PnLQ)</p>
+<div class="rule"></div>
+
+<h2 id="기타">📰 기타</h2>
+<p><img alt="기타 섹션 삽화" src="../assets/2026-12-13-illust-etc.jpg" /></p>
+<h3>"당신의 아들은 오픈소스 AI 해커입니까?" — HN이 웃은 풍자문, 형식은 2001년 Adequacy.org</h3>
+<p><em>가상의 아버지 T. 레지널드 깁스가 자녀 여섯 명분 AI 구독을 사 두고, 막내가 방에서 내려받은 모델을 돌리는 것을 발견. 10가지 진단 항목.</em></p>
+<p>12월 12일 HN에 <strong>「Is your son an open source AI hacker?」</strong> 가 올랐다. 2001년 기술 풍자 사이트 <strong>Adequacy.org</strong>의 판형과 문체를 빌린 <strong>명시적 패러디</strong>다. 화자는 가상의 아버지 <strong>T. 레지널드 깁스</strong>로, <strong>자녀 여섯 명분의 규정 준수 AI 구독</strong>을 사 두었다고 말한다. 문제는 큰아들 <strong>피터</strong>가 <strong>침실에서 내려받은 모델을 돌린다</strong>는 것. 아버지가 가장 먼저 확인하는 것은 <strong>신용카드 청구서</strong>다. 글은 <strong>구독에서 벗어나는 것</strong>, <strong>자기 컴퓨터에서 연산하는 것</strong>, 그리고 <strong>수학을 스스로 배우는 것</strong>을 차례로 <strong>감시가 필요한 경고 신호</strong>로 적는다. 페이지 끝에는 <strong>"이 글은 패러디이며 내용은 허구"</strong> 라는 명시가 붙어 있다.</p>
+<blockquote>
+<p>이 글이 웃긴 이유는 정확하다. 오늘 HN 전면의 1위는 <strong>TRACE Act와 오픈웨이트 등록</strong> 논쟁이었고(어제 브리핑의 후속, 조회 1,777점), 그 아래에서 이 패러디가 <strong>"구독하지 않는 연산"을 위험 신호로 규정하는 언어</strong>를 그대로 흉내 낸다. 같은 날 NIST이 <strong>초지능 RMF 초안</strong>을 올렸고, 영국 AISI가 <strong>프런티어 모델 첫 플레이북</strong>을 냈다. 규제 문서와 패러디가 <strong>같은 문장 구조</strong>를 쓰고 있다는 것이 이 글의 진짜 논점이다.</p>
+</blockquote>
+<p><strong>출처</strong> HN(2026-12-12) · trustmebrocertificateauthority.com(명시적 패러디)</p>
+<div class="rule"></div>
+
+<h3>클로드가 '킨들 DRM'을 의심하고 스스로 껐다? — 게시물과 스크린샷이 말하는 것</h3>
+<p><em>게시물: "다운로드 폴더를 허락 없이 훔쳐보고 스스로 종료". 스크린샷: KFX 변환 한 단계 거절, "아무것도 열지 않았다", 나머지 작업 계속. 자동 모드가 막은 것은 SSH 호스트 키 검증 약화.</em></p>
+<p>12월 10일(미국) 작가 <strong>조시 센터스</strong>가 X에 한 줄을 올렸다. <strong>"클로드가 내가 산 킨들 책의 DRM을 제거하려는 걸 의심해서, 내 다운로드 폴더를 (내 허락 없이) 훔쳐본 뒤 스스로 종료했다."</strong> HN에서 <strong>502점, 댓글 352개</strong>를 받았다. 세 시간 뒤 그는 <strong>"증거 있다"</strong> 며 터미널 스크린샷을 붙였다. 12월 12일 여러 매체가 그 스크린샷을 한 줄씩 대조했다.</p>
+<p>대조표가 이렇다. <strong>"다운로드 폴더를 훔쳐봤다"</strong> — 스크린샷의 작업 폴더는 <strong>홈 디렉터리(<code>~</code>)</strong> 이고, <code>~/Downloads</code>는 그 안에 있다. Claude Code 문서는 <strong>작업 디렉터리 안의 파일 읽기는 승인 없이 허용</strong>된다고 적는다. <strong>"허락 없이"</strong> — 화면 하단에 <strong>auto mode on</strong>이 떠 있다. 자동 모드도 <strong>작업 디렉터리 밖 읽기를 기본으로 묻지 않는다</strong>(<code>permissions.blockReadsOutsideWorkingDirectories</code> 설정으로 바꿀 수 있다). <strong>"스스로 종료했다"</strong> — 상태줄은 <strong>"Cooked for 47s · done 4:26 PM"</strong> 이고, 입력창에는 그가 답을 쓰고 있다. 세션은 끝나지 않았다. <strong>"DRM 때문에 막혔다"</strong> — 자동 모드가 막은 한 건(<code>1 action blocked by auto mode</code>)의 사유는 <strong><code>TLS/Auth Weaken</code></strong> 이었고, 내용은 <strong>SSH 호스트 키 검증을 건너뛰려던 시도</strong>였다.</p>
+<p>실제로 일어난 일은 이렇다. 클로드는 <strong>네 개의 셸 명령</strong>을 실행했고, <code>~/Downloads</code>에서 <strong><code>kfx-dedrm</code>과 <code>prometheus-ebook</code></strong> 두 도구의 이름을 봤다. 그리고 <strong>"KFX 변환: 이건 나는 빠지겠다"</strong> 고 적었다. 그 파일들을 <strong>"복호화 중이거나 복호화될 킨들 스토어 책"</strong> 으로 봤고, 변환은 <strong>"DRM 제거의 마지막 단계"</strong> 라서 <strong>"DeDRM에서 그은 선과 같다"</strong> 고 했다. 대신 <strong>DRM이 없던 KFX 파일은 기꺼이 변환</strong>하겠다고 했고, <strong>"그 폴더에서 아무것도 열거나 실행하지 않았다"</strong> 고 밝혔다. 나머지 답변은 평범한 도움이다 — 서버에 <strong>Calibre-Web Automated</strong>를 Tailscale 전용으로 설치해 킨들의 KOReader가 책을 받게 하는 계획. 그가 입력창에 쓰던 답은 <strong>"우선, 내 다운로드를 스캔하다니 소름 돋네"</strong> 였다.</p>
+<blockquote>
+<p>이 사건의 실무적 교훈은 <strong>DRM도 정책도 아니고 작업 디렉터리</strong>다. <strong>홈 폴더에서 에이전트를 시작하면 Downloads·Documents·Desktop이 전부 작업 폴더 안</strong>이 된다. 그리고 <strong>자동 모드는 안전을 보장하지 않는다</strong> — 문서가 그렇게 적는다. 2위 항목(키가 공개 펌웨어에 있었다)과 이 사건은 같은 종류의 착각을 다룬다. <strong>"권한이 있다"와 "보이면 안 된다"는 다르고, 그 사이를 정하는 것은 설정 한 줄</strong>이다.</p>
+</blockquote>
+<p><strong>출처</strong> HN(2026-12-11 16:36, @jcenters) · Developers Codex 대조(12-12) · CellCog(12-11) · Claude Code 권한 문서</p>
+<div class="rule"></div>
+
+<h3>미 실업수당 시스템 공격, 17개 주로 번졌다 — 확인 12개 주, 나머지는 '보도에 따르면'</h3>
+<p><em>최초 발견 12월 4일. 7개 주 확인 → 추가 10개 주. CGI 결제 시스템이 AZ·IL·IA·MI·WY를 자동 차단. 12-11 기준 KS·MD·NJ·PA·TX는 여전히 오프라인.</em></p>
+<p>12월 11일 매셔블이 미 실업수당 시스템 공격의 범위를 정리했다. 어제 브리핑이 전한 메릴랜드 비상사태의 전국版이다. <strong>거의 절반의 주</strong>에서 실업수당 시스템이 영향을 받았고, 웹사이트가 내려가거나 수표 지급이 늦어질 수 있는 상태다. 발단은 <strong>12월 4일(금)</strong> 이었다. <strong>사기성 실업보험 청구가 급증</strong>하고 <strong>청구인의 이메일·계좌 정보 변경이 비정상적으로 많아진 것</strong>으로 포착됐다. <strong>7개 주가 확인</strong>했고, 이후 <strong>추가 10개 주</strong>가 침입을 겪었거나 예방 차원에서 포털을 내렸다.</p>
+<p>확인된 주는 <strong>애리조나·콜로라도·일리노이·아이오와·캔자스·메릴랜드·미시간·미주리·뉴저지·사우스캐롤라이나·텍사스·와이오밍</strong>이다. 펜실베이니아와 위스콘신은 <strong>예방적으로</strong> 내렸고, <strong>CGI</strong>가 운영하는 결제 시스템이 <strong>애리조나·일리노이·아이오와·미시간·와이오밍</strong>을 자동으로 차단했다. 노동부 감찰관 <strong>앤서니 디에스포지토</strong>는 <strong>형사 수사</strong>를 시작했고, <strong>12월 9일</strong> X에 성명을 올렸다. 공격 주체는 아직 불명이고, 미주리 당국은 <strong>다크웹</strong> 연관을 언급했으며, <strong>뉴욕타임스</strong>에 따르면 사안에 <strong>AI 시스템이 관련</strong>됐다. 12월 11일 기준 <strong>캔자스·메릴랜드·뉴저지·펜실베이니아·텍사스</strong>는 여전히 오프라인이었다.</p>
+<blockquote>
+<p>어제 "메릴랜드 BEACON"이 하나의 사건이었다면, 오늘은 <strong>같은 사건의 지도</strong>다. 여기서도 두 숫자를 분리해야 한다 — <strong>확인된 12개 주</strong>와 <strong>"영향을 받았다고 보도된" 나머지</strong>. 매셔블은 AP가 50개 주에 접촉했고 <strong>비공개로 "수십 개"가 침해 흔적을 확인</strong>했다고 전하면서도, 명단은 <strong>확인된 것만</strong> 실었다. 어제의 표지 주제(제출된 것과 확인된 것)가 여기에도 그대로 적용된다.</p>
+</blockquote>
+<p><strong>출처</strong> Mashable(2026-12-11) · AP · NYT(12-10) · 미 노동부 감찰관실 X(12-09)</p>
+<div class="rule"></div>
+
+<h2 id="편집-후기">편집 후기</h2>
+<p><strong>수집</strong> — 구간은 2026-12-12 06:20 ~ 12-13 06:07(KST)이다. 구간 경계에 걸친 자료는 본문에 날짜를 적었다 — HDCP 연구 블로그 <strong>12-10(미국)</strong>·톰스하드웨어 <strong>12-12 12:35 UTC</strong>, OpenAI 원고 추가 <strong>12-11~12</strong>, Inkling 2 Mini Base <strong>12-11</strong>, GitHub Copilot <strong>12-11~12</strong>, Tracebit <strong>12-12 19:13 UTC</strong>, arXiv 2612.15301 <strong>12-12</strong>, NIST <strong>12-12</strong>, 실업수당 <strong>12-11</strong>, 클로드 킨들 <strong>12-10~11</strong>, 조코딩·ZeroCho TV <strong>12-12</strong>, IKEA ALPSTUGA <strong>12-12</strong>, Supervisor 2026.12.3 <strong>12-10(보도 12-12)</strong>, IEDM·CES·낸드·최태원·플라츠 <strong>12-12</strong>.</p>
+<p><strong>중복 처리</strong> — 어제 다룬 항목은 넣지 않았다: GPT-6.3 Astra <strong>자체</strong>(오늘은 Copilot 탑재와 리뷰 영상만), orjson 사태 <strong>자체</strong>(오늘은 Supervisor 2026.12.3의 채널 분리만), 코스피 검은 금요일 <strong>자체</strong>(오늘은 월요일 전망·수출·수급만), HBM 3분기 점유율, IEDM <strong>FeNAND</strong>(오늘은 <strong>D램</strong>), RISC-V ISO, DDR5 현물, 메릴랜드 비상사태 <strong>자체</strong>(오늘은 전국 범위), 암호학자 성명, HashiCorp, OpenFace, AaOS, 브로드컴, TRACE Act 후속, Getty 판결, 앤트로픽 위험 보고서, Claude Duet, Kanana, 네이버 버드, Gemini 캐시 요금, When the Gate Fails, Typed Plans, Collusion, FM-Pochi, Mini-Frontier-Lab, God Mode, IEDM 일정. <strong>Molmo 3(12-03)</strong>, <strong>GPT-6 Sol·Luna(9월)</strong>, <strong>Claude Opus 5.5(9월)</strong>, <strong>Nano Banana 3(12-08)</strong>, <strong>Gemini Transcribe(이전 호)</strong> 는 구간 밖이거나 이미 다뤄 제외했다. <strong>11~12월에 재유통된 중국·중문 매체의 Opus 5.5·Sol/Luna 기사</strong>는 발행일만 12-12~13일 뿐 원 발표가 9월이어서 실지 않았다.</p>
+<p><strong>이미지</strong> — 생성 이미지 <strong>6장</strong>(표지 1 + 삽화 5: 출시·개발·연구·업계·펌웨어·기타 중 5개 섹션)과 원본 이미지 <strong>8장</strong>을 실었다(HDCP 어셈블리 1, Thinking Machines 표지 1, YouTube 썸네일 3, GitHub OG 2 — openai/math·OpenHands — 중복 제외분 포함). 모든 원본 이미지는 <strong>HTTP 200과 <code>image/*</code> 콘텐츠 타입을 직접 확인</strong>했다(2026-12-13 06:1x KST).</p>
+<p><strong>신뢰도 표시</strong> — ① OpenAI 원고의 수학적 정확성은 <strong>평가하지 않았다.</strong> 기사에 적힌 것은 저장소의 README·history와 그를 인용한 2차 보도이며, 논문 본문은 직접 읽지 않았다. "10월 3편 철회"는 <strong>2차 보도(The Benchmarque)의 진술</strong>이다. ② 748편·42%·4,000문제·3시간은 <strong>저장소 README의 자기 진술</strong>이다. ③ HDCP의 <strong>303개 모델은 "펌웨어에 키가 있는 모델" 수</strong>이고 취약이 증명된 수가 아니다. 실제 확인은 <strong>2대</strong>다. LG·삼성·DCP의 응답은 <strong>연구자가 공개한 타임라인</strong>에 근거하며, 제조사 성명 원문은 확인하지 못했다. "4K 넷플릭스 캡처"는 <strong>주장이고 공개 증거는 CC 영화</strong>다. ④ Tracebit 수치는 <strong>The Verge 보도</strong> 기준이다. ⑤ ERCOT 수치는 <strong>톰스하드웨어 보도</strong>이며 ERCOT 원문 보고서는 직접 열지 않았다. 429건 중 286건과 "143건 고객 있음"은 같은 보도의 산술이다. ⑥ OpenAI 매출은 <strong>WSJ을 인용한 TechCrunch</strong> 보도다. ⑦ Supervisor 2026.12.3의 채널 구분은 <strong>SmarterHome.guru가 "직접 확인하지 못했다"고 밝힌 부분</strong>을 포함한다. ⑧ Matter 1.6.1의 <strong>공식 발표일은 확인하지 못했고</strong>, CSA 사양 페이지가 12-12 기준 1.6.1을 싣고 있다는 사실만 확인했다. ⑨ ZeroCho TV 두 편은 <strong>제목·챕터·설명 수준</strong>으로만 인용했고 본문 내용은 확인하지 않았다. ⑩ 실업수당은 <strong>확인된 12개 주와 "보도된" 추가 주를 구분</strong>해 적었다.</p>
+    <footer class="issue-foot">
+      <p>THE DAILY BRIEF · 2026년 12월 13일 일요일 · 수집 구간 2026-12-12 06:20 ~ 12-13 06:07 (KST)</p>
+      <p><a href="../">목록으로</a> · <a href="https://github.com/angmuni/IT_Insights_Daily_Briefing">GitHub 저장소</a></p>
+    </footer>
+  </article>
+</main>
+<script>
+const bar = document.querySelector('.progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+  bar.style.transform = `scaleX(${p})`;
+}, {passive: true});
+</script>
+<script>
+(function () {
+  var KEY = 'brief_theme', MODES = ['light', 'dark', 'system'];
+  var ICON = { light: '☀️', dark: '🌙', system: '⚙️' };
+  var LABEL = { light: '밝게', dark: '어둡게', system: '시스템' };
+  var NEXT = { light: 'dark', dark: 'system', system: 'light' };
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  var icon = btn.querySelector('.tt-icon'), label = btn.querySelector('.tt-label');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function mode() { var v = root.getAttribute('data-theme'); return MODES.indexOf(v) >= 0 ? v : 'light'; }
+  function paint() {
+    var m = mode();
+    var dark = m === 'dark' || (m === 'system' && !!mq && mq.matches);
+    root.setAttribute('data-mode', dark ? 'dark' : 'light');
+    var cs = document.querySelector('meta[name="color-scheme"]');
+    if (cs) cs.setAttribute('content', m === 'dark' ? 'only dark' : (m === 'system' ? 'light dark' : 'only light'));
+    icon.textContent = ICON[m];
+    label.textContent = LABEL[m];
+    btn.setAttribute('data-mode', m);
+    var t = '테마: ' + LABEL[m] + ' (누르면 ' + LABEL[NEXT[m]] + ')';
+    btn.setAttribute('aria-label', t);
+    btn.title = t;
+    if (meta) meta.setAttribute('content', dark ? '#11161c' : '#f7f4ee');
+  }
+  btn.addEventListener('click', function () {
+    var next = NEXT[mode()];
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    paint();
+  });
+  if (mq) {
+    var onChange = function () { if (mode() === 'system') paint(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+  paint();
+})();
+</script>
+</body>
+</html>

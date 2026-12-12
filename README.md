@@ -7,9 +7,9 @@
 
 **https://angmuni.github.io/IT_Insights_Daily_Briefing/**
 
-- 최신호: **[2026-12-12 · 청구서](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-12.html)**
-- 지난호: **[2026-12-11 · 벽의 위치](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-11.html)**
-- 마크다운 원문: [magazine/2026/12/2026-12-12.md](magazine/2026/12/2026-12-12.md)
+- 최신호: **[2026-12-13 · 원고](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-13.html)**
+- 지난호: **[2026-12-12 · 청구서](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-12.html)**
+- 마크다운 원문: [magazine/2026/12/2026-12-13.md](magazine/2026/12/2026-12-13.md)
 
 ## 📚 목차
 
@@ -17,6 +17,7 @@
 
 | 날짜 | 표지 기사 | 읽기 |
 | --- | --- | --- |
+| 2026-12-13 (일) | **원고** — OpenAI abc·확장 리만 원고 12편(Lean 42%), HDCP 2.x 키 12개, 텍사스 429건 중 286건 고객 없음 | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-13.html) · [MD](magazine/2026/12/2026-12-13.md) |
 | 2026-12-12 (토) | **청구서** — GPT-6.3 Astra의 1/11 단가, orjson 미패치 취약점, 코스피 -5.36% | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-12.html) · [MD](magazine/2026/12/2026-12-12.md) |
 | 2026-12-11 (금) | **벽의 위치** — 삼성 500단 낸드, GitLab의 숨은 지시문, 브로드컴 AI +245% | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-11.html) · [MD](magazine/2026/12/2026-12-11.md) |
 | 2026-12-10 (목) | **값이 먼저 꺾였다** — 낸드 현물가 -20.46%, 계약가 2년 만의 첫 하락 | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-10.html) · [MD](magazine/2026/12/2026-12-10.md) |
@@ -24,10 +25,10 @@
 ## 🗂 구조
 
 ```
-magazine/2026/12/2026-12-12.md      # 호수별 마크다운 원문
+magazine/2026/12/2026-12-13.md      # 호수별 마크다운 원문
 magazine/2026/12/assets/            # 표지·삽화 이미지
 docs/index.html                     # 웹 매거진 첫 화면 (최신호 · 지난 호)
-docs/issues/2026-12-12.html         # 호수별 정적 HTML
+docs/issues/2026-12-13.html         # 호수별 정적 HTML
 docs/assets/                        # 웹용 이미지 · 스타일시트
 build_magazine.py                   # 마크다운 → docs/ 빌드 스크립트 (ISSUES 표에 호수를 추가)
 ```
