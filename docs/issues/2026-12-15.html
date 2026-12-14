@@ -255,7 +255,7 @@
 <div class="rule"></div>
 
 <h2 id="개발-도구에이전트">🛠 개발 도구/에이전트</h2>
-<p><img alt="개발 섹션 삽화" src="../assets/2026-12-15-illust-firmware.jpg" /></p>
+<p><img alt="개발 섹션 삽화" src="../assets/2026-12-15-illust-etc.jpg" /></p>
 <h3>오푸스와 소넷이 skills 규칙을 7주에 3,787번 어겼다 — 절차를 더 얹자 강한 모델이 더 나빠졌다</h3>
 <p><em>42개 이슈로 비교했더니 슈퍼파워스를 켠 솔은 65.5%에서 54.8%로, 이슈당 비용은 0.75달러에서 2.19달러로 갔다.</em></p>
 <p>12월 13일 아제이 차브다의 글이 12월 14일 HN에 <strong>290점·222댓글</strong>로 올랐다. 근거는 두 갈래다. 첫째, 랜달 올슨이 <strong>42개 실제 이슈</strong>(롱테일-SWE 하드 분할 30개 + SWE-bench-Live 12개)를 코덱스에 세 모델로, 플러그인 유무를 나눠 돌린 벤치마크다. <strong>슈퍼파워스</strong>를 켜자 솔은 <strong>65.5%→54.8%</strong>, 이슈당 중앙 비용은 <strong>$0.75→$2.19</strong>가 됐다. 테라는 <strong>56.0%→53.6%</strong>. 가장 약한 루나만 <strong>27.4%→34.5%</strong> 로 올랐다. 중앙 실행 시간과 비용은 세 모델 모두 늘었다.</p>
@@ -378,6 +378,7 @@
 <div class="rule"></div>
 
 <h2 id="펌웨어-스토리지-IoT-보안">🔌 펌웨어 · 스토리지 · IoT · 보안</h2>
+<p><img alt="펌웨어·스토리지 섹션 삽화" src="../assets/2026-12-15-illust-firmware.jpg" /></p>
 <h3>Dropbear CVE-2026-146431 — 32비트 기기에서는 접속 1,500번이면 개인키가 나온다</h3>
 <p><em>ECDSA 서명 시간이 네트워크에서 관측될 만큼 흔들렸다. 수정의 대부분은 libtomcrypt에 있고, 32비트 보드가 가장 위험하다.</em></p>
 <p>12월 14일 HN에 <strong>323점·111댓글</strong>로 오른 <strong>CVE-2026-146431</strong> 은 SSH 서버·클라이언트 <strong>Dropbear</strong> 의 ECDSA 서명에서 네트워크로 관측 가능한 <strong>타이밍 차이</strong>가 생겨 개인키를 뽑을 수 있는 취약점이다. 수정판은 <strong>2026.95</strong>(12월 9일)이고, 신고자는 루카스 게를라흐다. 원인은 <strong>libtomcrypt</strong> 의 <code>ltc_ecc_mulmod_timing</code> 이다. 스칼라의 상위 자리가 전부 0이면 그 자릿수를 <strong>건너뛰어</strong> 계산해, 서명 시간이 눈에 띄게 달라진다. 패치는 건너뛰는 대신 <strong>모듈러스 크기</strong>를 기준으로 가짜 연산을 수행한다(상류 커밋 <code>e019291</code>).</p>
