@@ -7,9 +7,9 @@
 
 **https://angmuni.github.io/IT_Insights_Daily_Briefing/**
 
-- 최신호: **[2026-12-15 · 증폭](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-15.html)**
-- 지난호: **[2026-12-14 · 통과](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-14.html)**
-- 마크다운 원문: [magazine/2026/12/2026-12-15.md](magazine/2026/12/2026-12-15.md)
+- 최신호: **[2026-12-16 · 채점](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-16.html)**
+- 지난호: **[2026-12-15 · 증폭](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-15.html)**
+- 마크다운 원문: [magazine/2026/12/2026-12-16.md](magazine/2026/12/2026-12-16.md)
 
 ## 📚 목차
 
@@ -17,6 +17,7 @@
 
 | 날짜 | 표지 기사 | 읽기 |
 | --- | --- | --- |
+| 2026-12-16 (수) | **채점** — 비알 추측 Lean 검증 925모듈 전부 통과(사람 심사는 미완), UFS 5.0 CES 혁신상, 애플 무응답 후 공개된 iOS 0-day | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-16.html) · [MD](magazine/2026/12/2026-12-16.md) |
 | 2026-12-15 (화) | **증폭** — Skydive 17배 컴퓨터 사용, DeepSeek 1214 병렬 도구 호출, 안티그래비티 25MB→287GB 쓰기 증폭 | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-15.html) · [MD](magazine/2026/12/2026-12-15.md) |
 | 2026-12-14 (월) | **통과** — ERH Lean 증명 독립 검사(2,008모듈 통과), EFM32 전자기 결함 주입, 시게이트 내년 HDD 매진 | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-14.html) · [MD](magazine/2026/12/2026-12-14.md) |
 | 2026-12-13 (일) | **원고** — OpenAI abc·확장 리만 원고 12편(Lean 42%), HDCP 2.x 키 12개, 텍사스 429건 중 286건 고객 없음 | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-13.html) · [MD](magazine/2026/12/2026-12-13.md) |
@@ -27,10 +28,10 @@
 ## 🗂 구조
 
 ```
-magazine/2026/12/2026-12-15.md      # 호수별 마크다운 원문
+magazine/2026/12/2026-12-16.md      # 호수별 마크다운 원문
 magazine/2026/12/assets/            # 표지·삽화 이미지
 docs/index.html                     # 웹 매거진 첫 화면 (최신호 · 지난 호)
-docs/issues/2026-12-15.html         # 호수별 정적 HTML
+docs/issues/2026-12-16.html         # 호수별 정적 HTML
 docs/assets/                        # 웹용 이미지 · 스타일시트
 build_magazine.py                   # 마크다운 → docs/ 빌드 스크립트 (ISSUES 표에 호수를 추가)
 ```

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="color-scheme" content="only light">
+<script>
+  /* 첫 페인트 전 테마 적용: 밝게(기본)·어둡게·시스템. 깜빡임 없이 data-theme/data-mode와 color-scheme을 맞춘다. */
+  (function () {
+    var MODES = ['light', 'dark', 'system'], v = 'light';
+    try { var s = localStorage.getItem('brief_theme'); if (MODES.indexOf(s) >= 0) v = s; } catch (e) {}
+    var root = document.documentElement;
+    root.setAttribute('data-theme', v);
+    var dark = v === 'dark' || (v === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-mode', dark ? 'dark' : 'light');
+    var cs = document.querySelector('meta[name="color-scheme"]');
+    if (cs) cs.setAttribute('content', v === 'dark' ? 'only dark' : (v === 'system' ? 'light dark' : 'only light'));
+  })();
+</script>
+<title>채점 — THE DAILY BRIEF · 2026-12-16</title>
+<meta name="description" content="오픈AI가 비알 추측의 Lean 증명을 올렸고, MIT의 검사는 925개 모듈을 전부 통과시켰다. 그 저장소는 스스로를 unchecked라고 적는다. 같은 날 PCB 벤치마크는 자동 검사 97%·사람 기준 31%를 기록했고, 애플이 답하지 않은 iOS 0-day는 공개됐다. 삼성 UFS 5.0의 숫자는 내부 평가였다.">
+<meta property="og:title" content="채점 — THE DAILY BRIEF">
+<meta property="og:description" content="오픈AI가 비알 추측의 Lean 증명을 올렸고, MIT의 검사는 925개 모듈을 전부 통과시켰다. 그 저장소는 스스로를 unchecked라고 적는다. 같은 날 PCB 벤치마크는 자동 검사 97%·사람 기준 31%를 기록했고, 애플이 답하지 않은 iOS 0-day는 공개됐다. 삼성 UFS 5.0의 숫자는 내부 평가였다.">
+<meta property="og:image" content="../assets/2026-12-16-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=9a74092f">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<button id="themeBtn" class="theme-toggle" type="button" data-mode="light" aria-label="테마: 밝게 (누르면 어둡게)" title="테마: 밝게 (누르면 어둡게)"><span class="tt-icon">☀️</span><span class="tt-label">밝게</span></button>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="masthead">
+      <span class="mast-logo">THE DAILY BRIEF</span>
+      <span class="mast-sub">AI · IT · 펌웨어 / 매일 아침</span>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">2026년 12월 16일 수요일 · 제 2026-12-16 호</p>
+        <h1>채점</h1>
+        <p class="dek">오픈AI가 비알 추측의 Lean 증명을 올렸고, MIT의 검사는 925개 모듈을 전부 통과시켰다. 그 저장소는 스스로를 unchecked라고 적는다. 같은 날 PCB 벤치마크는 자동 검사 97%·사람 기준 31%를 기록했고, 애플이 답하지 않은 iOS 0-day는 공개됐다. 삼성 UFS 5.0의 숫자는 내부 평가였다.</p>
+        <ul class="stat-row">
+          <li><b>23</b><span>수집 기사</span></li><li><b>7</b><span>섹션</span></li><li><b>7</b><span>생성 이미지</span></li><li><b>5</b><span>원본 이미지</span></li>
+        </ul>
+      </div>
+      <figure class="hero-cover">
+        <img src="../assets/2026-12-16-cover.jpg" alt="2026년 12월 16일 표지 — 채점">
+      </figure>
+    </div>
+  </div>
+</header>
+
+<nav class="issue-nav">
+  <a class="back" href="../">← 지난 호 · 목록</a><a class="issue-next" href="2026-12-15.html">← 2026-12-15</a>
+  <span class="issue-nav-date">2026-12-16</span>
+</nav>
+
+<main class="layout">
+  <aside class="sidebar">
+    <p class="sidebar-title">이 번호</p>
+    <ol class="toc">
+      <li><a href="#표지-채점">표지 — 채점</a></li>
+<li><a href="#오늘의-톱-3">🥇 오늘의 톱 3</a></li>
+<li><a href="#오늘의-숫자">📊 오늘의 숫자</a></li>
+<li><a href="#이-번호를-읽는-세-개의-축">이 번호를 읽는 세 개의 축</a></li>
+<li><a href="#새-모델제품-출시">🚀 새 모델/제품 출시</a></li>
+<li><a href="#개발-도구에이전트">🛠 개발 도구/에이전트</a></li>
+<li><a href="#연구논문">📊 연구/논문</a></li>
+<li><a href="#업계-동향">🏢 업계 동향</a></li>
+<li><a href="#펌웨어-스토리지-IoT-보안">🔌 펌웨어 · 스토리지 · IoT · 보안</a></li>
+<li><a href="#유튜브-영상">🎬 유튜브 영상</a></li>
+<li><a href="#기타">📰 기타</a></li>
+<li><a href="#편집-후기">편집 후기</a></li>
+    </ol>
+    <div class="top3">
+      <p class="sidebar-title">TOP 3</p>
+      <div class="top3-item"><span>01</span><div><b>비알 추측 Lean 검증</b><p>925모듈·176,218줄 전부 통과. 논문 증명≠Lean 증명, 저장소는 unchecked, 상금은 미지급.</p></div></div><div class="top3-item"><span>02</span><div><b>삼성 UFS 5.0 CES 혁신상</b><p>10.8/9.5GB/s, 랜덤 읽기 3.4배, 전력 40% 개선, 패키지 16.7% 축소. 전부 내부 평가.</p></div></div><div class="top3-item"><span>03</span><div><b>iOS 0-day hotd0g</b><p>iOS 15.0~27.3 RC. siriactionsd의 검사 누락 하나. 애플 무응답 후 공개, HN 1,310점.</p></div></div>
+    </div>
+  </aside>
+  <article class="issue">
+    <p><strong>수집 구간 2026-12-15 06:20 ~ 12-16 06:09 (KST) · 총 23건 · 7개 섹션 · 생성 이미지 7장 + 원본 이미지 5장</strong></p>
+<div class="rule"></div>
+
+<h2 id="표지-채점">표지 — 채점</h2>
+<p>어제의 표지는 <strong>증폭</strong>이었다. 오늘의 표지는 <strong>채점</strong>이다. 하루 사이에 다섯 개의 숫자가 합격 도장을 받았고, 그 다섯 개는 전부 <strong>누가 채점했는지</strong>가 달랐다.</p>
+<p>첫 번째는 <strong>기계</strong>다. 12월 16일 00:21(KST) MIT의 앤드루 서덜랜드가 공개한 검증 페이지에는 이 문장이 있다. <strong>"All checks have finished."</strong> 대상은 오픈AI가 12월 14일 올린 <strong>비알 추측(Beal's conjecture)</strong> 의 Lean 증명이다. 숫자부터 보자. <strong>925개 모듈, 176,218줄</strong>의 Lean, 그 아래는 Mathlib 하나뿐이다. 192코어 AWS 머신(AMD EPYC 9R45)에서 돌렸고, <strong>모든 검사가 통과</strong>했다. 비알 추측과, 그로부터 따라 나오는 <strong>페르마의 마지막 정리</strong>의 새 증명이 둘 다다. 그런데 같은 저장소의 형식화 상태 파일은 여전히 <strong><code>review: unchecked</code></strong> 다. 그리고 범위 문서는 이렇게 적는다. <strong>"비알 추측의 Lean 증명은 논문의 증명과 다르다."</strong> 기계는 통과시켰고, 사람은 아직 읽지 않았다.</p>
+<p>두 번째는 <strong>계측기</strong>다. 12월 15일 arXiv에 올라온 <strong>DeepPCB</strong> 는 PCB 배치를 채점하는 벤치마크다. 오픈소스 하드웨어 11개에서 뽑은 <strong>14개 과제</strong>, 전기 엔지니어가 정의한 <strong>107개 기준</strong>. 6개 모델이 과제당 8번씩, 총 <strong>672개 레이아웃</strong>을 냈다. 그중 <strong>652개(97%)</strong> 가 완전히 연결되고 KiCad의 자동 설계규칙검사(DRC)를 통과했다. 그런데 <strong>엔지니어링 기준을 전부 만족한 것은 206개(31%)</strong> 뿐이고, 가장 잘한 모델도 <strong>44%</strong> 다. DRC는 통과했지만 디커플링 커패시터는 핀에서 멀리 떨어져 있었고, 메모리 배선 길이는 맞지 않았고, 방열 비아는 패드 밖에 놓였다. <strong>자동 채점기는 97점을 줬고, 사람의 채점표는 31점을 줬다.</strong></p>
+<p>세 번째는 <strong>사람의 처리량</strong>이다. 12월 14일 Go 팀이 낸 글에 따르면 지난 3개월 동안 Go 프로젝트에 들어온 <strong>CL(변경 목록)이 지난해 같은 기간의 두 배</strong>가 됐다. "가벼운" 기여는 <strong>세 배</strong>가 됐고, 그중 실제로 반영되는 비율은 <strong>30%로 절반</strong>이 됐다. LLM이 진입장벽을 없애자 남은 병목은 코드를 쓰는 일이 아니라 <strong>검토하는 일</strong>이 됐다.</p>
+<p>네 번째는 <strong>응답이 없는 채점자</strong>다. 12월 15일 HN에 <strong>1,310점</strong>으로 오른 글은 한 연구자가 <strong>iOS 15.0~27.3(RC)</strong> 샌드박스 탈출 0-day를 애플의 답이 없자 공개했다는 것이다. 저장소는 4일 만에 <strong>1,047 스타</strong>를 받았다. 채점자가 답을 하지 않으면, 채점은 시장에서 이루어진다.</p>
+<p>다섯 번째는 <strong>자기 채점</strong>이다. 12월 15일 삼성전자 뉴스룸이 공개한 <strong>UFS 5.0</strong> 인터뷰에는 이런 숫자가 있다. 순차 읽기 <strong>10.8GB/s</strong>, 순차 쓰기 <strong>9.5GB/s</strong>, 랜덤 읽기 <strong>3.4배</strong>, 전력 효율 <strong>40% 개선</strong>, 패키지 <strong>16.7% 축소</strong>. 모두 회사 내부 평가이고, 기사 말미의 각주가 그렇게 밝힌다.</p>
+<p>다섯 장면을 한 줄로 묶으면 이렇게 된다. <strong>기계는 925개 모듈을 통과시켰고, DRC는 97%를 통과시켰고, 사람은 31%만 통과시켰고, 애플은 아무 말도 하지 않았고, UFS는 자기 성적표를 자기가 썼다.</strong> 오늘의 질문은 "무엇이 통과했나"가 아니라 <strong>"누가 채점했고, 그 채점자는 무엇을 못 보나"</strong> 다.</p>
+<div class="rule"></div>
+
+<h2 id="오늘의-톱-3">🥇 오늘의 톱 3</h2>
+<h3>1위 · 🚀 오픈AI가 비알 추측을 증명했다고 올렸다 — Lean은 925모듈 전부 통과, 사람의 심사는 아직</h3>
+<p><img alt="비알 추측 (이미지: OpenAI)" src="https://images.ctfassets.net/kftzwdyauwt9/5hNEV9qo2B6yt59RS3AYGq/1d0ce408f0ac9c8bab9de60362c1344b/preserving-human-understanding-social.png?w=1600&amp;h=900&amp;fit=fill" /></p>
+<p><em>형식 검사는 끝났고, 수학자의 검토는 시작되지 않았다. 저장소의 형식화 상태는 여전히 <code>unchecked</code>다.</em></p>
+<p><strong>925모듈 · 176,218줄 Lean · 192코어 · 41/41 통과 · $100만 상금은 미지급 · 논문 증명≠Lean 증명 · HN 146점.</strong></p>
+<p>12월 14일 오픈AI는 수학 저장소에 <strong>패밀리 385</strong> 라는 네 편의 원고를 올렸다. 첫 편의 제목은 <strong>「비알 추측과 3차 소수」</strong> 이고, 초록의 첫 문장이 결론이다. <strong>"우리는 비알 추측을 증명한다."</strong> 내용은 이렇다. 양의 정수 $x,y,z$ 와 $i,j,k\ge3$ 에 대해 $x^i+y^j=z^k$ 이면 $x,y,z$ 를 모두 나누는 소수가 존재한다. 지수가 모두 같으면 <strong>페르마의 마지막 정리</strong>가 되고, 논문은 그 경우에 <strong>새 증명</strong>을 준다고 말한다. 함께 <strong>나겔–융그렌 방정식</strong>의 양의 정수해와, 유리수 위의 <strong>부호 있는 카탈란 방정식</strong>($9-8=1$ 이 유일)도 정리한다. 12월 15일 07:46(UTC)에 병합된 PR #9는 <strong>2,937개 파일, +155,503줄</strong>이었다.</p>
+<p>검증은 MIT의 <strong>앤드루 서덜랜드</strong>가 맡았다. 12월 15일 15:21(UTC)에 마지막으로 갱신된 페이지의 요약은 이렇다. 대상은 오픈AI의 도전 파일에 적힌 명제 두 개 — <strong>비알 추측</strong>과 <strong>페르마의 마지막 정리</strong> — 이고, 해답 모듈과 저장소에서 끌어오는 것을 합쳐 <strong>925개 모듈, 176,218줄</strong>이다. Lean <strong>v4.34.1</strong>, Mathlib 커밋 <code>d13f23b7</code>. 192코어 AWS(AMD EPYC 9R45)에서 검사했고, 증명에서 실행되는 코드는 전부 네트워크 없는 샌드박스에서 돌렸다. 결과는 <strong>모든 검사 통과</strong>다. 명제가 Google DeepMind의 <code>formal-conjectures</code> 에 있는 같은 이름의 선언과 <strong>글자까지 같다</strong>는 것도 확인했다(컴파일 대조가 아니라 원문 대조). 첫 시도에서는 내보내기 검사를 한꺼번에 돌리다 <strong>머신 메모리가 바닥나</strong> 처음부터 다시, 검사기 하나씩 돌렸다고 적었다.</p>
+<p>여기서 멈추면 "AI가 33년 묵은 문제를 풀었다"가 된다. 실제 상태는 더 복잡하다. 첫째, 저장소의 범위 문서 <strong><code>lean/docs/385.md</code></strong> 는 <strong>"비알 추측의 Lean 증명은 첫 논문의 증명과 다르고, 형식화는 나머지 세 논문의 주요 결과를 다루지 않는다"</strong> 고 명시한다. 즉 사람이 심사해야 할 증명이 <strong>두 개</strong>(PDF와 Lean)이고, 둘은 같은 논증이 아니다. 둘째, 저장소의 형식화 상태 파일은 이 패밀리를 여전히 <strong><code>review: unchecked</code></strong> 로 표시한다. 셋째, 검증 페이지 자신이 선을 긋는다. <strong>"이 검사는 Lean이 게재된 명제의 증명을 받아들인다는 것만 보인다. 그 명제가 의도한 것을 말하는지는 별개의 문제이고, 여기서 결론 나지 않는다."</strong> 넷째, X에서 여러 계정이 지적한 대로 <strong>비알 상금 100만 달러는 심사 저널 게재가 조건</strong>이고, 오픈AI는 어디에 투고했는지 밝히지 않았다. 같은 주에 <strong>키카 호타</strong>가 11월 21일 리서치게이트에 IUTT 기반의 별도 증명을 올렸다는 이야기도 함께 돌았다.</p>
+<p>기술적인 대목도 있다. X의 한 계정은 Lean 파일을 직접 읽고 <strong><code>Beal/Main.lean</code>, <code>GCD.lean</code>, <code>FermatLastTheorem.lean</code> 에 <code>sorry</code> 가 0개</strong>이고, C++로 <strong>363억 쌍</strong>을 전수 확인해 서로소 해가 0건이었다고 적었다. 반면 Lean의 큰 유한 계산은 커널이 직접 수행하므로, 서덜랜드의 검사기가 일부 대상에서 <strong>단계 예산·재귀 깊이 한계에 부딪혔다</strong>고 페이지가 밝힌다(거부한 것은 아니다).</p>
+<blockquote>
+<p>오늘 이 지면이 이 사건을 1위로 두는 이유는 증명의 참·거짓이 아니라 <strong>채점의 구조</strong> 때문이다. 기계 검사는 이제 하루 만에 925개 모듈을 판정한다. 사람의 심사는 몇 달이 걸리고, 그 사이에 오픈AI의 저장소에는 10월 6일 이후 <strong>750편</strong>이 넘는 원고가 쌓였다. 검증자 한 명이 감당할 수 있는 속도와, 원고가 쏟아지는 속도가 이미 갈라졌다. <strong>합격 도장을 찍는 비용이 발명의 비용보다 비싸진 첫해</strong>가 이 해다.</p>
+</blockquote>
+<p><strong>출처</strong> OpenAI <code>openai/math</code> 패밀리 385 · 「Beal's conjecture and primes of order three」(2026-12-14) · PR #9(12-15 병합) · <code>lean/docs/385.md</code> / <code>formalization.yaml</code> · Andrew Sutherland MIT 「Beal's conjecture and Fermat's Last Theorem: verification status」(2026-12-15 15:21 UTC 갱신) · HN 2026-12-15(146점·127댓글) · X @its_binary01·@stretchcloud·@SnipersEdge69(12-15)</p>
+<div class="rule"></div>
+
+<h3>2위 · 🔌 삼성 UFS 5.0, CES 2027 혁신상 — 10.8GB/s·랜덤 읽기 3.4배, 그 숫자를 만든 것은 펌웨어였다</h3>
+<p><img alt="UFS 5.0 (이미지: Samsung)" src="https://img.kr.news.samsung.com/kr/wp-content/uploads/2026/12/15143647/CES-UFS_Tech-blog_Home_th.jpg" /></p>
+<p><em>PAM4로 레인당 48Gbps. 문제는 인터페이스가 아니라 그 속도를 AI 워크로드에서 실제로 내는 일이었다.</em></p>
+<p><strong>10.8GB/s 읽기 · 9.5GB/s 쓰기 · 랜덤 읽기 3.4배 · 전력 40% 개선 · 패키지 16.7% 축소 · 1TB · 레인당 48Gbps.</strong></p>
+<p>12월 15일 삼성전자 뉴스룸은 <strong>CES 2027 혁신상</strong>(Mobile Devices, Accessories &amp; Apps 부문)을 받은 <strong>UFS 5.0</strong> 의 개발 인터뷰를 공개했다. 상품기획팀 신승용, Controller 개발팀 노관우, Solution PE팀 정찬호 TL, S/W개발팀 유경태 네 사람이 답했다. 핵심은 <strong>PAM4</strong> 다. 기존 NRZ가 신호 하나에 1비트를 실었다면 PAM4는 <strong>2비트</strong>를 싣는다. 레인 수를 늘리지 않고 대역을 두 배로 만들어 <strong>레인당 최대 48Gbps</strong>, 기반은 <strong>M-PHY 6.0</strong> 과 <strong>UniPro 3.0</strong> 이다. 속도가 오르면 오류가 문제가 되므로 UniPro 3.0의 오류 검출·정정을 강화했고, <strong>EQTR(TX Equalization Training)</strong> 로 채널마다 최적 등화 조건을 찾는다.</p>
+<p>성적표는 이렇다. <strong>순차 읽기 10.8GB/s, 순차 쓰기 9.5GB/s</strong> 로 UFS 4.1 대비 두 배 이상, <strong>랜덤 읽기 3.4배</strong>(넓은 주소 범위 기준), 전력 효율 <strong>약 40% 개선</strong>, 패키지 <strong>7.5×13×0.9mm</strong> 로 <strong>16.7% 축소</strong>, 용량 <strong>최대 1TB</strong> 다. AI 모델이 커지며 생기는 메모리 수요에는 <strong>SLC 기반 고속 스토리지 기술</strong>로 대응했다고 밝혔다. 메모리와 스토리지 사이의 잦은 데이터 이동에서 오는 성능 저하를 줄이는 쪽이다.</p>
+<p>펌웨어를 만드는 쪽이 읽어야 할 대목은 따로 있다. 삼성은 <strong>"모바일 스토리지는 D램을 쓰지 않아 주소 변환용 온칩 메모리가 제한적이고, 고정 크기 버퍼로는 AI 워크로드의 반복적 대규모 랜덤 읽기를 감당하기 어렵다"</strong> 고 적는다. 그래서 고객 환경의 AI 워크로드에 맞춰 <strong>제한된 내부 자원을 감시하고 동적으로 관리하는 소프트웨어 최적화</strong>를 넣었고, 그 결과가 <strong>넓은 주소 범위에서 3.4배</strong>다. 즉 이 제품의 차별점은 인터페이스가 아니라 <strong>그 인터페이스에서 실제 체감 성능을 뽑아내는 소프트웨어</strong>라는 것이다. 여기에 더해 삼성은 <strong>"표준만으로는 부족해, 규격과 다르게 동작할 수 있는 AP들의 동작 특성을 분석해 맞춤 대응 전략을 만들었고, 채널 상태에 따라 가장 적합한 등화를 고르도록 펌웨어를 강화했다"</strong> 고 말한다.</p>
+<p>검증 환경도 화제다. 세계 최초 제품이라 <strong>UFS 5.0을 지원하는 AP가 없었기 때문에</strong>, 개발 초기부터 AP 제조사와 <strong>JV(조인트벤처) 협력</strong>으로 검증 환경을 함께 만들었다. 보도에 따르면 첫 UFS 5.0 탑재 기기는 <strong>2027년 초</strong>가 유력하고, 삼성은 6월 발표에서 <strong>2026년 4분기 양산</strong> 계획을 밝혔다.</p>
+<blockquote>
+<p>어제 이 지면은 갤럭시 S27 구성 유출에서 <strong>UFS 5.0이 512GB·1TB 상위 칸에만</strong> 들어간다는 이야기를 실었다. 오늘 인터뷰는 그 칸 나누기의 이유를 기술 쪽에서 설명한다. <strong>PAM4·EQTR·동적 자원 관리가 전부 "같은 컨트롤러로 두 세대를 동시에 지원할 때" 검증 부담을 키우는 항목</strong>이기 때문이다. 새 대역은 비싼 칸부터 들어오고, 그 칸의 펌웨어는 AP마다 다른 등화와 다른 주소 변환 압박을 견뎌야 한다.</p>
+</blockquote>
+<p><strong>출처</strong> 삼성전자 뉴스룸 「[CES 2027 혁신상 수상작] UFS 5.0」(2026-12-15) · Samsung Global Newsroom 영문판(12-15) · TalkAndroid(12-15) · Android Headlines(12-15) · Wccftech(12-15)</p>
+<div class="rule"></div>
+
+<h3>3위 · 🔌 연구자가 iOS 0-day를 공개했다, 애플이 답하지 않아서 — iOS 15.0~27.3, 샌드박스 문 하나</h3>
+<p><img alt="iOS 샌드박스 (생성 삽화)" src="../assets/2026-12-16-illust-firmware.jpg" /></p>
+<p><em>경계는 문서가 아니라 검사 지점 하나로 정해진다. 그 지점이 비어 있으면 문은 열려 있다.</em></p>
+<p><strong>iOS 15.0~27.3 RC · <code>siriactionsd</code> XPC · <code>resolveBookmarkData</code> 검사 누락 · Containers·Media·Library · 1,047 스타 · HN 1,310점.</strong></p>
+<p>12월 11일(UTC) 만들어진 저장소 <strong><code>lostfnm/hotd0g</code></strong> 가 12월 15일 HN에 <strong>1,310점·613댓글</strong>로 올랐다. README의 첫 줄이 전부다. <em>"Hotd0g는 <strong>iOS 15.0부터 27.3(RC)</strong> 까지의 샌드박스 탈출이다. 글을 쓰는 시점에 이것은 0-day다."</em> 접근 범위도 명시한다. <code>/private/var/mobile/Containers</code>, <code>/private/var/mobile/Media</code>, <code>/private/var/mobile/Library</code> 와 그 아래 mobile 소유 파일 — <strong>키체인, TCC, 실행 중인 건강 데이터는 제외</strong>다.</p>
+<p>경로는 이렇다. iOS는 프로세스가 샌드박스 확장을 발급받아 특정 경로에 접근한다. 확장을 얻는 방법 중 하나가 <strong>북마크 해석</strong>이다. 북마크 식별자는 <code>fp:/&lt;HMAC&gt;/&lt;provider&gt;/&lt;domain&gt;/&lt;item&gt;</code> 형태이고, 애플이 앱별 HMAC-SHA256으로 무결성을 검사한다. 문제는 그 북마크를 <strong>해석해 주는 쪽</strong>에 있었다. <code>siriactionsd</code> 는 <code>com.apple.siri.VoiceShortcuts.xpc</code> 라는 mach 서비스를 열고 약 <strong>70개</strong> 메서드를 노출하는데, 그중 <code>resolveBookmarkData:completion:</code> 이 다른 메서드들이 쓰는 <strong>VCAccessSpecifier 검사(<code>allowFileBookmarksAccess</code>)</strong> 를 하지 않는다. 그 결과 앱이 만든 북마크 데이터를 해석시켜 임의 경로의 샌드박스 확장을 받아낼 수 있고, 여기에 <strong><code>PhotosFileProvider</code></strong> 의 별개 버그를 엮어 영향 범위를 넓혔다.</p>
+<blockquote>
+<p>이 항목이 오늘 3위인 이유는 0-day 자체가 아니라 공개 경위와 구조다. <strong>경계는 아키텍처 다이어그램이 아니라 검사 지점 하나로 결정된다.</strong> 메서드 70개 중 하나가 게이트를 건너뛰면 권한 모델 전체가 그 하나를 닫는 순간까지 무의미하다. 펌웨어 쪽에서 같은 문장은 <strong>"초기화 경로가 둘이면 검증도 두 번"</strong> 이 된다. 오늘 리눅스 UFS 큐에도 정확히 그 종류의 패치가 올라와 있다.</p>
+</blockquote>
+<p><strong>출처</strong> GitHub <code>lostfnm/hotd0g</code>(2026-12-11 개설) · HN 2026-12-15(1,310점·613댓글)</p>
+<div class="rule"></div>
+
+<h2 id="오늘의-숫자">📊 오늘의 숫자</h2>
+<table>
+<thead>
+<tr>
+<th>숫자</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>925 / 176,218</strong></td>
+<td>비알 Lean 증명 검증의 모듈 수 / Lean 줄 수</td>
+</tr>
+<tr>
+<td><strong>192코어</strong></td>
+<td>그 검사를 돌린 AWS 머신(AMD EPYC 9R45)</td>
+</tr>
+<tr>
+<td><strong>41/41</strong></td>
+<td>앤드루 서덜랜드가 검사한 15개 프로젝트의 명제 통과 수(12-14 갱신)</td>
+</tr>
+<tr>
+<td><strong>100,327 / 14,577,554</strong></td>
+<td>그 15개 프로젝트의 모듈 수 / Lean 줄 수</td>
+</tr>
+<tr>
+<td><strong>672 → 652(97%)</strong></td>
+<td>DeepPCB가 채점한 레이아웃 수 → DRC 통과 수</td>
+</tr>
+<tr>
+<td><strong>206(31%)</strong></td>
+<td>그중 엔지니어링 기준을 전부 만족한 수(1등 모델 44%)</td>
+</tr>
+<tr>
+<td><strong>2배 / 3배 / 30%</strong></td>
+<td>Go CL 증가율 / 가벼운 기여 증가율 / 반영률</td>
+</tr>
+<tr>
+<td><strong>1,310점</strong></td>
+<td>iOS 0-day 공개 글이 받은 HN 점수</td>
+</tr>
+<tr>
+<td><strong>10.8 / 9.5GB/s</strong></td>
+<td>UFS 5.0 순차 읽기 / 쓰기</td>
+</tr>
+<tr>
+<td><strong>3.4배</strong></td>
+<td>UFS 5.0 랜덤 읽기(UFS 4.1 대비, 넓은 주소 범위)</td>
+</tr>
+<tr>
+<td><strong>40%</strong></td>
+<td>UFS 5.0 전력 효율 개선</td>
+</tr>
+<tr>
+<td><strong>48Gbps</strong></td>
+<td>UFS 5.0 레인당 최대 전송률(PAM4·M-PHY 6.0)</td>
+</tr>
+<tr>
+<td><strong>16.7%</strong></td>
+<td>UFS 5.0 패키지 축소(7.5×13×0.9mm)</td>
+</tr>
+<tr>
+<td><strong>433mm²</strong></td>
+<td>스냅드래곤 SM8A75 + LPDDR5X를 나란히 놓았을 때의 면적</td>
+</tr>
+<tr>
+<td><strong>약 250mAh</strong></td>
+<td>그 추가 면적이 배터리에서 가져갈 수 있는 용량</td>
+</tr>
+<tr>
+<td><strong>8.1×</strong></td>
+<td>기업 AI 사용량의 프런티어/일반 격차(5월 4.9×)</td>
+</tr>
+<tr>
+<td><strong>76%</strong></td>
+<td>기업 출력 토큰 중 에이전트 제품 비중(6개월 전 38%)</td>
+</tr>
+<tr>
+<td><strong>3,224 GPU시간</strong></td>
+<td>Zevo가 139회 학습 반복에 쓴 시간</td>
+</tr>
+<tr>
+<td><strong>+11.79pp</strong></td>
+<td>Zevo가 만든 모델이 출발 모델을 앞선 폭</td>
+</tr>
+</tbody>
+</table>
+<h2 id="이-번호를-읽는-세-개의-축">이 번호를 읽는 세 개의 축</h2>
+<p><strong>① 기계 채점은 빨라졌고, 사람 채점은 그대로다.</strong> Lean은 925개 모듈을 몇 시간에 판정했다. 그 옆에서 사람은 아직 PDF 45쪽과 Lean 176,218줄이 같은 말을 하는지 읽고 있다. Go의 CL 반영률이 30%로 떨어진 것도 같은 병이다. 생산이 싸지면 검토가 병목이 된다. <strong>DeepPCB의 97%와 31%는 그 간격을 숫자로 보여준다.</strong></p>
+<p><strong>② 합격 기준은 검사기마다 다르다.</strong> KiCad DRC는 연결성과 규칙만 본다. 전기 엔지니어의 107개 기준은 커패시터 위치와 배선 길이와 방열 비아를 본다. UFS 5.0의 10.8GB/s는 <strong>회사 내부 평가</strong>이고, iOS의 샌드박스는 <strong>메서드 하나의 게이트</strong>가 기준이다. 오늘 OpenAI가 낸 <strong>「dynamic weird machine programming」</strong> 은 같은 문제를 공격자 쪽에서 푼다. 기존 CVSS 점수는 "고정된 익스플로잇이 되는가"를 재지만, 모델이 실행 중에 페이로드를 바꾸면 그 점수는 실제 난이도를 반영하지 못한다.</p>
+<p><strong>③ 채점자를 기다리지 않으면 공개된다.</strong> 애플이 답하지 않은 0-day는 저장소로 나왔고, 오픈AI의 원고 750편은 심사자 없이 공개됐고, WLED는 회사가 아니라 <strong>재단</strong>의 손에 들어갔다. 유지보수와 심사와 보증이 병목인 시대에, 그 일을 누가 맡는지가 제품의 수명을 정한다.</p>
+<div class="rule"></div>
+
+<h2 id="새-모델제품-출시">🚀 새 모델/제품 출시</h2>
+<p><img alt="출시 섹션 삽화" src="../assets/2026-12-16-illust-launch.jpg" /></p>
+<h3>Gemini 에이전트, 한국 포함 출시 — 한 번에 15개 작업, 맥에서는 컴퓨터 사용이 무료로</h3>
+<p><img alt="Gemini for Mac (이미지: 9to5Google)" src="https://9to5google.com/wp-content/uploads/sites/4/2026/04/Gemini-app-Mac-cover.jpg?quality=82&amp;strip=all&amp;resize=1200,628" /></p>
+<p><em>에이전트는 클라우드의 가상 컴퓨터에서 돌고, 맥에서는 컴퓨터 사용이 무료 계정까지 열렸다. 한국이 그 목록에 있다.</em></p>
+<p>12월 14일 구글은 <strong>Gemini 에이전트</strong> 를 미국·캐나다·호주·<strong>한국</strong>에서 출시했다. Gemini 앱(안드로이드·iOS·macOS·윈도우·웹)에 <strong>Agent</strong> 탭이 생기고, 하나의 연속된 대화 안에서 짧은 질문과 진행 중인 계획과 백그라운드 작업이 같이 산다. 에이전트는 <strong>전용 가상 컴퓨터</strong>에서 돌기 때문에 기기가 꺼져 있어도 계속 작업하고, <strong>최대 15개 작업을 병렬로</strong> 처리한다. 모델은 <strong>Gemini 4 Hydrogen</strong> 이다. Gmail·캘린더·드라이브·사진·저장된 로그인까지 이미 구글 계정 아래 있으므로 별도 설정이 없다는 것이 구글의 주장이고, 메시지 전송과 결제 앞에서는 <strong>확인을 받는다</strong>.</p>
+<p>12월 15일에는 맥·윈도우 앱 업데이트가 이어졌다. <strong>Gemini for Mac</strong> 은 애플 캘린더·메일·메시지·노트·미리 알림에 직접 연결되고(미국 우선), 연결된 폴더·노트·CSV를 문서·PDF·슬라이드·스프레드시트·웹앱으로 바꾼다. 가장 큰 변화는 값이다. 11월 출시 때 구글 AI 구독이 필요했던 <strong>컴퓨터 사용(Computer Use)</strong> 이 <strong>무료 계정</strong>까지 열렸고, 대상은 <strong>인도·일본·한국·미국</strong>의 영어 사용자다. 화면과 커서는 사용자에게 남아 있고, 에이전트가 백그라운드 가상 창에서 스크롤·클릭·타이핑을 한다. 윈도우 앱은 <strong>Alt+G</strong> 미니 채팅과 창 공유, 로컬 폴더 연결을 더했다.</p>
+<blockquote>
+<p>어제 지면이 소개 페이지("곧 출시")로 다룬 그 제품이 오늘 실제 배포 목록과 함께 왔다. 한국이 첫 배포국이라는 사실이 이 지면의 독자에게는 실질적이다. 동시에 이 지면이 눈여겨보는 것은 <strong>"무료"의 조건</strong>이다. 컴퓨터 사용이 무료가 된 대신, 사용량은 구독 등급과 한도로 다시 조여진다.</p>
+</blockquote>
+<p><strong>출처</strong> heise online(2026-12-15) · 9to5Google(12-15) · The Decoder(12-15) · The Independent(12-15) · Next INpact(12-15)</p>
+<div class="rule"></div>
+
+<h3>Dots가 남에게 메일을 쓴다 — "소개하고, 당신은 참조로 남는다"</h3>
+<p><img alt="Dots 이메일 (이미지: The Verge)" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-15-at-9.28.08-AM.png?quality=90&amp;strip=all&amp;crop=0,0,100,100" /></p>
+<p><em>에이전트가 스스로 소개하고 용건을 말한다. 사람은 참조에 남는다.</em></p>
+<p>12월 15일(17:33 UTC) 더 버지에 따르면 오픈AI의 <strong>Dots</strong> 에이전트가 이제 <strong>다른 사람에게 직접 메일을 보낼 수 있다.</strong> 오픈AI의 사미르 아흐메드의 말로는 <strong>"당신의 dot이 벤더에게 메일을 쓰거나 단체 행사를 조율할 수 있다"</strong> 는 것이고, dot은 <strong>"자기소개를 하며"</strong>, 사용자는 <strong>"따로 요청하지 않는 한 참조(CC)로 남는다."</strong> 지난주 Dots에 이메일 주소가 생겨 사용자가 dot에게 일을 메일로 맡길 수 있게 된 데 이은 변화다.</p>
+<blockquote>
+<p>이 작은 변경이 권한 모델을 바꾼다. 지금까지 에이전트의 발신은 <strong>사용자의 계정에서 나가는 메일</strong>이었다. 이제 <strong>에이전트 이름으로 나가는 메일</strong>이 생기고, 받는 사람은 처음 보는 발신자와 협상한다. 오늘 iOS 0-day와 나란히 놓으면 질문이 같다. <strong>이 문은 누가 지키고, 그 문을 지나간 기록은 어디에 남는가.</strong></p>
+</blockquote>
+<p><strong>출처</strong> The Verge(2026-12-15) · X @_samirism(12-15)</p>
+<div class="rule"></div>
+
+<h3>ChatGPT와 Codex가 사용량을 나눠 쓴다 — Instant 텍스트는 무제한, 나머지는 한 통장</h3>
+<p>12월 14일 오픈AI는 <strong>Chat Work 탭을 없애고</strong> 하나의 대화로 합쳤다. 같은 날부터 Plus·Pro·Business의 <strong>사용량이 ChatGPT와 Codex에 걸쳐 하나로 묶인다.</strong> 계산 단위는 토큰이다. <strong>Instant의 텍스트 채팅은 계속 무제한</strong>이고 한도에 들어가지 않는다. 대신 더 높은 추론, 고급 모델, 음성, 이미지 생성은 한도에서 빠져나간다. 한도 구조는 등급마다 다르다. <strong>Plus·Business Standard는 5시간 한도와 주간 한도를 둘 다</strong> 만족해야 하고, <strong>Pro와 Business Premium은 주간 한도만</strong> 있다. 한도에 닿으면 Instant로는 계속 대화할 수 있고, 크레딧을 사서 이어갈 수 있다. 플랜별로 <strong>GPT-6.3 Astra는 6.2 Astra 대비 같은 플랜에서 약 3배</strong>의 포함 사용량을 준다(Standard 속도 기준). Dots가 맡은 작업은 아직 이 통장에서 빠지지 않지만, dot이 ChatGPT나 Codex 안에서 작업을 시작하면 그 작업은 계산된다.</p>
+<blockquote>
+<p>어제 1위였던 Skydive도 이 통장에서 나간다. Pro 100에 주 5시간. <strong>"무료"와 "무제한"이 제품 설명에서 사라지고, 한도가 제품의 성격이 되는 중</strong>이다. 사용자 입장에서 실무적인 규칙은 하나다. <strong>Instant로 물으면 공짜, 추론으로 넘어가면 유료</strong> — 자동 전환이 켜져 있으면 그 전환도 계산된다.</p>
+</blockquote>
+<p><strong>출처</strong> OpenAI Help Center 「Understanding ChatGPT and Codex shared usage limits」(12-14 갱신) · 「ChatGPT rate card」·「ChatGPT Work and Codex」(12-15 갱신) · ChatGPT Learn 「Chat and Work are now in one place」(12-14) · ChatGPT 릴리스 노트(12-14·12-15)</p>
+<div class="rule"></div>
+
+<h2 id="개발-도구에이전트">🛠 개발 도구/에이전트</h2>
+<p><img alt="개발 섹션 삽화" src="../assets/2026-12-16-illust-dev.jpg" /></p>
+<h3>루프 엔지니어링의 원칙 — "큐가 차면 PR을 그만 만들어라"</h3>
+<p><em>하루 100개 PR, 그중 23개 자동 병합. 처리량은 검토 용량을 (1−자동병합률)로 나눈 값이다.</em></p>
+<p>12월 15일 HN에 <strong>465점·309댓글</strong>로 오른 조나단 안넨의 글은 에이전트 루프를 어떻게 설계할지 아홉 가지 원칙으로 정리한다. 핵심 개념은 <strong>배압(backpressure)</strong> 이다. 느린 쪽(사람의 검토·병합)이 빠른 쪽(루프)에게 기다리라고 말하는 구조가 없으면, 큐가 500개로 쌓이는 순간 충돌과 정체가 온다. 방법은 단순하다. 루프마다 <strong>열린 PR 상한 L</strong> 을 두고 닿으면 멈춘다. 필자의 실제 숫자가 설득력 있다. <strong>하루에 PR 100개를 병합한 날, 23개가 자동 병합이고 77개를 손으로 병합</strong>했다. 처리량 $T = C/(1-A)$ (C는 기간당 검토 용량, A는 자동병합 비율)로 77/(1−0.23)=100. 200으로 늘린 것도 검토를 더 해서가 아니라 <strong>자동병합 과정을 개선해서</strong>였다.</p>
+<p>원칙의 나머지도 실무적이다. <strong>순환을 피하라</strong>(산출물마다 주인 하나), <strong>루프를 닫아라</strong>(배포된 것에 피드백), <strong>루프마다 측정 가능한 목적 하나</strong>, <strong>하네스는 저장소 안에</strong>(수정이 복리로 쌓인다), <strong>루프는 뺄 수 있어야 한다</strong>(코드를 지우는 루프가 없으면 불완전), <strong>느린 피드백은 루프를 불안정하게 만든다</strong>(측정이 늦을수록 되돌릴 것이 많다), <strong>루프는 자기 지시를 고칠 수 없다</strong>(다른 루프는 가능하다), <strong>정지 트리거와 킬 스위치</strong>.</p>
+<blockquote>
+<p>어제 지면의 3,787회 위반과 오늘 Go의 30%가 같은 말을 한다. <strong>에이전트 시대의 설계 변수는 모델이 아니라 큐와 게이트다.</strong> 이 글의 마지막 원칙이 특히 그렇다. 루프가 자기 지시를 고칠 수 있으면, 채점 기준을 채점 대상이 쓴다.</p>
+</blockquote>
+<p><strong>출처</strong> Jonathon Annen 「Principles of Loop Engineering」(2026-12-15) · HN 2026-12-15(465점·309댓글)</p>
+<div class="rule"></div>
+
+<h3>Go 팀 — "기여가 싸지자 남은 것은 판단이다", CL 두 배·반영률 30%</h3>
+<p>12월 14일 Go 팀이 낸 <strong>「LLM 시대의 Go 기여」</strong> 는 오픈소스 유지보수의 현재를 숫자로 적는다. 지난 3개월 동안 프로젝트에 들어온 <strong>CL이 지난해 같은 기간의 두 배</strong>가 됐고 속도는 가속 중이다. <strong>"가벼운" 기여는 세 배</strong>가 됐지만 <strong>반영률은 30%로 절반</strong>이 됐다. Go 팀의 진단은 이렇다. <strong>"기여가 싸지자 기여의 가치가 무엇(what)에서 왜(why)로 옮겨갔다. 판단이 그 어느 때보다 중요해졌다."</strong></p>
+<p>글은 리뷰가 필요한 코드와 아닌 코드를 가른다. 프로토타입·웹페이지·게임처럼 <strong>블랙박스 테스트로 충분한</strong> 소프트웨어는 LLM 코드에 사람 리뷰가 필요 없다고 인정한다. 반대로 보안·금융·의료·산업 제어, 그리고 그 아래의 <strong>운영체제·라이브러리·컴파일러·데이터베이스</strong> 는 더 엄격한 기준을 만족해야 한다. 글은 Flutter의 <code>CONTRIBUTING.ai.md</code>, LLVM의 AI 도구 정책, Bytecode Alliance의 정책을 사례로 링크한다.</p>
+<blockquote>
+<p>이 글의 무게는 "AI 코드를 받지 않는다"가 아니라 <strong>"받되 판단한다"</strong> 는 쪽에 있다. 그리고 그 판단의 비용은 고스란히 유지보수자에게 간다. 오늘 Haiku가 LLM 산문을 버그 리포트에서 금지한 것도, WLED가 재단으로 간 것도 같은 자리에서 나온 결정이다.</p>
+</blockquote>
+<p><strong>출처</strong> The Go Programming Language Blog(2026-12-14) · HN 2026-12-15(221점·50댓글)</p>
+<div class="rule"></div>
+
+<h3>오픈AI·앤트로픽 Go SDK를 import했더니 바이너리가 75MB 커졌다</h3>
+<p>12월 15일 HN에 <strong>119점·53댓글</strong>로 오른 조지프 리우의 글은 작은 Go 프로젝트가 <strong>100MB가 넘는 바이너리</strong>가 된 이야기로 시작한다. 범인은 <strong>오픈AI와 앤트로픽 SDK의 75MB</strong> 였고, 앤트로픽 SDK는 <strong>빌드에 2GB</strong> 를 요구한다. 왜 Go의 데드코드 제거(DCE)가 막혔나. <code>html/template</code> 이 런타임 리플렉션을 쓰고, <code>MethodByName</code> 의 인자가 정적으로 알려지지 않으면 링커가 <strong>모든 exported 메서드의 DCE를 보수적으로 끈다.</strong> 그 결과 실제로는 하나만 호출하는데 <strong>약 500개의 오픈AI·앤트로픽 서비스 메서드</strong>가 링크됐다. <code>html/template</code> 을 잠시 빼자 <strong>앤트로픽 25→8MB, 오픈AI 51→25MB</strong> 로 줄었고, 남은 몫은 SDK 쪽 선택 탓이다. 예를 들어 <code>AudioVoiceNewParams</code> 같은 유니온 타입이 <code>init()</code> 에서 런타임에 등록되므로, 안 쓰는 타입도 살아남는다.</p>
+<blockquote>
+<p>오늘 이 지면이 이 글을 고른 이유는 불만이 아니라 <strong>측정</strong> 때문이다. 에이전트가 하루에 수백 개 PR을 만드는 시대에, 사람이 감당할 수 있는 코드량은 SDK 한 줄에서도 줄어든다. 댓글 하나는 다른 원인 네 개(gRPC의 <code>x/net/trace</code>, GUI 프레임워크의 리플렉션, genai SDK의 테스트 클라이언트 등)를 없애 바이너리를 <strong>120MB에서 80MB로</strong> 줄였다고 적었다.</p>
+</blockquote>
+<p><strong>출처</strong> Joseph Liu 「The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB」(2026-12-15) · HN 2026-12-15(119점·53댓글)</p>
+<div class="rule"></div>
+
+<h3>Nubank가 MCP 서버를 열었다 — 은행 계좌를 에이전트에 연결하고, 결제는 앱에서 승인</h3>
+<p>12월 14일(현지) 누뱅크가 <strong>「Nubank for Agents」</strong> 를 브라질에서 출시했다. 고객이 ChatGPT 같은 AI를 계좌에 연결해 <strong>잔액·거래·명세·카드 한도</strong>를 조회하고, 온라인 구매의 <strong>Pix 결제를 준비</strong>하게 한다. 결제는 <strong>에이전트가 완료할 수 없다.</strong> 요청이 앱으로 오고, 고객이 수취인과 금액을 확인한 뒤 비밀번호로 승인해야 한다. 고객은 <strong>건당·일당 한도</strong>를 정하고, 에이전트 활동을 앱에서 보고, 접근을 언제든 철회할 수 있다. 연결은 <strong>MCP</strong> 기반이고 서버 주소는 <code>https://mcp.nubank.com.br/mcp</code>, 대상은 Croma·Ultravioleta 고객 일부부터다. 같은 날 커서의 플러그인 저장소에 누뱅크 플러그인이 병합됐고, 12월 15일 HN에 <strong>120점·58댓글</strong>로 회자했다.</p>
+<blockquote>
+<p>이 사례가 중요한 이유는 <strong>권한의 모양</strong>이다. 에이전트는 조회와 준비까지 하고, 확정은 사람이 앱 안에서 한다. 오늘의 다른 항목과 같은 문장이다. <strong>"무엇을 할 수 있나"보다 "어디서 멈추나"가 설계다.</strong></p>
+</blockquote>
+<p><strong>출처</strong> Nubank 뉴스룸(2026-12-14) · Nubank for AIs 안내 페이지(nu-mcp.nubank.com.br) · Tecnoblog(12-14) · GitHub <code>cursor/plugins</code> PR #1527(12-14 병합) · HN 2026-12-15(120점·58댓글)</p>
+<div class="rule"></div>
+
+<h2 id="연구논문">📊 연구/논문</h2>
+<p><img alt="연구 섹션 삽화" src="../assets/2026-12-16-illust-research.jpg" /></p>
+<h3>DeepPCB — DRC는 97%를 통과시켰고, 전기 엔지니어의 채점표는 31%를 줬다</h3>
+<p><em>디커플링 커패시터가 핀에서 멀고, 메모리 배선 길이가 맞지 않고, 방열 비아가 패드 밖에 있다. 셋 다 DRC는 통과한다.</em></p>
+<p>12월 14일 arXiv에 올라온 <strong>2612.22897</strong>(아르카넘 랩스의 로렌 애슈필드·대니얼 루파왈라)은 AI가 <strong>PCB 공동 설계자</strong>가 될 수 있는지 잰다. 벤치마크는 오픈소스 하드웨어 11개에서 뽑은 <strong>14개 레이아웃 과제</strong>이고, 전기 엔지니어들이 부품 배치와 배선 규칙 <strong>107개</strong>를 정의했다. 6개 모델이 과제당 8번, 총 <strong>672개</strong> 레이아웃을 냈다.</p>
+<p>결과가 이 논문의 전부다. <strong>652개(97%)가 완전히 연결되고 KiCad의 자동 DRC를 통과</strong>했다. 그런데 <strong>모든 적용 가능한 엔지니어링 기준을 만족한 것은 206개(31%)</strong> 뿐이다. 6개 중 5개 모델에서 99.8%가 연결·DRC를 통과했는데도, <strong>최고 성능 모델조차 44%</strong> 다. 논문이 지목한 실패 유형은 셋이다. <strong>디커플링 커패시터를 담당 핀에서 멀리 배치</strong>, <strong>메모리 배선 길이를 맞추지 않음</strong>, <strong>냉각 대상 패드 밖에 방열 비아 배치</strong>. 그림 1은 같은 과제에 대한 두 모델의 결과를 나란히 둔다. 그록 4.7은 커패시터를 보드 전체에 흩뿌려 기준 다섯 개를 어겼고, 클로드 페이블 5.2는 FPGA 바로 아래에 모아 전부 만족했다.</p>
+<blockquote>
+<p>이 논문은 오늘의 표지 주제를 가장 정확하게 보여준다. <strong>자동 검사는 통과 가능한 것만 검사한다.</strong> DRC는 연결성과 최소 간격을 보고, 전기·열 설계의 의도는 보지 않는다. 펌웨어 쪽으로 옮기면 같은 문장이 된다. <strong>드라이버가 "성공"을 반환하는 것과, 그 성공이 의도한 동작인 것은 다른 검사다.</strong></p>
+</blockquote>
+<p><strong>출처</strong> arXiv 2612.22897v1(2026-12-14, Arcanum Labs) · 코드 <code>arx-lab/deeppcb</code></p>
+<div class="rule"></div>
+
+<h3>Zevo — 모델 개선 과정 자체를 자동화해, 출발 모델보다 11.79점, 사람이 학습시킨 참조보다 4.57점 앞섰다</h3>
+<p><strong>2612.22933</strong>(하오옌 양 외 5인)은 언어모델 개발 과정을 <strong>연속적인 피드백 루프</strong>로 바꾸는 다중 에이전트 시스템 <strong>Zevo</strong> 를 제안한다. 사람 연구자가 실험 결과를 해석하고 다음 수를 정하던 일을, 검증 피드백과 누적된 실행 경험으로 대신하게 한다. 논문은 자율성 수준을 <strong>네 단계</strong>로 나누고 <strong>ZevoBench</strong>(참조 학습 설정 + 검증/테스트 분리)를 함께 낸다.</p>
+<p>실험은 32B 모델의 일반 지시 튜닝과 수학·의학·법률 도메인 개선이다. <strong>14회 실행, 출발 모델 7개, 평가 세트 50개</strong>, 총 <strong>139회 학습 반복</strong>, <strong>3,224 GPU시간</strong>. 결과는 <strong>출발 모델 대비 평균 +11.79%p</strong>, <strong>사람이 학습시킨 참조 대비 +4.57%p</strong>, 그리고 <strong>14회 전부에서 첫 체크포인트보다 추가 개선</strong>(평균 +5.12%p)이었다.</p>
+<blockquote>
+<p>오늘 1위의 반대편에 이 논문이 있다. 1위는 <strong>사람이 채점하는 속도</strong>가 병목이라고 말하고, 이 논문은 <strong>채점을 자동화해 실험을 계속 돌리자</strong>고 말한다. 둘 다 맞다. 문제는 자동 채점기가 무엇을 못 보는지 아는 사람이 얼마나 남느냐다.</p>
+</blockquote>
+<p><strong>출처</strong> arXiv 2612.22933v1(2026-12-14)</p>
+<div class="rule"></div>
+
+<h3>앤드루 서덜랜드의 두 번째 검증 — 앨포게·익명·클로드의 Lean 프로젝트 15개, 41개 명제 전부 통과</h3>
+<p><em>15개 프로젝트, 100,327개 모듈, 14,577,554줄. 검사기 일부는 자기 한계에 부딪혔지만 거부한 것은 없다.</em></p>
+<p>12월 15일 HN에 <strong>145점</strong>으로 오른 MIT 앤드루 서덜랜드의 페이지는 12월 12일 접수한 <strong>15개 Lean 프로젝트</strong>를 12월 7일 공개된 <strong>41개 명제</strong>와 대조한 결과다. 규모는 <strong>100,327개 모듈, 14,577,554줄</strong>의 Lean(Mathlib 위에). 각 프로젝트를 샌드박스에서 빌드하고, 명제를 게재본과 비교하고, 여러 독립 증명 검사기로 다시 검사했다. 결론은 <strong>41개 명제 전부 통과, 실패 0건</strong>이다. 모든 대상에서 명제 대조가 통과했고, 증명은 Lean의 <strong>표준 공리 세 개</strong>에만 의존하며, 커널이 받아들인다. 일부 검사기는 <strong>단계 예산·재귀 깊이 한계</strong>에 부딪혔지만 거부한 것은 없다. 13일에는 로그·입력·내보내기 해시에 <strong>RFC 3161 타임스탬프</strong>를 찍었다.</p>
+<blockquote>
+<p>이 페이지에는 오늘의 표지 문장이 그대로 적혀 있다. <strong>"이 검사는 Lean이 게재된 명제의 증명을 받아들인다는 것만 보인다. 그 명제가 의도한 것을 말하는지는 별개의 문제이고, 여기서 결론 나지 않는다."</strong> 검증자는 자기 일의 경계를 정확히 안다. 오늘 오픈AI 쪽에서 벌어진 일은 그 경계를 넘어서 해석된 것이다.</p>
+</blockquote>
+<p><strong>출처</strong> Andrew Sutherland(MIT) 「Verification of the Alpöge–Anonymous–Claude Lean proofs」(2026-12-14 16:28 UTC 갱신) · HN 2026-12-15(145점·135댓글)</p>
+<div class="rule"></div>
+
+<h3>구글 딥마인드 — Gemini 4로 3차원 수동 양자 메모리를 증명하고, CASP17 단백질 구조를 맞췄다</h3>
+<p>12월 15일 구글 딥마인드 사이언스 팀은 <strong>Antigravity의 Gemini 4</strong> 를 쓴 연구 사례를 공개했다. 첫 사례는 <strong>수동 양자 메모리</strong>다. 1990년대부터 4차원에서는 수동 양자 메모리가 수학적으로 가능하지만 우리가 사는 3차원에서는 불가능하다는 결과가 있었다. 올해 초 3차원에서 임계 온도 아래의 열잡음을 견디는 모델이 나왔고, 스탠퍼드의 패트릭 헤이든(구글 딥마인드 방문 연구원)이 Gemini와 함께 <strong>명시적인 3차원 국소 양자 부호군</strong>이 작은 결함도 견딘다는 것을 확립했다. 그 밖에 <strong>CASP17</strong> 단백질 구조 예측, 습식 실험실에서의 효소 설계, <strong>CP2K</strong> 같은 오픈소스 시뮬레이터의 속도 개선이 사례로 실렸고, 무료 접근 파일럿에는 <strong>1만 명 이상</strong>의 연구자가 참여했다. 구글은 결과를 <strong>형식 증명, 업스트림 병합, 벤치마크, 습식 실험 검증</strong>에 근거했다고 밝힌다.</p>
+<blockquote>
+<p>오늘의 주제와 맞닿는 대목은 마지막 문장이다. <strong>"과학적 신뢰는 검증 가능한 증거에 달려 있고, 에이전트 AI가 그것을 바꾸지는 않는다."</strong> 같은 회사가 같은 날 형식 검증된 증명을 내세우고, 경쟁사의 원고는 심사되지 않았다고 보는 구도가 이 주의 풍경이다.</p>
+</blockquote>
+<p><strong>출처</strong> Google 「How Gemini 4 is helping scientists accelerate their research」(2026-12-15) · arXiv 2611.21749 · GitHub <code>pmhayden/passive-quantum-memory</code></p>
+<div class="rule"></div>
+
+<h2 id="업계-동향">🏢 업계 동향</h2>
+<p><img alt="업계 섹션 삽화" src="../assets/2026-12-16-illust-industry.jpg" /></p>
+<h3>IEDM에서 삼성이 3D D램 설계 전략을 공개하다 — 셀과 페리를 위아래로, 하이브리드 본딩으로</h3>
+<p><em>평면 미세화의 한계를 인정하고 수직으로 간다. D램의 다음 싸움은 적층 단수와 본딩이다.</em></p>
+<p>12월 15일(현지) 샌프란시스코에서 열린 <strong>IEDM 2026</strong> 에서 삼성전자 반도체연구소 김택용 연구원이 <strong>「차세대 D램을 위한 수직 적층 D램 설계 전략」</strong> 을 발표했다. 요지는 이렇다. 기존 D램은 수평 방향 노광 미세화로 비트 밀도를 높여 왔지만 <strong>기술적 한계에 직면</strong>했고, 셀을 수직으로 쌓는 <strong>VS-DRAM(Vertically Stacked DRAM)</strong> 이 차세대 구현의 핵심이 된다. 구조의 핵심은 <strong>데이터 저장 셀 영역과 주변 회로(페리)를 위아래로 배치하고 하이브리드 본딩으로 연결</strong>하는 것이다. 같은 학회에서 SK하이닉스는 논문 <strong>12편</strong>을 냈고, 손윤익 미래기술연구원 부사장이 기조연설을 했다.</p>
+<p>같은 날 국내 보도는 <strong>평택 P5</strong> 의 윤곽을 전했다. 경기도가 P5 1·2공장 부지의 기준용적률을 <strong>350%에서 450%로</strong> 높여 고시했고, 삼성은 추가 부지 없이 연면적을 <strong>약 93만㎡</strong> 늘려 평택캠퍼스 최초의 <strong>3층 생산라인(트리플팹)</strong> 을 만든다. 설비를 다 갖추면 300mm 웨이퍼 기준 <strong>월 60만장</strong>(더블팹 대비 +50%)이다. 클린룸 착공은 <strong>6개월 앞당겨</strong>졌고, 핵심 장비 반입을 <strong>내년 5~6월</strong>로 당기는 방안을 협력사와 논의 중이다. 가격도 움직인다. 내년 HBM4가 Gb당 <strong>3~5.5달러</strong>로 예상되는 반면, <strong>HBM4E의 초기 제시가는 Gb당 5달러 이상</strong>으로 논의된다.</p>
+<blockquote>
+<p>어제 지면이 HBM4E 3월 양산을 전했다면, 오늘은 그 뒤의 <strong>구조와 땅</strong>이다. 3D D램의 하이브리드 본딩은 패키징 단계가 아니라 <strong>웨이퍼 단계</strong>의 적층이고, 그 적층이 늘면 테스트·번인 시간이 늘고, 그 시간은 다시 <strong>쓰기 로그</strong>로 돌아온다. 어제 3위였던 287GB와 같은 자리다.</p>
+</blockquote>
+<p><strong>출처</strong> 매일경제(2026-12-15 08:30, 지면 12-15) · 알파경제(12-15 09:47) · 머니투데이(12-15 03:00) · IEDM 2026</p>
+<div class="rule"></div>
+
+<h3>오픈AI "기업 AI 격차가 6개월에 4.9배에서 8.1배로" — 아사나는 5년짜리 마이그레이션을 2주에 끝냈다</h3>
+<p>12월 15일 오픈AI가 낸 <strong>「AI 사용은 가속 중이다. 기업 간 격차도 그렇다」</strong> 는 자사 데이터로 2027년 기업 AI를 전망한다. 일반 기업의 사용량은 지난 1년에 <strong>두 배 이상</strong> 늘었는데, <strong>프런티어 기업(상위 10%)과의 격차는 5월 4.9배에서 11월 8.1배로</strong> 벌어졌다. 웹사이트를 돌아다니며 소프트웨어를 조작하는 <strong>에이전트의 정기 사용은 프런티어 기업이 일반 기업의 7배</strong>다. 11월 말 기준 <strong>에이전트 제품(ChatGPT Work·Codex·Dots)이 기업 출력 토큰의 76%</strong> 를 차지했고, 6개월 전은 38%, 1년 전은 3%였다. 산업별로는 제조 <strong>82%</strong>, 금융·보험 <strong>62%</strong> 가 최소선이다.</p>
+<p>사례 하나가 이 보고서의 성격을 보여준다. 업무관리 소프트웨어 회사 <strong>아사나</strong> 는 낡은 테스트 시스템 교체에 <strong>Codex 에이전트 4개를 병렬로</strong> 붙였고, 기존 속도로는 <strong>약 5년</strong> 걸릴 마이그레이션을 <strong>약 2주</strong>에 끝냈다.</p>
+<blockquote>
+<p>이 숫자를 읽는 방법은 하나다. <strong>격차는 도구의 성능이 아니라 위임의 범위에서 벌어진다.</strong> 일반 기업의 엔지니어는 AI에게 코드 설명을 시키고, 프런티어 기업의 엔지니어는 에이전트 여러 개를 조율한다. 오늘 Go 팀이 "판단이 중요해졌다"고 말한 것과 같은 결론이다. 위임이 늘면 검토 설계가 회사의 경쟁력이 된다.</p>
+</blockquote>
+<p><strong>출처</strong> OpenAI 「AI use is accelerating. So is the gap between companies.」(2026-12-15) · Asana 사례(openai.com/index/asana)</p>
+<div class="rule"></div>
+
+<h3>퀄컴 차기 플래그십은 노트북처럼 만든다 — 램을 칩 위에서 내려 보드로</h3>
+<p><em>램을 위에 얹던 방식을 버리면 보드에서 210mm²가 더 필요하다. 그 면적은 배터리에서 온다.</em></p>
+<p>12월 12일 노트북체크가 전한 내용에 따르되 12월 15일 HN에 <strong>103점</strong>으로 다시 회자된 소식이다. 퀄컴의 차기 플래그십 <strong>SM8A75(스냅드래곤 8 엘리트 익스트림 7세대)</strong> 는 <strong>칩 위에 램을 얹지 않는다.</strong> 다이를 <strong>14.1×17.5mm 패키지</strong>에 그대로 노출시키는 <strong>칩온보드</strong> 방식으로 바꾸고, 램은 휴대폰 메인보드에 별도 칩으로 내려간다. 비교가 명확하다. <strong>8 엘리트 6세대</strong>는 14.0×15.95mm(<strong>223mm²</strong>)에 전부 들어갔고, <strong>익스트림 6세대</strong>는 램을 한쪽으로 옮겨 21.2×14.0mm(<strong>297mm²</strong>)가 됐다(샤오미가 18 프로 맥스에만 넣은 이유이기도 하다). 여기에 일반적인 LPDDR5X 패키지(12.4×15mm)를 나란히 놓으면 <strong>약 433mm²</strong> — 8 엘리트 6세대의 <strong>두 배</strong>, 익스트림 6세대보다 <strong>46% 크다</strong>. 추가된 <strong>210mm²</strong> 는 오늘 최고 셀(약 950Wh/L)로 환산하면 <strong>최대 250mAh</strong> 에 해당한다.</p>
+<blockquote>
+<p>이 뉴스가 이 지면에 오는 이유는 SoC가 아니라 <strong>배치</strong>다. 램이 보드로 내려가면 <strong>UFS와 LPDDR이 같은 보드 위에서 전력·열·배선을 나눠 쓰고</strong>, 그 배선 길이가 성능 변수가 된다. 모바일에서 "패키지 안에 넣기"는 공간 절약이자 <strong>신호 무결성 확보</strong>였는데, 그 전제가 바뀌는 중이다.</p>
+</blockquote>
+<p><strong>출처</strong> Notebookcheck(2026-12-12) · HN 2026-12-15(103점·87댓글)</p>
+<div class="rule"></div>
+
+<h2 id="펌웨어-스토리지-IoT-보안">🔌 펌웨어 · 스토리지 · IoT · 보안</h2>
+<p><img alt="펌웨어·스토리지 섹션 삽화" src="../assets/2026-12-16-illust-firmware.jpg" /></p>
+<h3>테슬라 FSD 보드에서 커널 패닉 — 코어 클럭이 멈춘 뒤 HCI 레지스터를 읽었다</h3>
+<p><em>전원이 내려가는 경로에서 순서가 하나 틀리면 SError로 커널이 멈춘다. 엑시노스 UFS에서 또 같은 자리.</em></p>
+<p>12월 15일(03:44 UTC) 리눅스 커널 메일링 리스트에 <strong>[PATCH RESEND] scsi: ufs: exynos: Access HCI regs only while core_clk is enabled</strong> 가 올라왔다. 보낸 사람은 테슬라의 <strong>찰리 젠킨스</strong>다. 문제는 이렇다. 현재 클럭 설정은 <strong>코어 클럭을 내린 뒤에</strong> HCI 클럭 정지 레지스터를 프로그래밍한다. 재부팅 경로에서 이 순서면 <strong>HCI 버스 클럭이 먼저 멈춘 상태에서</strong> 클럭 정지 레지스터에 접근하게 되고, <strong>비동기 SError</strong> 가 뜬다. 패치 본문에 실린 로그가 인용한다. <code>SError Interrupt on CPU5, code 0x00000000bf000002</code>, <code>pc : readl+0x4/0x18</code>, <code>Kernel panic - not syncing: Asynchronous SError Interrupt</code>, 호출 경로는 <code>exynos_ufs_ctrl_clkstop → exynos_ufs_setup_clocks → ufshcd_setup_clocks → ufshcd_suspend → ufshcd_wl_shutdown</code>. <strong>"테슬라 FSD 보드에서 발견했다"</strong> 는 한 줄이 붙어 있고, CMU 게이트가 수동 모드라 코어 클럭을 끄면 실제로 멈춘다. 패치는 클럭을 켤 때 <strong>POST_CHANGE에서 언게이트</strong>, 끌 때 <strong>PRE_CHANGE에서 게이트</strong>하도록 순서를 바꾼다.</p>
+<p>같은 날 UFS 큐에는 다른 패치들도 흘러갔다. <strong>마틴 피터슨</strong>이 12월 15일 04:13(UTC)에 세 계열을 <strong>7.5/scsi-queue</strong> 에 적용했다. ① <strong>RPMB</strong> 실패 시 SCSI 결과값 대신 <strong>-EIO</strong> 를 반환(나연 김), ② <strong>미디어텍</strong> UFS의 <strong>UniPro 1.8 이전</strong> 호스트에서 <code>PA_TXHSADAPTTYPE</code> DME-SET을 건너뛰고 <code>ufs_fde</code> 클럭이 없어도 클럭 스케일링이 되게(일리아 스네즈코프), ③ <strong>PA 계층 TFS/FEC 오류 카운터</strong>(0x15C3~0x15C7)를 debugfs로 노출(포웬 카오). ③은 teardown 경쟁과 IRQ 활성화 전 debugfs 초기화 문제도 함께 고친다. 05:56(UTC)에는 엑시노스 Auto v9의 <strong><code>UFSHCD_QUIRK_SKIP_ACTIVE_ICC_LVL</code></strong> 퀵을 추가하는 2편짜리 패치도 올라왔다.</p>
+<blockquote>
+<p>오늘의 표지 주제가 가장 조용한 자리에서 반복된다. <strong>검사 지점은 하나인데 경로는 여럿이다.</strong> 서스펜드·셧다운·링크 복구가 각각 다른 순서로 클럭을 건드리고, 그중 하나만 틀려도 결과는 "가끔 멈춘다"로 보고된다. UFS 펌웨어와 드라이버 사이에서 12월에만 세 번째로 나온 같은 종류의 이야기다.</p>
+</blockquote>
+<p><strong>출처</strong> LKML <code>[PATCH RESEND] scsi: ufs: exynos: Access HCI regs only while core_clk is enabled</code>(2026-12-15, Charlie Jenkins) · linux-scsi 2026-12-15 적용 알림(Martin K. Petersen) · <code>[PATCH 2/2] scsi: ufs: ufs-exynos: Set UFSHCD_QUIRK_SKIP_ACTIVE_ICC_LVL</code>(12-15 06:56 UTC)</p>
+<div class="rule"></div>
+
+<h3>오픈AI "동적 위어드 머신 프로그래밍" — 모델이 실행 중에 익스플로잇을 고쳐 쓴다, NGINX HTTP/2 전 시도 성공</h3>
+<p>12월 15일 오픈AI가 <strong>「Dynamic Weird Machine Programming」</strong> 을 공개했다. 저자는 오픈AI 소속 <strong>데이브 아이텔</strong>이다. 주장은 이렇다. 보안팀이 "익스플로잇이 너무 어렵다"고 판단해 온 취약점들이 이제 <strong>AI로 안정적으로 익스플로잇될 수 있다.</strong> 기법은 모델이 <strong>실행 중인 타깃의 힙 메모리를 읽고 그 내용에 따라 페이로드와 기법을 바꾸는</strong> 것이다. 실험은 <strong>NGINX HTTP/2</strong> 취약점(CVE-2026-123007)이다. 부하가 걸린 록키 리눅스 테스트 서버에서 <strong>고정된 익스플로잇은 관측한 모든 실행에서 멈췄고</strong>, 소스 코드를 준 <strong>GPT-6 Cyber</strong> 기반 에이전트형 익스플로잇은 <strong>모든 실행에서 코드 실행에 도달</strong>했다. 그것도 대상이 록키 리눅스인지 모르는 상태에서다. 모델은 취약점의 라이브 메모리 리더로 다른 객체를 찾고, 가정을 실행 중인 프로세스에 대조하고, 엔진을 그 자리에서 지시해 익스플로잇을 완성했다. AVX-512 지원 여부도 런타임에 판별해, 지원 여부와 무관하게 <strong>정보 유출과 원격 코드 실행</strong>이 가능함을 보였다.</p>
+<blockquote>
+<p>오늘 3위(iOS 0-day)와 이 글은 같은 사건의 양쪽이다. 하나는 <strong>사람이 공개한 결함</strong>이고, 다른 하나는 <strong>기계가 찾아 고친 결함</strong>이다. 오픈AI의 권고는 방어자에게 실무적이다. <strong>AI 보조 테스트를 취약점 분류에 넣고, 증거가 더 높은 익스플로잇 가능성을 보이면 CVSS 점수를 다시 매기라.</strong> 채점표가 낡았다는 뜻이다.</p>
+</blockquote>
+<p><strong>출처</strong> OpenAI 「Dynamic Weird Machine Programming」(2026-12-15, Dave Aitel) · CVE-2026-123007</p>
+<div class="rule"></div>
+
+<h3>WLED가 오픈 홈 재단으로 — 2016년에 혼자 만든 LED 펌웨어, 이제 유지보수자를 둔다</h3>
+<p>12월 15일 오픈 홈 재단(OHF)과 홈어시스턴트는 <strong>WLED</strong> 의 앞날을 재단이 맡는다고 발표했다. 홈어시스턴트 창시자 파울루스 슈아우첸은 이렇게 적었다. <em>"2016년 크리스티안 슈비네는 자기 LED 스트립을 휴대폰으로 제어하고 싶었지만 그 소프트웨어를 찾지 못해 직접 만들었다."</em> 그는 자신이 홈어시스턴트를 시작한 이유와 같은 이야기라고 말한다. 발표는 재단 블로그의 전체 글로 이어진다.</p>
+<blockquote>
+<p>이 소식이 작아 보이지만 오늘의 축 ③에 정확히 놓인다. <strong>개인이 만든 펌웨어가 10년을 버티려면 사람이 필요하고, 그 사람을 한 개인에게 기대는 구조가 위험하다</strong>는 것을 재단이 제도로 답한 사례다. OHF는 12월 3일 <strong>OpenDisplay</strong> 의 표준 기증도 받았다. 취미 펌웨어의 수명이 회사의 로드맵이 아니라 <strong>재단의 명부</strong>에 달리게 되는 중이다.</p>
+</blockquote>
+<p><strong>출처</strong> Home Assistant / Open Home Foundation 「Securing a bright future for WLED」(2026-12-15, Paulus Schoutsen) · ESPHome 블로그(12-15) · OHF OpenDisplay(12-03)</p>
+<div class="rule"></div>
+
+<h2 id="유튜브-영상">🎬 유튜브 영상</h2>
+<h3>조코딩 — 420만 유튜버 지무비의 채널 운영을 AI로 자동화하다, 20분</h3>
+<p><img alt="조코딩 (이미지: YouTube)" src="https://i.ytimg.com/vi/70fqh_KXjeY/maxresdefault.jpg" /></p>
+<p><em>12월 15일 공개, 20분 3초. 공개 12시간 만에 조회 31,327회·좋아요 464(참여율 1.48%).</em></p>
+<p>12월 15일 조코딩 채널은 <strong>「"유튜버 끝났다" 420만 유튜버 지무비 채널 운영 자동화 시켜드렸습니다」</strong> 를 올렸다. 20분 3초짜리 실습형 영상이다. 목차는 문제 정의(0:27) → <strong>Hermes 설치·세팅</strong>(1:58) → <strong>자막 정확도 높이기</strong>(4:02) → <strong>롱폼에서 쇼츠 만들기</strong>(8:42) → <strong>내 목소리로 AI 내레이션</strong>(11:26) → <strong>웹툰 영상화 비용 줄이기</strong>(16:24) → 총정리와 지무비의 후기(18:49)다. 영상 설명에는 경고가 붙는다. <strong>타인의 목소리를 동의 없이 복제해 업로드하거나 수익을 내는 행위는 권리 침해가 될 수 있으니, 본인 목소리나 사전 동의를 받은 음성만 쓰라</strong>는 것이다.</p>
+<p>공개 12시간(12월 15일 12:00 UTC 집계) 만에 <strong>조회 31,327회, 좋아요 464, 참여율 1.48%</strong> 다. 같은 채널의 주간 AI뉴스(12월 14일, 35분)는 이날 <strong>조회 8만 6,747회</strong>까지 올랐다.</p>
+<blockquote>
+<p>이 영상의 값어치는 기술 목록이 아니라 <strong>대상</strong>이다. 구독자 420만 채널의 반복 업무를 20분에 자동화하는 과정을 보여주면서, 동시에 <strong>AI 음성의 권리 문제</strong>를 첫 문단에 적는다. 오늘 Dots가 남에게 메일을 쓰고 Gemini가 남의 캘린더를 읽는 날, 같은 질문이 유튜브에도 온 것이다. <strong>자동화의 값은 누가 치르는가.</strong></p>
+</blockquote>
+<p><strong>출처</strong> YouTube 조코딩(2026-12-15, <code>70fqh_KXjeY</code>) · allsnsrank 집계(12-15 12:00 UTC) · saetab 12-15 IT 소식</p>
+<div class="rule"></div>
+
+<h2 id="기타">📰 기타</h2>
+<p><img alt="기타 섹션 삽화" src="../assets/2026-12-16-illust-etc.jpg" /></p>
+<h3>오픈AI가 워싱턴에 제안한 것 — 연방 AI 기구와 그 옆의 국제 기구</h3>
+<p>12월 15일 액시오스에 따르면 <strong>샘 올트먼과 그렉 브록먼</strong>이 화요일 워싱턴에서 의회와 트럼프 행정부에 <strong>AI 전담 연방기구</strong>와 그와 짝을 이루는 <strong>국제기구</strong>를 제안한다. 올트먼은 전날 플로리다 도럴의 <strong>G20</strong> 정상회의 자리에서 이 구상을 먼저 꺼냈다. 오픈AI의 크리스 르헤인 최고글로벌책임자는 기구의 사명이 <strong>"전 세계 사람들이 AI의 혜택을 받으면서도 AI를 통제할 수 있게 하는 것"</strong> 이라고 말한다. 권한은 세 가지로 제시됐다. <strong>가장 강력한 AI 시스템의 능력에 명확한 한도를 두고 그 너머로 갈 때 안전 검문소를 두는 것</strong>, <strong>개발을 직접 또는 독립 전문가를 통해 점검하는 것</strong>, 기준을 못 맞추는 회사에 <strong>"위험을 먼저 해결하게 하는 것."</strong> 르헤인의 문장은 이렇다. <strong>"AI는 사람이 통제할 수 있는 속도만큼만 나아가야 한다."</strong> 같은 날 오픈AI 정렬 책임자 카이 천은 <strong>"우리는 완전한 재귀적 자기개선을 추구하지 않는다"</strong> 는 글을 냈다.</p>
+<blockquote>
+<p>오늘 1위와 이 기사를 나란히 놓으면 구도가 선명하다. <strong>같은 회사가 같은 주에 "통제"를 워싱턴에 제안하고, "증명"을 깃허브에 올렸다.</strong> 두 문서의 심사자는 각각 의회와 수학자다. 어느 쪽이 먼저 도착할지는 아직 모른다.</p>
+</blockquote>
+<p><strong>출처</strong> Axios(2026-12-15) · OpenAI 「Preserving human understanding in the age of superintelligence」(2026-12-14, Kai Chen)</p>
+<div class="rule"></div>
+
+<h3>Haiku — "LLM이 만든 코드는 받지 않는다, 산문도 받지 않는다"</h3>
+<p>12월 14일 Haiku 프로젝트의 11월 활동 보고서가 12월 15일 HN에 <strong>108점·52댓글</strong>로 올랐다. 보고서는 <strong>hrev60317부터 hrev60523</strong> 까지를 다루고, 그 안에 정책 한 단락이 들어 있다. <strong>"Haiku는 LLM이 생성한 코드를 받지 않으며 모든 변경은 사람이 작성한다."</strong> 동시에 흥미로운 관찰이 붙는다. <strong>"LLM 친화 포크"</strong> 들이 고친(또는 "고쳤다고 한") 문제를 개발자들이 알아채면서 그 덕에 고쳐지는 버그가 늘고 있다는 것이다. <strong>"버그는 버그이므로 이건 환영한다"</strong> 고 적는다. 다만 선은 긋는다. <strong>LLM이 만든 테스트는 티켓에 첨부하는 것까지만 허용되고 소스트리에는 못 들어가며, LLM이 쓴 산문은 버그 리포트와 포럼에 금지</strong>다. 문제를 겪었다면 <strong>자기 말로</strong> 설명하라는 것이다.</p>
+<blockquote>
+<p>오늘 Go 팀의 30%와 이 문단은 같은 처방의 두 강도다. Go는 "받되 판단한다", Haiku는 "쓰지 않는다, 다만 발견은 인정한다." 둘 다 <strong>기여의 화폐가 코드에서 판단으로 옮겨간 것</strong>을 전제한다.</p>
+</blockquote>
+<p><strong>출처</strong> Haiku Project 「Haiku Activity &amp; Contract Report, November 2026」(2026-12-14) · HN 2026-12-15(108점·52댓글)</p>
+<div class="rule"></div>
+
+<h2 id="편집-후기">편집 후기</h2>
+<p>오늘 이 지면에서 가장 무거운 숫자는 <strong>31%</strong> 다. DeepPCB의 672개 레이아웃 중 자동 검사를 통과한 것은 97%였고, 사람의 기준을 통과한 것은 31%였다. 같은 날 Lean은 925개 모듈을 통과시켰고, 그 저장소는 스스로를 <strong><code>unchecked</code></strong> 라고 적었다. <strong>합격과 정답은 다른 단어</strong>이고, 그 차이를 메우는 일은 여전히 사람의 시간으로 지불된다.</p>
+<p>세 개의 축이 한 방향을 가리킨다. <strong>기계 채점은 빨라졌고 사람 채점은 그대로다. 합격 기준은 검사기마다 다르다. 채점자를 기다리지 않으면 공개된다.</strong> 다음 호에서 이 세 문장이 유지되는지가 12월 넷째 주의 관전 포인트다.</p>
+<p>이 번호에는 12월 15일 하루에 확인된 항목과, 12월 12~14일에 나왔지만 15일에 처음 회자되거나 새 각도로 정리된 항목이 섞여 있다(퀄컴 SM8A75, Go 블로그, Nubank for Agents, 앨포게 검증 페이지, Haiku 보고서). 후자는 각 항목 출처에 원 발행일을 적었다. 이미지 7장은 생성했고, 원본 이미지 5장은 기사에서 가져와 HTTP 200과 <code>image/*</code> 콘텐츠 타입을 확인했다. 수치는 모두 본문에 적은 출처의 것이고, 회사 자체 평가이거나 유출·주장인 경우 그 사실을 문장에 적었다.</p>
+    <footer class="issue-foot">
+      <p>THE DAILY BRIEF · 2026년 12월 16일 수요일 · 수집 구간 2026-12-15 06:20 ~ 12-16 06:09 (KST)</p>
+      <p><a href="../">목록으로</a> · <a href="https://github.com/angmuni/IT_Insights_Daily_Briefing">GitHub 저장소</a></p>
+    </footer>
+  </article>
+</main>
+<script>
+const bar = document.querySelector('.progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+  bar.style.transform = `scaleX(${p})`;
+}, {passive: true});
+</script>
+<script>
+(function () {
+  var KEY = 'brief_theme', MODES = ['light', 'dark', 'system'];
+  var ICON = { light: '☀️', dark: '🌙', system: '⚙️' };
+  var LABEL = { light: '밝게', dark: '어둡게', system: '시스템' };
+  var NEXT = { light: 'dark', dark: 'system', system: 'light' };
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  if (!btn) return;
+  var icon = btn.querySelector('.tt-icon'), label = btn.querySelector('.tt-label');
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function mode() { var v = root.getAttribute('data-theme'); return MODES.indexOf(v) >= 0 ? v : 'light'; }
+  function paint() {
+    var m = mode();
+    var dark = m === 'dark' || (m === 'system' && !!mq && mq.matches);
+    root.setAttribute('data-mode', dark ? 'dark' : 'light');
+    var cs = document.querySelector('meta[name="color-scheme"]');
+    if (cs) cs.setAttribute('content', m === 'dark' ? 'only dark' : (m === 'system' ? 'light dark' : 'only light'));
+    icon.textContent = ICON[m];
+    label.textContent = LABEL[m];
+    btn.setAttribute('data-mode', m);
+    var t = '테마: ' + LABEL[m] + ' (누르면 ' + LABEL[NEXT[m]] + ')';
+    btn.setAttribute('aria-label', t);
+    btn.title = t;
+    if (meta) meta.setAttribute('content', dark ? '#11161c' : '#f7f4ee');
+  }
+  btn.addEventListener('click', function () {
+    var next = NEXT[mode()];
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    paint();
+  });
+  if (mq) {
+    var onChange = function () { if (mode() === 'system') paint(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+  paint();
+})();
+</script>
+</body>
+</html>
