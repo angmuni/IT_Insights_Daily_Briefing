@@ -19,9 +19,27 @@ ASSETS = os.path.join(DOCS, "assets")
 MD_DIR = os.path.join(ROOT, "magazine/2026/12")
 SRC_ASSETS = os.path.join(MD_DIR, "assets")
 
-LATEST = "2026-12-18"
+LATEST = "2026-12-19"
 
 ISSUES = {
+    "2026-12-19": {
+        "date_iso": "2026-12-19",
+        "date_ko": "2026년 12월 19일 토요일",
+        "weekday_short": "토",
+        "title": "경계",
+        "dek": "Gemini Helium이 Hydrogen과 같은 최고 지능을 출력 토큰 40% 덜 쓰고 냈다. GPT-Live-1.2는 말하면서 듣고 동시에 봤고, "
+               "Anthropic Rattle은 계약에서 실행 파일의 바이트까지 증명한다. 같은 날 F2FS는 64바이트 비트맵 뒤 1바이트를 넘어 읽었고, "
+               "증설한 웨이퍼 10장 중 3장은 HBM으로 넘어갔다.",
+        "stats": [("28", "수집 기사"), ("7", "섹션"), ("7", "생성 이미지"), ("12", "원본 이미지")],
+        "top3": [
+            ("01", "Gemini Helium", "AA v5.1 55(xhigh)·출력 토큰 40%+ 감소·$1.50/$7.50. Code Arena 1,755, HN 458."),
+            ("02", "GPT-Live-1.2 전이중 비디오", "말하면서 듣고 본다. 화면 공유(iOS·Android), 음성 41종/11개 언어, API 40종. HN 325."),
+            ("03", "Anthropic Rattle", "계약→실행 파일 바이트까지 AnTT로 증명. 검증 zlib 1.5×, Mathlib 23만 정리, GRH 1.4GB. HN 427."),
+        ],
+        "note": "Gemini Helium · GPT-Live-1.2 · Anthropic Rattle · Micron HBM 웨이퍼 산수 · AlphaProof Code Signal · Lies 벤치마크 · NoModem ESP32 LTE · F2FS OOB · UFS PHY 센티널 · securityd 키체인 · Magnolia MTC · HMRC 8.5M · 독일 IP 보관",
+        "window": "2026-12-18 06:20 ~ 12-19 06:10 (KST)",
+        "cover_alt": "2026년 12월 19일 표지 — 경계",
+    },
     "2026-12-18": {
         "date_iso": "2026-12-18",
         "date_ko": "2026년 12월 18일 금요일",
@@ -186,7 +204,7 @@ ISSUES = {
     },
 }
 
-ORDER = ["2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10"]
+ORDER = ["2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10"]
 
 # style.css 캐시 버전(내용 해시) — GitHub Pages가 CSS를 캐시해도 새 테마가 바로 보이게 한다.
 STYLE_VER = ""
