@@ -7,9 +7,9 @@
 
 **https://angmuni.github.io/IT_Insights_Daily_Briefing/**
 
-- 최신호: **[2026-12-19 · 경계](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-19.html)**
-- 지난호: **[2026-12-18 · 빈자리](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-18.html)**
-- 마크다운 원문: [magazine/2026/12/2026-12-19.md](magazine/2026/12/2026-12-19.md)
+- 최신호: **[2026-12-20 · 차단](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-20.html)**
+- 지난호: **[2026-12-19 · 경계](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-19.html)**
+- 마크다운 원문: [magazine/2026/12/2026-12-20.md](magazine/2026/12/2026-12-20.md)
 
 ## 📚 목차
 
@@ -17,6 +17,7 @@
 
 | 날짜 | 표지 기사 | 읽기 |
 | --- | --- | --- |
+| 2026-12-20 (일) | **차단** — Anthropic LLM 사전학습 연구 차단과 MITNC-1.0, Project Zero CVE-2026-98432, Rattle 파서 버그 3건, 'Reject all' 41.9% | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-20.html) · [MD](magazine/2026/12/2026-12-20.md) |
 | 2026-12-19 (토) | **경계** — Gemini Helium(출력 토큰 40%↓), GPT-Live-1.2 전이중 비디오, Anthropic Rattle, 마이크론 HBM 웨이퍼 산수 | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-19.html) · [MD](magazine/2026/12/2026-12-19.md) |
 | 2026-12-18 (금) | **빈자리** — kTLS 링의 빈 슬롯(Dirty Wrap), D램 현물 -38% vs 18주 리드타임, Claude Conjectures 1억 달러 | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-18.html) · [MD](magazine/2026/12/2026-12-18.md) |
 | 2026-12-17 (목) | **시험대** — TV 펌웨어가 RTINGS 테스트 패턴을 인식, 방사선 AI 판독문 81~93% 중대 오류, 판정 전용 모델 둘 | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-17.html) · [MD](magazine/2026/12/2026-12-17.md) |
@@ -31,10 +32,10 @@
 ## 🗂 구조
 
 ```
-magazine/2026/12/2026-12-19.md      # 호수별 마크다운 원문
+magazine/2026/12/2026-12-20.md      # 호수별 마크다운 원문
 magazine/2026/12/assets/            # 표지·삽화 이미지
 docs/index.html                     # 웹 매거진 첫 화면 (최신호 · 지난 호)
-docs/issues/2026-12-19.html         # 호수별 정적 HTML
+docs/issues/2026-12-20.html         # 호수별 정적 HTML
 docs/assets/                        # 웹용 이미지 · 스타일시트
 build_magazine.py                   # 마크다운 → docs/ 빌드 스크립트 (ISSUES 표에 호수를 추가)
 ```

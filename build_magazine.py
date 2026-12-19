@@ -19,9 +19,27 @@ ASSETS = os.path.join(DOCS, "assets")
 MD_DIR = os.path.join(ROOT, "magazine/2026/12")
 SRC_ASSETS = os.path.join(MD_DIR, "assets")
 
-LATEST = "2026-12-19"
+LATEST = "2026-12-20"
 
 ISSUES = {
+    "2026-12-20": {
+        "date_iso": "2026-12-20",
+        "date_ko": "2026년 12월 20일 일요일",
+        "weekday_short": "일",
+        "title": "차단",
+        "dek": "Anthropic이 다음 Opus부터 LLM 사전학습 연구를 차단한다고 발표하자, 커뮤니티는 Anthropic을 빼는 라이선스(MITNC-1.0)로 답했다. "
+               "같은 날 Project Zero는 MPTCP를 꺼 둔 서버도 CVE-2026-98432(9.8)에 닿는다는 경로를 보였고, 검증된 Rattle 파서에서는 하루 만에 버그 셋이 나왔다. "
+               "'Reject all'을 눌러도 42%의 사이트는 추적을 계속했다.",
+        "stats": [("28", "수집 기사"), ("7", "섹션"), ("7", "생성 이미지"), ("14", "원본 이미지")],
+        "top3": [
+            ("01", "Anthropic AI 연구 세이프가드", "다음 Opus부터 LLM 사전학습 연구 차단, 내부 모델은 예외. HN 711·740댓글. 반발 MITNC 1,322·'과학 자유' 1,526."),
+            ("02", "Project Zero CVE-2026-98432", "CVSS 9.8 리눅스 TCP UAF, RSS+IP 단편화로 MPTCP 없이도 도달. 커널 4.4부터, 고친 안정판 7.2.10."),
+            ("03", "Rattle 파서 버그 3건", "공개 하루 만에 검증된 파서가 거짓 거부 3건. 증명은 명세를 증명할 뿐 의도를 증명하지 못한다. HN 552."),
+        ],
+        "note": "Anthropic AI 연구 차단 · Project Zero CVE-2026-98432 · Rattle 파서 3버그 · INTELLECT-4 · Muse Glimmer 1.5 · Cascade-3 · OpenAI Codex 감독 43% · MITNC-1.0 · 0.76ms 다음 토큰 · 멀티 vs 싱글 에이전트 · UFS 드라이버 RUFS · F2FS fscrypt · ESPHome 프록시 5 · GitLab PQC SSH · 갤럭시 S27 UFS 5.0 보류 · Wix 도메인 · Reject all 41.9%",
+        "window": "2026-12-19 06:00 ~ 12-20 06:10 (KST)",
+        "cover_alt": "2026년 12월 20일 표지 — 차단",
+    },
     "2026-12-19": {
         "date_iso": "2026-12-19",
         "date_ko": "2026년 12월 19일 토요일",
@@ -204,7 +222,7 @@ ISSUES = {
     },
 }
 
-ORDER = ["2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10"]
+ORDER = ["2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10"]
 
 # style.css 캐시 버전(내용 해시) — GitHub Pages가 CSS를 캐시해도 새 테마가 바로 보이게 한다.
 STYLE_VER = ""
