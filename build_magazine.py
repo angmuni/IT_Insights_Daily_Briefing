@@ -19,9 +19,27 @@ ASSETS = os.path.join(DOCS, "assets")
 MD_DIR = os.path.join(ROOT, "magazine/2026/12")
 SRC_ASSETS = os.path.join(MD_DIR, "assets")
 
-LATEST = "2026-12-20"
+LATEST = "2026-12-21"
 
 ISSUES = {
+    "2026-12-21": {
+        "date_iso": "2026-12-21",
+        "date_ko": "2026년 12월 21일 월요일",
+        "weekday_short": "월",
+        "title": "사다리",
+        "dek": "Anthropic의 사전학습 연구 차단에 HN은 트래픽 차단(1,271점)으로, 엔비디아·머스크는 공개 비판으로, 개발자들은 MITNC-1.0(별 9,900개)으로 답했다. "
+               "같은 날 MIT의 수학자는 OpenAI의 BSD 증명 48개 검사를 전부 통과시켰고, OpenAI 모델은 낯선 칩에서 28시간 만에 커널을 97%까지 올렸다. "
+               "미 상원은 수출통제 패키지를 만장일치로 통과시켰다.",
+        "stats": [("29", "수집 기사"), ("7", "섹션"), ("7", "생성 이미지"), ("20", "원본 이미지")],
+        "top3": [
+            ("01", "OpenAI BSD + MIT Lean 검산", "약한 BSD 랭크 등식, 6개 도전 48개 검사 전부 통과. 모듈 19,775·2,937,788줄. 리드 계수는 미정, 클레이 심사 2년."),
+            ("02", "Anthropic 차단 반발", "HN 차단 1,271점·엔비디아 290만 조회·MITNC 별 9,900·#declaude. 반응 374개 중 반대 291. 안전 인력 24명 이탈."),
+            ("03", "OpenAI × Etched 커널", "Kimi K3 MLA 커널을 28시간 만에 97% roofline. 프리필 +14.2%, 디코드 최대 +116%. AI가 자기 하드웨어를 최적화."),
+        ],
+        "note": "OpenAI BSD Lean 검산 · Anthropic 차단 반발 · OpenAI×Etched 97% 커널 · Noetra 110B/226B · Grok Build 가상 Mac · Meta Muse Interests · TypeScript Content Mapper · Skydive 보안 · METR 보상 해킹 · MACE-MDP · ARC-AGI-3D · Axios 안전 인력 24명 · 상원 수출통제 · Anthropic $2조·Nasdaq-100 · Omdia D램 $1.14조 · 낸드 500단 vs PLC · Tesla Terafab $8B · UFS 클럭 롤백 · F2FS 쿼터 교착 · FUSE atomic open · ESP-DECT · OHF Daily V2X · GitHub 가짜 수정 · 조코딩 · AI Search · geohot · Claudnt · Cloudflare 지문 · Canvas Browser",
+        "window": "2026-12-20 06:00 ~ 12-21 06:06 (KST)",
+        "cover_alt": "2026년 12월 21일 표지 — 사다리",
+    },
     "2026-12-20": {
         "date_iso": "2026-12-20",
         "date_ko": "2026년 12월 20일 일요일",
@@ -222,7 +240,7 @@ ISSUES = {
     },
 }
 
-ORDER = ["2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10"]
+ORDER = ["2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10"]
 
 # style.css 캐시 버전(내용 해시) — GitHub Pages가 CSS를 캐시해도 새 테마가 바로 보이게 한다.
 STYLE_VER = ""
