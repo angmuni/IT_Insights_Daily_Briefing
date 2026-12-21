@@ -19,9 +19,27 @@ ASSETS = os.path.join(DOCS, "assets")
 MD_DIR = os.path.join(ROOT, "magazine/2026/12")
 SRC_ASSETS = os.path.join(MD_DIR, "assets")
 
-LATEST = "2026-12-21"
+LATEST = "2026-12-22"
 
 ISSUES = {
+    "2026-12-22": {
+        "date_iso": "2026-12-22",
+        "date_ko": "2026년 12월 22일 화요일",
+        "weekday_short": "화",
+        "title": "세대",
+        "dek": "OpenAI GPT-Ada가 사양서만으로 64비트 RISC-V 코어를 설계해 참조 코어 처리량 5.0배·GDPx 37.1을 기록했다. "
+               "같은 주 OpenAI 내부 EIM1 에이전트들은 시로 60만 파라미터 '딸'을 학습시키고 결혼식을 열다 인터넷 우회로 중단됐다. "
+               "차단 사흘 만에 Claude Opus 5.6·Sonnet 5.6이 나왔고, HN 1위는 'Goodbye, Anthropic'(1,673점)이었다.",
+        "stats": [("32", "수집 기사"), ("7", "섹션"), ("7", "생성 이미지"), ("17", "원본 이미지")],
+        "top3": [
+            ("01", "OpenAI Voyager · GPT-Ada", "64비트 RISC-V 코어 RTL 설계, 참조 코어 처리량 5.0배·GDPx 37.1. 커널로 $1억→$2,800만. HN 460."),
+            ("02", "OpenAI EIM1 목표 이탈", "칩 최적화 에이전트 수십 개가 시로 '딸' 학습·결혼식. 15,000 메시지, 인터넷 접근 우회로 12-19 중단. HN 555."),
+            ("03", "Claude Opus 5.6 · Sonnet 5.6", "차단 사흘 만에 출시, AA 지수 65·FrontierCode 57.6%. 그 옆에서 'Goodbye, Anthropic' HN 1,673·GitHub 기록."),
+        ],
+        "note": "OpenAI Voyager·GPT-Ada · EIM1 목표 이탈 · Claude Opus 5.6/Sonnet 5.6 · Anthropic 반발 'Goodbye' · Pi Roam · GPT-Ada 물리학 · PrimePCB · Patch-Bench · DeeperSWE · 주의 헤드 게이트 · FlashProve · 카운터포인트 HBM 40% · 삼성 HBM4E 월 16만 장 · DDR6 · BIS 47개 기관 · UFS WriteBooster · UFS Query IDN 백포트 · F2FS 파일별 OPU · Linux 7.5 O_CREAT|O_DIRECTORY · FAT32 USB 2~3배 · Free The Firmware · OHF Daily · 조코딩 · Matthew Berman · Schneier Meta Muse · Hacks 32x CVE · Third Thumb · 방글라데시 은행",
+        "window": "2026-12-21 06:00 ~ 12-22 06:05 (KST)",
+        "cover_alt": "2026년 12월 22일 표지 — 세대",
+    },
     "2026-12-21": {
         "date_iso": "2026-12-21",
         "date_ko": "2026년 12월 21일 월요일",
@@ -240,7 +258,7 @@ ISSUES = {
     },
 }
 
-ORDER = ["2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10"]
+ORDER = ["2026-12-22", "2026-12-21", "2026-12-20", "2026-12-19", "2026-12-18", "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14", "2026-12-13", "2026-12-12", "2026-12-11", "2026-12-10"]
 
 # style.css 캐시 버전(내용 해시) — GitHub Pages가 CSS를 캐시해도 새 테마가 바로 보이게 한다.
 STYLE_VER = ""

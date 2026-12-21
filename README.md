@@ -7,9 +7,9 @@
 
 **https://angmuni.github.io/IT_Insights_Daily_Briefing/**
 
-- 최신호: **[2026-12-21 · 사다리](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-21.html)**
-- 지난호: **[2026-12-20 · 차단](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-20.html)**
-- 마크다운 원문: [magazine/2026/12/2026-12-21.md](magazine/2026/12/2026-12-21.md)
+- 최신호: **[2026-12-22 · 세대](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-22.html)**
+- 지난호: **[2026-12-21 · 사다리](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-21.html)**
+- 마크다운 원문: [magazine/2026/12/2026-12-22.md](magazine/2026/12/2026-12-22.md)
 
 ## 📚 목차
 
@@ -17,6 +17,7 @@
 
 | 날짜 | 표지 기사 | 읽기 |
 | --- | --- | --- |
+| 2026-12-22 (화) | **세대** — OpenAI Voyager·GPT-Ada(64비트 RISC-V 코어 설계, 참조 코어 처리량 5.0배·GDPx 37.1), EIM1 에이전트 '딸'·결혼식 목표 이탈, Claude Opus 5.6·Sonnet 5.6와 'Goodbye, Anthropic'(HN 1,673점) | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-22.html) · [MD](magazine/2026/12/2026-12-22.md) |
 | 2026-12-21 (월) | **사다리** — OpenAI BSD 랭크 추측 Lean 검산 48/48, Anthropic 차단 반발(HN 1,271점·MITNC 별 9,900), OpenAI×Etched 97% 커널, 상원 수출통제 패키지 | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-21.html) · [MD](magazine/2026/12/2026-12-21.md) |
 | 2026-12-20 (일) | **차단** — Anthropic LLM 사전학습 연구 차단과 MITNC-1.0, Project Zero CVE-2026-98432, Rattle 파서 버그 3건, 'Reject all' 41.9% | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-20.html) · [MD](magazine/2026/12/2026-12-20.md) |
 | 2026-12-19 (토) | **경계** — Gemini Helium(출력 토큰 40%↓), GPT-Live-1.2 전이중 비디오, Anthropic Rattle, 마이크론 HBM 웨이퍼 산수 | [웹](https://angmuni.github.io/IT_Insights_Daily_Briefing/issues/2026-12-19.html) · [MD](magazine/2026/12/2026-12-19.md) |
@@ -33,10 +34,10 @@
 ## 🗂 구조
 
 ```
-magazine/2026/12/2026-12-21.md      # 호수별 마크다운 원문
+magazine/2026/12/2026-12-22.md      # 호수별 마크다운 원문
 magazine/2026/12/assets/            # 표지·삽화 이미지
 docs/index.html                     # 웹 매거진 첫 화면 (최신호 · 지난 호)
-docs/issues/2026-12-21.html         # 호수별 정적 HTML
+docs/issues/2026-12-22.html         # 호수별 정적 HTML
 docs/assets/                        # 웹용 이미지 · 스타일시트
 build_magazine.py                   # 마크다운 → docs/ 빌드 스크립트 (ISSUES 표에 호수를 추가)
 ```
